@@ -22,30 +22,22 @@
     #label li { margin-bottom: 4px; }
     #label b { color: #ffffff; }
   </style>
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com",
-        "three/addons/": "https://unpkg.com"
-      }
-    }
-  </script>
 </head>
 <body>
 
   <div id="menu">
     <h3>Техника ВС РФ</h3>
-    <button onclick="loadTank('./models/t80bvm.glb')">Т-80БВМ (Обр. 2022)</button>
+    <button id="btn-t80">Т-80БВМ (Обр. 2022)</button>
   </div>
 
   <div id="label"></div>
 
   <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    const cdn = 'https://' + 'https://unpkg.com';
+    const THREE = await import(cdn + '/build/three.module.js');
+    const { OrbitControls } = await import(cdn + '/examples/jsm/controls/OrbitControls.js');
+    const { GLTFLoader } = await import(cdn + '/examples/jsm/loaders/GLTFLoader.js');
+    const { DRACOLoader } = await import(cdn + '/examples/jsm/loaders/DRACOLoader.js');
 
     const partsInfo = {
       'hull': {
@@ -129,13 +121,13 @@
     controls.enableDamping = true;
 
     const draco = new DRACOLoader();
-    draco.setDecoderPath('https://gstatic.com');
+    draco.setDecoderPath('https://' + 'https://gstatic.com');
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
 
     let tank = null;
 
-    window.loadTank = function(file) {
+    function loadTank(file) {
       if (tank) scene.remove(tank);
       loader.load(file, (gltf) => {
         tank = gltf.scene;
@@ -144,8 +136,9 @@
         });
         scene.add(tank);
       });
-    };
+    }
 
+    document.getElementById('btn-t80').onclick = () => loadTank('./models/t80bvm.glb');
     loadTank('./models/t80bvm.glb');
 
     const raycaster = new THREE.Raycaster();
