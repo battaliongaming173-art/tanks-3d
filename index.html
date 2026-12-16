@@ -9,223 +9,131 @@
     #menu h3 { margin: 0 0 10px 0; color: #8fa1b3; font-size: 14px; text-transform: uppercase; }
     button { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
     button:hover { background: #3d4957; }
-    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; }
-    #label { 
-      position: absolute; display: none; width: 350px;
-      background: rgba(14, 18, 22, 0.95); color: #dce4ec; 
-      padding: 14px 16px; border-left: 4px solid #00ffcc;
-      border-top: 1px solid #2c3540; border-right: 1px solid #2c3540; border-bottom: 1px solid #2c3540;
-      border-radius: 4px; pointer-events: none; font-size: 13px; line-height: 1.45;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.8); z-index: 20;
-    }
-    #label .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 8px; border-bottom: 1px solid #26303a; padding-bottom: 5px; }
+    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; max-width: 240px; }
+    #label { position: absolute; display: none; width: 340px; background: rgba(14, 18, 22, 0.95); color: #dce4ec; padding: 14px; border-left: 4px solid #00ffcc; border-radius: 4px; pointer-events: none; font-size: 13px; line-height: 1.4; z-index: 20; }
+    #label .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #26303a; padding-bottom: 4px; }
     #label ul { margin: 0; padding-left: 16px; }
     #label li { margin-bottom: 4px; }
-    #label b { color: #ffffff; }
   </style>
 </head>
 <body>
-
   <div id="menu">
     <h3>Техника ВС РФ</h3>
     <button id="btn-t80">Т-80БВМ (Обр. 2022)</button>
-    <div id="status">Загрузка движка...</div>
+    <div id="status">Инициализация...</div>
   </div>
-
   <div id="label"></div>
 
-  <script type="module">
+  <script>
     const statusEl = document.getElementById('status');
+    function loadScript(src) {
+      return new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = res; s.onerror = () => rej(new Error('Не загружен: ' + src));
+        document.head.appendChild(s);
+      });
+    }
 
-    try {
-      const cdn = ['ht', 'tps://', 'esm', '.sh/', 'three@0.160.0'].join('');
-      const THREE = await import(cdn);
-      const { OrbitControls } = await import(cdn + '/examples/jsm/controls/OrbitControls.js');
-      const { GLTFLoader } = await import(cdn + '/examples/jsm/loaders/GLTFLoader.js');
-      const { DRACOLoader } = await import(cdn + '/examples/jsm/loaders/DRACOLoader.js');
+    (async () => {
+      try {
+        const cdn = ['ht', 'tps://', 'cdnjs.cloudflare', '.com/ajax/libs/three.js/r128'].join('');
+        await loadScript(cdn + '/three.min.js');
+        await loadScript(cdn + '/examples/js/controls/OrbitControls.js');
+        await loadScript(cdn + '/examples/js/loaders/GLTFLoader.js');
+        await loadScript(cdn + '/examples/js/loaders/DRACOLoader.js');
+        statusEl.innerText = 'Движок готов. Загрузка танка...';
 
-      statusEl.innerText = 'Движок готов. Загрузка танка...';
+        const partsInfo = {
+          'hull': { title: 'Бронекорпус и двигатель ГТД-1250', specs: ['<b>Масса:</b> 46 т', '<b>Броня ВЛД:</b> 50мм сталь + 35мм стеклотекстолит + 50мм сталь + 35мм стеклотекстолит + 50мм сталь (68°)', '<b>Двигатель:</b> ГТД-1250 (1250 л.с., турбина до 26 650 об/мин)', '<b>Скорость:</b> 70 км/ч (до 80 км/ч), запас хода 500 км'] },
+          'turret': { title: 'Башня и прицел «Сосна-У»', specs: ['<b>Броня:</b> Литая сталь + корундовые/полиуретановые ячейки', '<b>Прицел:</b> «Сосна-У» (тепловизор, дальномер, АСЦ до 5000 м)', '<b>Защита:</b> Система дымовых завес 902Б «Туча»'] },
+          'era': { title: 'ДЗ «Реликт» (3-е поколение)', specs: ['<b>Элементы:</b> 4С23', '<b>Защита:</b> Снижает пробитие БОПС до 50%, нейтрализует тандемные ПТУР'] },
+          'gun': { title: '125-мм пушка 2А46М-4', specs: ['<b>Скорострельность:</b> до 8 выстр./мин (БК 45 выстрелов)', '<b>Снаряды:</b> БОПС «Свинец-1/2» (пробитие до 740 мм), ПТУР «Инвар» (до 5 км)'] },
+          'mg': { title: '12,7-мм пулемет НСВТ «Утёс»', specs: ['<b>Скорострельность:</b> 700–800 выстр./мин', '<b>Дальность:</b> до 2000 м, БК 300 патронов'] },
+          'slat': { title: 'Решетчатые экраны', specs: ['<b>Назначение:</b> Защита кормы и МТО от гранат РПГ-7 и ПТУР'] },
+          'tracks': { title: 'Ходовая часть с РМШ', specs: ['<b>Трансмиссия:</b> 4 вперед / 1 назад', '<b>Гусеницы:</b> Резинометаллический шарнир с обрезиненной дорожкой'] }
+        };
 
-      const partsInfo = {
-        'hull': {
-          title: 'Бронекорпус и силовая установка (ГТД-1250)',
-          specs: [
-            '<b>Боевая масса:</b> 46 тонн',
-            '<b>Состав ВЛД (5 слоев):</b> 50-мм бронесталь + 35-мм стеклотекстолит + 50-мм сталь + 35-мм стеклотекстолит + 50-мм тыльный стальной лист (угол 68°)',
-            '<b>Стойкость (с ДЗ):</b> ~750–800 мм от БОПС, до 1100 мм от кумулятивных снарядов',
-            '<b>Двигатель:</b> Многотопливный газотурбинный ГТД-1250 (1250 л.с., удельная мощность 27,2 л.с./т)',
-            '<b>Обороты турбины:</b> до 26 650 об/мин (на выходном валу — ~3200 об/мин)',
-            '<b>Макс. скорость:</b> 70 км/ч по шоссе (до 80 км/ч без ограничителя), задний ход — 11 км/ч',
-            '<b>Запас хода и пуск:</b> 500 км по шоссе; уверенный пуск при морозах до -50 °C'
-          ]
-        },
-        'turret': {
-          title: 'Башня, прицельный комплекс и защита',
-          specs: [
-            '<b>Конструкция брони:</b> Литая сталь высокой твердости + ячеистый полиуретан и корундовые (керамические) шары',
-            '<b>Прицел наводчика:</b> Многоканальный «Сосна-У» (тепловизор 2-го поколения, лазерный дальномер, автомат сопровождения цели до 5000 м)',
-            '<b>Стабилизатор:</b> Электрогидравлический 2Э42М «Жасмин»',
-            '<b>Дымовые гранатометы:</b> 81-мм система 902Б «Туча» (8 мортир по бокам башни)'
-          ]
-        },
-        'era': {
-          title: 'Встроенная динамическая защита «Реликт»',
-          specs: [
-            '<b>Поколение:</b> 3-е поколение (элементы 4С23)',
-            '<b>Принцип работы:</b> Метание двух броневых пластин навстречу снаряду до его контакта с основной броней',
-            '<b>Эффективность:</b> Снижает бронепробитие современных БОПС до 50%, полностью нейтрализует тандемные ПТУР'
-          ]
-        },
-        'gun': {
-          title: '125-мм гладкоствольная пушка 2А46М-4',
-          specs: [
-            '<b>Скорострельность:</b> до 8 выстр./мин (гидромеханический механизм заряжания на 28 выстрелов)',
-            '<b>Боекомплект:</b> 45 выстрелов раздельно-гильзового заряжания',
-            '<b>Основные снаряды:</b> Удлиненные БОПС «Свинец-1» (вольфрам) и «Свинец-2» (обедненный уран) — пробитие до 700–740 мм с 2 км',
-            '<b>Управляемое вооружение:</b> ПТУР 9М119М «Инвар» (дальность до 5 км)'
-          ]
-        },
-        'mg': {
-          title: '12,7-мм зенитный пулемет НСВТ «Утёс»',
-          specs: [
-            '<b>Калибр:</b> 12,7×108 мм',
-            '<b>Скорострельность:</b> 700–800 выстр./мин',
-            '<b>Прицельная дальность:</b> до 2000 м по наземным целям, до 1500 м по воздушным',
-            '<b>Боекомплект:</b> 300 патронов'
-          ]
-        },
-        'slat': {
-          title: 'Противокумулятивные решетчатые экраны',
-          specs: [
-            '<b>Назначение:</b> Защита кормы башни и МТО от гранат РПГ-7 и ПТУР',
-            '<b>Принцип действия:</b> Разрушение кумулятивной воронки или замыкание цепи взрывателя до срабатывания'
-          ]
-        },
-        'tracks': {
-          title: 'Ходовая часть и трансмиссия',
-          specs: [
-            '<b>Трансмиссия:</b> Планетарная, 4 передачи вперед / 1 назад',
-            '<b>Подвеска:</b> Индивидуальная торсионная с телескопическими гидроамортизаторами на 1, 2 и 6 узлах',
-            '<b>Гусеницы:</b> С резинометаллическим шарниром (РМШ) и обрезиненными беговыми дорожками'
-          ]
-        }
-      };
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(5, 3, 6);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.set(5, 3, 6);
+        scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+        const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+        sun.position.set(10, 20, 10);
+        scene.add(sun);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      document.body.appendChild(renderer.domElement);
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.8));
-      const sun = new THREE.DirectionalLight(0xffffff, 2.5);
-      sun.position.set(10, 20, 10);
-      scene.add(sun);
+        const draco = new THREE.DRACOLoader();
+        draco.setDecoderPath(['ht', 'tps://', 'www.gstatic', '.com/draco/versioned/decoders/1.4.1/'].join(''));
+        const loader = new THREE.GLTFLoader();
+        loader.setDRACOLoader(draco);
 
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-
-      const dracoHost = ['ht', 'tps://', 'www.gstatic', '.com/draco/versioned/decoders/1.5.6/'].join('');
-      const draco = new DRACOLoader();
-      draco.setDecoderPath(dracoHost);
-      const loader = new GLTFLoader();
-      loader.setDRACOLoader(draco);
-
-      let tank = null;
-
-      function loadTank(file) {
-        statusEl.style.color = '#00ffcc';
-        statusEl.innerText = 'Скачивание модели...';
-        if (tank) scene.remove(tank);
-        
-        loader.load(
-          file,
-          (gltf) => {
+        let tank = null;
+        function loadTank(file) {
+          statusEl.style.color = '#00ffcc';
+          statusEl.innerText = 'Скачивание модели...';
+          if (tank) scene.remove(tank);
+          loader.load(file, (gltf) => {
             tank = gltf.scene;
-
             const box = new THREE.Box3().setFromObject(tank);
             const center = box.getCenter(new THREE.Vector3());
             const size = box.getSize(new THREE.Vector3());
-            const maxDim = Math.max(size.x, size.y, size.z);
-            const scale = 5 / maxDim;
+            const scale = 5 / Math.max(size.x, size.y, size.z);
             tank.scale.setScalar(scale);
             tank.position.sub(center.multiplyScalar(scale));
-
-            tank.traverse((part) => {
-              if (part.isMesh) part.material = part.material.clone();
-            });
-
+            tank.traverse((p) => { if (p.isMesh) p.material = p.material.clone(); });
             scene.add(tank);
-            statusEl.innerText = 'Готово! Наводите мышь на детали.';
-          },
-          (xhr) => {
-            if (xhr.total > 0) {
-              const percent = Math.round((xhr.loaded / xhr.total) * 100);
-              statusEl.innerText = 'Загрузка: ' + percent + '%';
-            }
-          },
-          (error) => {
+            statusEl.innerText = 'Готово! Наведите мышь на танк.';
+          }, (xhr) => {
+            if (xhr.total > 0) statusEl.innerText = 'Загрузка: ' + Math.round((xhr.loaded / xhr.total) * 100) + '%';
+          }, (err) => {
             statusEl.style.color = '#ff4444';
-            statusEl.innerText = 'Ошибка загрузки файла: ' + error.message;
-          }
-        );
-      }
-
-      document.getElementById('btn-t80').onclick = () => loadTank('./models/t80bvm.glb');
-      loadTank('./models/t80bvm.glb');
-
-      const raycaster = new THREE.Raycaster();
-      const mouse = new THREE.Vector2();
-      const label = document.getElementById('label');
-      let activePart = null;
-
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        
-        let posX = e.clientX + 18;
-        let posY = e.clientY + 18;
-        if (posX + 380 > window.innerWidth) posX = e.clientX - 380;
-        if (posY + 250 > window.innerHeight) posY = e.clientY - 220;
-
-        label.style.left = posX + 'px';
-        label.style.top = posY + 'px';
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        controls.update();
-
-        if (tank) {
-          raycaster.setFromCamera(mouse, camera);
-          const hits = raycaster.intersectObjects(tank.children, true);
-
-          if (activePart) {
-            activePart.material.emissive.setHex(0x000000);
-            activePart = null;
-            label.style.display = 'none';
-          }
-
-          if (hits.length > 0 && hits[0].object.isMesh) {
-            activePart = hits[0].object;
-            activePart.material.emissive.setHex(0x004433);
-            
-            const cleanName = activePart.name.split('.')[0];
-            const info = partsInfo[cleanName];
-            if (info) {
-              const listItems = info.specs.map(item => `<li>${item}</li>`).join('');
-              label.innerHTML = `<span class="title">${info.title}</span><ul>${listItems}</ul>`;
-            } else {
-              label.innerHTML = `<span class="title">${activePart.name}</span>`;
-            }
-            label.style.display = 'block';
-          }
+            statusEl.innerText = 'Ошибка модели: ' + (err.message || 'файл не найден');
+          });
         }
 
-        renderer.render(scene, camera);
-      }
-      animate();
+        document.getElementById('btn-t80').onclick = () => loadTank('./models/t80bvm.glb');
+        loadTank('./models/t80bvm.glb');
 
-      window.addEventListener('resize', () => {
+        const raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2(), label = document.getElementById('label');
+        let activePart = null;
+
+        window.addEventListener('mousemove', (e) => {
+          mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+          mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+          label.style.left = (e.clientX + 360 > window.innerWidth ? e.clientX - 360 : e.clientX + 15) + 'px';
+          label.style.top = (e.clientY + 200 > window.innerHeight ? e.clientY - 180 : e.clientY + 15) + 'px';
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          controls.update();
+          if (tank) {
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(tank.children, true);
+            if (activePart) { activePart.material.emissive.setHex(0x000000); activePart = null; label.style.display = 'none'; }
+            if (hits.length > 0 && hits[0].object.isMesh) {
+              activePart = hits[0].object;
+              activePart.material.emissive.setHex(0x004433);
+              const info = partsInfo[activePart.name.split('.')[0]];
+              label.innerHTML = info ? `<span class="title">${info.title}</span><ul>${info.specs.map(i => `<li>${i}</li>`).join('')}</ul>` : `<span class="title">${activePart.name}</span>`;
+              label.style.display = 'block';
+            }
+          }
+          renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+      } catch (e) {
+        statusEl.style.color = '#ff4444';
+        statusEl.innerText = e.message;
+      }
+    })();
+  </script>
+</body>
+</html>
