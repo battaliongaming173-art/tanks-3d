@@ -34,7 +34,6 @@
 
   <script type="module">
     const cdn = 'https://unpkg.com';
-
     const THREE = await import(cdn + '/build/three.module.js');
     const { OrbitControls } = await import(cdn + '/examples/jsm/controls/OrbitControls.js');
     const { GLTFLoader } = await import(cdn + '/examples/jsm/loaders/GLTFLoader.js');
@@ -123,7 +122,6 @@
 
     const draco = new DRACOLoader();
     draco.setDecoderPath('https://gstatic.com');
-
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
 
@@ -179,7 +177,8 @@
           activePart = hits[0].object;
           activePart.material.emissive.setHex(0x004433);
           
-          const info = partsInfo[activePart.name];
+          const cleanName = activePart.name.split('.')[0];
+          const info = partsInfo[cleanName];
           if (info) {
             const listItems = info.specs.map(item => `<li>${item}</li>`).join('');
             label.innerHTML = `<span class="title">${info.title}</span><ul>${listItems}</ul>`;
