@@ -1,103 +1,95 @@
 const extraCss = document.createElement('style');
 extraCss.textContent = `
   body {
-    background-color: #090e0a !important;
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(0, 255, 163, 0.14) 0%, transparent 60%),
-      linear-gradient(rgba(0, 255, 163, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 255, 163, 0.08) 1px, transparent 1px),
-      linear-gradient(rgba(212, 175, 106, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 175, 106, 0.06) 1px, transparent 1px) !important;
+    background-color: #060a10 !important;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(0, 180, 255, 0.14) 0%, transparent 60%),
+      linear-gradient(rgba(0, 180, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 180, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(0, 119, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 119, 255, 0.04) 1px, transparent 1px) !important;
     background-size: 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px !important;
-    color: #f0ede4 !important;
+    color: #eef4fa !important;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
   }
+  header { background: rgba(6, 11, 18, 0.97) !important; border-bottom: 2px solid #00b4ff !important; box-shadow: 0 0 30px rgba(0, 180, 255, 0.25) !important; }
+  .brand { letter-spacing: 2px !important; font-weight: 900 !important; color: #ffffff !important; text-shadow: 0 0 15px rgba(0, 180, 255, 0.65); }
+  .brand-badge { background: #00b4ff !important; color: #050910 !important; font-weight: 900 !important; border: none !important; box-shadow: 0 0 18px #00b4ff !important; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+  .neon-nav-btn { display: flex !important; align-items: center !important; color: #cde2f5 !important; transition: 0.25s !important; }
+  .neon-nav-btn svg { color: #00b4ff; filter: drop-shadow(0 0 6px rgba(0, 180, 255, 0.6)); transition: 0.25s; }
+  .neon-nav-btn:hover { color: #00b4ff !important; background: rgba(0, 180, 255, 0.14) !important; text-shadow: 0 0 14px #00b4ff !important; box-shadow: inset 0 -3px 0 #00b4ff !important; }
+  .neon-nav-btn:hover svg { transform: scale(1.18); filter: drop-shadow(0 0 12px #00b4ff); }
 
-  /* Неоновая шапка и кнопки с SVG-иконками */
-  header { background: rgba(8, 13, 10, 0.97) !important; border-bottom: 2px solid #00ffa3 !important; box-shadow: 0 0 30px rgba(0, 255, 163, 0.25) !important; }
-  .brand { letter-spacing: 2px !important; font-weight: 900 !important; color: #ffffff !important; text-shadow: 0 0 15px rgba(0, 255, 163, 0.6); }
-  .brand-badge { background: #00ffa3 !important; color: #060a08 !important; font-weight: 900 !important; border: none !important; box-shadow: 0 0 18px #00ffa3 !important; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
-  .neon-nav-btn { display: flex !important; align-items: center !important; color: #d5ebe0 !important; transition: 0.25s !important; }
-  .neon-nav-btn svg { color: #00ffa3; filter: drop-shadow(0 0 6px rgba(0,255,163,0.6)); transition: 0.25s; }
-  .neon-nav-btn:hover { color: #00ffa3 !important; background: rgba(0, 255, 163, 0.14) !important; text-shadow: 0 0 14px #00ffa3 !important; box-shadow: inset 0 -3px 0 #00ffa3 !important; }
-  .neon-nav-btn:hover svg { transform: scale(1.18); filter: drop-shadow(0 0 12px #00ffa3); }
-
-  /* Бегущая неоновая полоса РОСОБОРОНЧПТК */
-  .neon-ticker {
-    width: 100%; overflow: hidden; background: #050a07;
-    border-bottom: 1px solid #00ffa3; box-shadow: 0 4px 25px rgba(0, 255, 163, 0.28);
-    padding: 10px 0; white-space: nowrap; position: relative; z-index: 45;
-  }
-  .ticker-track {
-    display: inline-block; padding-left: 100%;
-    animation: tickerMove 25s linear infinite;
-    color: #00ffa3; font-size: 13px; font-weight: 900;
-    letter-spacing: 2px; text-transform: uppercase;
-    text-shadow: 0 0 12px rgba(0, 255, 163, 0.85);
-  }
+  .neon-ticker { width: 100%; overflow: hidden; background: #04080e; border-bottom: 1px solid #00b4ff; box-shadow: 0 4px 25px rgba(0, 180, 255, 0.28); padding: 10px 0; white-space: nowrap; position: relative; z-index: 45; }
+  .ticker-track { display: inline-block; padding-left: 100%; animation: tickerMove 25s linear infinite; color: #00b4ff; font-size: 13px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 0 12px rgba(0, 180, 255, 0.85); }
   .neon-ticker:hover .ticker-track { animation-play-state: paused; }
-  @keyframes tickerMove {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
+  @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-  .home-banner, .hero-showcase {
-    background: linear-gradient(125deg, #16291d 0%, #0b120d 55%, #2b2514 100%) !important;
-    border: 1px solid #00ffa3 !important; border-left: 6px solid #00ffa3 !important;
-    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%) !important;
-    box-shadow: 0 0 35px rgba(0, 255, 163, 0.18), inset 0 0 50px rgba(0,0,0,0.8) !important;
+  .roe-prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin: 20px 0 45px; }
+  .roe-prod-card {
+    position: relative; height: 320px; cursor: pointer;
+    background-color: #081324;
+    background-image:
+      linear-gradient(180deg, rgba(0, 136, 255, 0.28) 0%, rgba(8, 19, 36, 0.92) 35%, rgba(8, 19, 36, 0.92) 65%, rgba(0, 136, 255, 0.28) 100%),
+      linear-gradient(rgba(0, 180, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 180, 255, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+    border-top: 2px solid #0095ff; border-bottom: 2px solid #0095ff;
+    border-left: 1px solid rgba(0, 180, 255, 0.18); border-right: 1px solid rgba(0, 180, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(0, 149, 255, 0.12);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 25px; transition: 0.3s;
   }
-  .home-banner h1, .hero-left h1 { text-shadow: 0 0 18px rgba(0, 255, 163, 0.35); }
-  .hero-sub { color: #d4af6a !important; text-shadow: 0 0 8px rgba(212, 175, 106, 0.4); }
-  .btn-3d, .btn-go { background: linear-gradient(90deg, #00ffa3 0%, #00cc82 100%) !important; color: #060a08 !important; font-weight: 900 !important; letter-spacing: 1px !important; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important; border: none !important; box-shadow: 0 0 20px rgba(0, 255, 163, 0.5) !important; }
-  .btn-3d:hover, .btn-go:hover { background: #d4af6a !important; box-shadow: 0 0 25px #d4af6a !important; }
-  .ui-btn { background: #121c15 !important; color: #efece3 !important; border: 1px solid #3c6e58 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important; }
-  .ui-btn:hover { border-color: #00ffa3 !important; color: #00ffa3 !important; box-shadow: 0 0 15px rgba(0, 255, 163, 0.35) !important; }
-  .stat-card, .tank-card, .feature-box { background: linear-gradient(160deg, #131f17 0%, #0a100c 100%) !important; border: 1px solid #2c5443 !important; border-left: 4px solid #d4af6a !important; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important; transition: 0.25s !important; }
-  .tank-card:hover { border-color: #00ffa3 !important; border-left-color: #00ffa3 !important; box-shadow: 0 0 30px rgba(0, 255, 163, 0.3) !important; transform: translateY(-4px) !important; }
-  .tank-card-tag { border-color: #00ffa3 !important; color: #00ffa3 !important; box-shadow: 0 0 10px rgba(0, 255, 163, 0.3); }
-  .stat-val { color: #00ffa3 !important; font-size: 28px !important; text-shadow: 0 0 15px rgba(0, 255, 163, 0.55); }
-  .section-title { border-bottom: 1px solid #2c5443 !important; position: relative !important; padding-bottom: 12px !important; }
-  .section-title::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 120px; height: 3px; background: #00ffa3; box-shadow: 0 0 12px #00ffa3; }
-  .slider-box { position: relative !important; width: 100% !important; height: 500px !important; background: #090d0a !important; border: 1px solid #00ffa3 !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.2) !important; overflow: hidden !important; margin-bottom: 40px !important; }
+  .roe-prod-card:hover { transform: translateY(-6px); border-top-color: #38c8ff; border-bottom-color: #38c8ff; box-shadow: 0 0 35px rgba(0, 180, 255, 0.4), inset 0 0 35px rgba(0, 180, 255, 0.25); }
+  .roe-prod-card svg { color: #0095ff; filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7)); margin-bottom: 26px; transition: 0.3s; }
+  .roe-prod-card:hover svg { color: #5cd6ff; transform: scale(1.08); filter: drop-shadow(0 0 18px #00b4ff); }
+  .roe-prod-title { color: #ffffff; font-size: 19px; font-weight: 600; line-height: 1.35; }
+
+  .home-banner, .hero-showcase { background: linear-gradient(125deg, #0b1c33 0%, #070d17 60%, #0d223d 100%) !important; border: 1px solid #00b4ff !important; border-left: 6px solid #00b4ff !important; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%) !important; box-shadow: 0 0 35px rgba(0, 180, 255, 0.2), inset 0 0 50px rgba(0,0,0,0.85) !important; }
+  .home-banner h1, .hero-left h1 { text-shadow: 0 0 18px rgba(0, 180, 255, 0.45); }
+  .hero-sub { color: #38c8ff !important; text-shadow: 0 0 8px rgba(56, 200, 255, 0.4); }
+  .btn-3d, .btn-go { background: linear-gradient(90deg, #00b4ff 0%, #0077ff 100%) !important; color: #ffffff !important; font-weight: 900 !important; letter-spacing: 1px !important; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important; border: none !important; box-shadow: 0 0 20px rgba(0, 180, 255, 0.5) !important; }
+  .btn-3d:hover, .btn-go:hover { background: #5cd6ff !important; color: #050910 !important; box-shadow: 0 0 28px #00b4ff !important; }
+  .ui-btn { background: #0a1626 !important; color: #e6f2ff !important; border: 1px solid #1d4e80 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important; }
+  .ui-btn:hover { border-color: #00b4ff !important; color: #00b4ff !important; box-shadow: 0 0 15px rgba(0, 180, 255, 0.35) !important; }
+  .stat-card, .tank-card, .feature-box { background: linear-gradient(160deg, #0b1829 0%, #060d17 100%) !important; border: 1px solid #183d66 !important; border-left: 4px solid #00b4ff !important; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important; transition: 0.25s !important; }
+  .tank-card:hover { border-color: #00b4ff !important; box-shadow: 0 0 30px rgba(0, 180, 255, 0.35) !important; transform: translateY(-4px) !important; }
+  .tank-card-tag { border-color: #00b4ff !important; color: #00b4ff !important; box-shadow: 0 0 10px rgba(0, 180, 255, 0.3); }
+  .stat-val { color: #00b4ff !important; font-size: 28px !important; text-shadow: 0 0 15px rgba(0, 180, 255, 0.6); }
+  .section-title { border-bottom: 1px solid #183d66 !important; position: relative !important; padding-bottom: 12px !important; }
+  .section-title::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 120px; height: 3px; background: #00b4ff; box-shadow: 0 0 12px #00b4ff; }
+
+  .slider-box { position: relative !important; width: 100% !important; height: 500px !important; background: #060a10 !important; border: 1px solid #00b4ff !important; box-shadow: 0 0 25px rgba(0, 180, 255, 0.22) !important; overflow: hidden !important; margin-bottom: 40px !important; }
   .slide img { width: 100%; height: 100%; object-fit: cover; }
-  .slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(9,13,10,0.96) 0%, transparent 100%); padding: 35px 25px 18px; color: #ffffff; font-size: 14px; font-weight: 700; text-transform: uppercase; border-left: 4px solid #00ffa3; }
-  .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9, 13, 10, 0.92); color: #00ffa3; border: 1px solid #00ffa3; width: 52px; height: 52px; font-size: 22px; cursor: pointer; z-index: 15; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
-  .slider-btn:hover { background: #00ffa3; color: #090d0a; box-shadow: 0 0 15px #00ffa3; }
+  .slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(6,10,16,0.96) 0%, transparent 100%); padding: 35px 25px 18px; color: #ffffff; font-size: 14px; font-weight: 700; text-transform: uppercase; border-left: 4px solid #00b4ff; }
+  .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(6, 10, 16, 0.92); color: #00b4ff; border: 1px solid #00b4ff; width: 52px; height: 52px; font-size: 22px; cursor: pointer; z-index: 15; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+  .slider-btn:hover { background: #00b4ff; color: #050910; box-shadow: 0 0 15px #00b4ff; }
+  .slide-counter { position: absolute !important; top: 16px !important; right: 20px !important; bottom: auto !important; left: auto !important; width: auto !important; height: auto !important; display: inline-block !important; z-index: 20 !important; background: rgba(6, 10, 16, 0.94) !important; border: 1px solid #00b4ff !important; color: #00b4ff !important; padding: 6px 14px !important; font-size: 13px !important; font-weight: 800 !important; }
 
-  .desc-text {
-    background: linear-gradient(135deg, rgba(0, 255, 163, 0.08) 0%, rgba(10, 18, 14, 0.95) 100%) !important;
-    border: 1px solid rgba(0, 255, 163, 0.4) !important; border-left: 4px solid #00ffa3 !important;
-    padding: 20px 24px !important; color: #e8fff5 !important; text-shadow: 0 0 8px rgba(0, 255, 163, 0.25) !important;
-    box-shadow: 0 0 20px rgba(0, 255, 163, 0.12) !important;
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important;
-    margin-bottom: 16px !important;
-  }
-  .specs-table { background: linear-gradient(180deg, #0c1711 0%, #080e0b 100%) !important; border: 1px solid #00ffa3 !important; border-left: 4px solid #00ffa3 !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.2) !important; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%) !important; }
-  .specs-table tr:nth-child(even) { background: rgba(0, 255, 163, 0.04) !important; }
-  .specs-table tr:hover { background: rgba(0, 255, 163, 0.14) !important; box-shadow: inset 4px 0 0 #00ffa3 !important; }
-  .specs-table td { border-bottom: 1px solid rgba(0, 255, 163, 0.22) !important; padding: 15px 20px !important; }
-  .specs-table td:first-child { color: #96b8a8 !important; }
-  .specs-table td:last-child { color: #00ffa3 !important; text-shadow: 0 0 10px rgba(0, 255, 163, 0.45) !important; font-size: 15px !important; }
-
-  .hotspot { width: 20px !important; height: 20px !important; border-radius: 50% !important; background: #00ffa3 !important; border: 2px solid #060a08 !important; box-shadow: 0 0 15px #00ffa3, 0 0 25px #00ffa3 !important; }
-  .hotspot:hover { background: #d4af6a !important; box-shadow: 0 0 20px #d4af6a !important; }
-  .card { background: rgba(8, 14, 11, 0.97) !important; border: 1px solid #00ffa3 !important; border-left: 4px solid #d4af6a !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.3) !important; }
-  .card .title { color: #00ffa3 !important; text-shadow: 0 0 8px rgba(0, 255, 163, 0.4); }
+  .desc-text { background: linear-gradient(135deg, rgba(0, 180, 255, 0.09) 0%, rgba(8, 16, 28, 0.95) 100%) !important; border: 1px solid rgba(0, 180, 255, 0.4) !important; border-left: 4px solid #00b4ff !important; padding: 22px 26px !important; color: #e8f4ff !important; text-shadow: 0 0 8px rgba(0, 180, 255, 0.25) !important; box-shadow: 0 0 20px rgba(0, 180, 255, 0.14) !important; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important; margin-bottom: 16px !important; font-size: 15px !important; line-height: 1.7 !important; }
+  .specs-table { background: linear-gradient(180deg, #091424 0%, #050b14 100%) !important; border: 1px solid #00b4ff !important; border-left: 4px solid #00b4ff !important; box-shadow: 0 0 25px rgba(0, 180, 255, 0.22) !important; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%) !important; }
+  .specs-table tr:nth-child(even) { background: rgba(0, 180, 255, 0.04) !important; }
+  .specs-table tr:hover { background: rgba(0, 180, 255, 0.14) !important; box-shadow: inset 4px 0 0 #00b4ff !important; }
+  .specs-table td { border-bottom: 1px solid rgba(0, 180, 255, 0.22) !important; padding: 15px 20px !important; }
+  .specs-table td:first-child { color: #8fb3d9 !important; }
+  .specs-table td:last-child { color: #00b4ff !important; text-shadow: 0 0 10px rgba(0, 180, 255, 0.5) !important; font-size: 15px !important; }
+  .hotspot { width: 20px !important; height: 20px !important; border-radius: 50% !important; background: #00b4ff !important; border: 2px solid #050910 !important; box-shadow: 0 0 15px #00b4ff, 0 0 25px #00b4ff !important; }
+  .hotspot:hover { background: #ffffff !important; box-shadow: 0 0 20px #00b4ff !important; }
+  .card { background: rgba(6, 12, 22, 0.97) !important; border: 1px solid #00b4ff !important; border-left: 4px solid #00b4ff !important; box-shadow: 0 0 25px rgba(0, 180, 255, 0.35) !important; }
+  .card .title { color: #00b4ff !important; text-shadow: 0 0 8px rgba(0, 180, 255, 0.45); }
   .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 20px 0 40px; }
-  .feature-num { color: #d4af6a !important; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 6px; }
+  .feature-num { color: #38c8ff !important; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 6px; }
   .feature-box h3 { margin: 0 0 10px; font-size: 18px; color: #ffffff; text-transform: uppercase; }
-  .feature-box p { margin: 0; color: #c2bfb4; font-size: 14px; }
-  footer { background: #060a08; border-top: 2px solid #00ffa3; box-shadow: 0 -5px 25px rgba(0, 255, 163, 0.15); padding: 50px 20px 30px; color: #8c9484; font-size: 13px; margin-top: 60px; }
+  .feature-box p { margin: 0; color: #b8cde0; font-size: 14px; }
+  footer { background: #04080e; border-top: 2px solid #00b4ff; box-shadow: 0 -5px 25px rgba(0, 180, 255, 0.18); padding: 50px 20px 30px; color: #7c97b3; font-size: 13px; margin-top: 60px; }
   .footer-grid { max-width: 1240px; margin: 0 auto 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
-  .footer-col h4 { color: #00ffa3; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #223d31; padding-bottom: 8px; }
-  .footer-col a { display: block; color: #b5b8ac; text-decoration: none; margin-bottom: 8px; cursor: pointer; }
-  .footer-col a:hover { color: #00ffa3; }
-  .footer-bottom { max-width: 1240px; margin: 0 auto; border-top: 1px solid #182b22; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; text-transform: uppercase; font-size: 12px; }
+  .footer-col h4 { color: #00b4ff; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #183d66; padding-bottom: 8px; }
+  .footer-col a { display: block; color: #a8c2db; text-decoration: none; margin-bottom: 8px; cursor: pointer; }
+  .footer-col a:hover { color: #00b4ff; }
+  .footer-bottom { max-width: 1240px; margin: 0 auto; border-top: 1px solid #112a47; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; text-transform: uppercase; font-size: 12px; }
 `;
 document.head.appendChild(extraCss);
 
-// Автоматически вставляем неоновую шапку с SVG-иконками и бегущую строку РОСОБОРОНЧПТК
 const hdr = document.querySelector('header');
 if (hdr) {
   hdr.innerHTML = `
@@ -105,30 +97,10 @@ if (hdr) {
       <div class="brand" onclick="showHome('all')"><span class="brand-badge">ЧПТК</span> РОСОБОРОНЧПТК</div>
       <ul class="nav-menu">
         <li class="nav-item"><a class="nav-link neon-nav-btn" onclick="showHome('all')">Главная</a></li>
-        <li class="nav-item">
-          <a class="nav-link neon-nav-btn" onclick="showHome('land')">
-            <svg width="22" height="14" viewBox="0 0 24 14" fill="currentColor" style="margin-right:7px;"><path d="M2 10h20v2H2v-2zm2-3h14l2 2H2l2-2zm4-3h7v2h8v1H8V4z"/></svg>
-            Сухопутные
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link neon-nav-btn" onclick="showHome('air')">
-            <svg width="20" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:7px;"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-            Авиация
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link neon-nav-btn" onclick="showHome('navy')">
-            <svg width="22" height="14" viewBox="0 0 24 14" fill="currentColor" style="margin-right:7px;"><path d="M1 9h22l-3 4H4L1 9zm5-3h12l2 2H4l2-2zm4-4h4v3h-4V2z"/></svg>
-            Флот
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link neon-nav-btn" onclick="showHome('ad')">
-            <svg width="18" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:7px;"><path d="M12 2L8 8h3v10h2V8h3l-4-6zM4 20h16v2H4v-2z"/></svg>
-            ПВО
-          </a>
-        </li>
+        <li class="nav-item"><a class="nav-link neon-nav-btn" onclick="showHome('land')">Сухопутные</a></li>
+        <li class="nav-item"><a class="nav-link neon-nav-btn" onclick="showHome('air')">Авиация</a></li>
+        <li class="nav-item"><a class="nav-link neon-nav-btn" onclick="showHome('navy')">Флот</a></li>
+        <li class="nav-item"><a class="nav-link neon-nav-btn" onclick="showHome('ad')">ПВО</a></li>
       </ul>
     </div>
   `;
@@ -151,8 +123,8 @@ const items = [
   { id: 't80', cat: 'land', tag: 'ОБТ • 3D', name: 'Т-80БВМ (Обр. 2022)', model: './models/t80bvm-compressed-compressed.glb', hero: './img/t80-hero.png',
     short: 'Модернизированный основной боевой танк с газотурбинным двигателем ГТД-1250 мощностью 1250 л.с., многоканальным прицелом «Сосна-У» и встроенной ДЗ «Реликт».',
     fullDesc: [
-      'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом ствола и усовершенствованным механизмом заряжания под современные удлинённые бронебойные подкалиберные снаряды. Многоканальный прицел наводчика «Сосна-У» с тепловизором, лазерным дальномером и автоматом сопровождения цели обеспечивает обнаружение и поражение бронетехники с места и в движении днём и ночью.',
-      'В машине реализована многоуровневая система защиты: 5-слойная комбинированная лобовая броня дополнена встроенной динамической защитой «Реликт» и кормовыми решётчатыми экранами. Газотурбинный двигатель ГТД-1250 обеспечивает удельную мощность 27,2 л.с./т и гарантированный пуск при морозах до -50 °C.'
+      'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом ствола и усовершенствованным механизмом заряжания под современные удлинённые бронебойные подкалиберные снаряды («Свинец-1» и «Свинец-2»). Многоканальный прицел наводчика «Сосна-У» с тепловизором 2-го поколения, лазерным дальномером и автоматом сопровождения цели обеспечивает обнаружение и поражение бронетехники с места и в движении днём и ночью.',
+      'В машине реализована многоуровневая система защиты: 5-слойная комбинированная лобовая броня дополнена встроенной динамической защитой «Реликт» и кормовыми решётчатыми экранами. В модификации образца 2022 года усилена защита верхней полусферы башни и бортовых проекций. Газотурбинный двигатель ГТД-1250 обеспечивает удельную мощность 27,2 л.с./т и гарантированный пуск при морозах до -50 °C.'
     ],
     stats: [['46 т','Боевая масса'],['3 чел.','Экипаж'],['70 км/ч','Скорость по шоссе'],['500 км','Запас хода']],
     photos: [{src:'./img/t80-1.jpg.webp',caption:'Т-80БВМ • Прицел «Сосна-У»'},{src:'./img/t80-2.jpg.jpeg',caption:'Т-80БВМ • ДЗ «Реликт»'},{src:'./img/t80-3.jpg.jpg',caption:'Т-80БВМ • Подвижность'}],
@@ -433,46 +405,75 @@ window.showHome = function(filter = 'all') {
   const box = document.getElementById('catalog-container');
   if (!box) return;
 
-  // Чистая главная страница без свалки из 29 машин
   if (filter === 'all') {
     box.innerHTML = `
-      <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 30px;">
-        <div class="stat-card"><div class="stat-val">29</div><div class="stat-lbl">Образцов техники в 3D</div></div>
-        <div class="stat-card"><div class="stat-val">4</div><div class="stat-lbl">Вида и рода войск</div></div>
-        <div class="stat-card"><div class="stat-val">360°</div><div class="stat-lbl">Интерактивный осмотр узлов</div></div>
-        <div class="stat-card"><div class="stat-val">2K / HD</div><div class="stat-lbl">Детализация моделей</div></div>
-      </div>
-
-      <div style="grid-column: 1 / -1; background: linear-gradient(120deg, #11241a 0%, #090e0a 60%, #241f12 100%); border: 1px solid #00ffa3; border-left: 5px solid #00ffa3; padding: 35px; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 35px; box-shadow: 0 0 30px rgba(0,255,163,0.15); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);">
-        <div style="flex: 1; min-width: 300px;">
-          <div class="feature-num">ФЛАГМАН КАТАЛОГА • ИНТЕРАКТИВНЫЙ 3D-ОБЗОР</div>
-          <h2 style="margin: 8px 0 14px; font-size: 32px; color: #ffffff; text-transform: uppercase; text-shadow: 0 0 15px rgba(0,255,163,0.35);">Т-80БВМ (Обр. 2022)</h2>
-          <p style="color: #c7d9cf; font-size: 15px; margin-bottom: 24px;">Модернизированный основной боевой танк с газотурбинной силовой установкой ГТД-1250 мощностью 1250 л.с., многоканальным тепловизионным прицелом «Сосна-У» и динамической защитой 3-го поколения «Реликт».</p>
-          <button class="btn-3d" onclick="openTank('t80')">Открыть полную карточку и 3D →</button>
-        </div>
-        <div style="flex: 1.2; min-width: 300px; height: 300px; border: 1px solid #00ffa3; background: #070b08; position: relative;">
-          <model-viewer src="./models/t80bvm-compressed-compressed.glb" auto-rotate camera-controls interaction-prompt="none" environment-image="neutral" tone-mapping="aces" exposure="1.35" style="width: 100%; height: 100%;"></model-viewer>
-          <div style="position: absolute; bottom: 10px; right: 14px; color: #00ffa3; font-size: 11px; font-weight: bold; text-transform: uppercase;">Покрутите модель мышкой</div>
-        </div>
-      </div>
-
       <div style="grid-column: 1 / -1;">
-        <h2 class="section-title">Перспективные комплексы вооружения</h2>
+        <div style="display:flex; align-items:center; gap:20px; margin-bottom:15px;">
+          <h2 style="margin:0; font-size:32px; font-weight:800; color:#ffffff;">Наша продукция</h2>
+          <a onclick="showHome('land')" style="color:#0095ff; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none;">ВСЕ РАЗДЕЛЫ ↗</a>
+        </div>
+
+        <div class="roe-prod-grid">
+          <div class="roe-prod-card" onclick="showHome('land')">
+            <svg width="86" height="64" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <rect x="6" y="24" width="52" height="12" rx="4"/>
+              <circle cx="16" cy="36" r="5" fill="#081324"/>
+              <circle cx="32" cy="36" r="5" fill="#081324"/>
+              <circle cx="48" cy="36" r="5" fill="#081324"/>
+              <path d="M14 24L20 14H42L48 24"/>
+              <path d="M26 14V8H38V14"/>
+              <line x1="38" y1="11" x2="56" y2="7"/>
+            </svg>
+            <div class="roe-prod-title">Сухопутные<br>войска</div>
+          </div>
+
+          <div class="roe-prod-card" onclick="showHome('air')">
+            <svg width="86" height="64" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M32 4L37 18L58 28V33L37 28L36 40L44 44V47L32 44L20 47V44L28 40L27 28L6 33V28L27 18L32 4Z"/>
+            </svg>
+            <div class="roe-prod-title">Воздушно-<br>космические<br>силы</div>
+          </div>
+
+          <div class="roe-prod-card" onclick="showHome('navy')">
+            <svg width="86" height="64" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M4 32H60L52 42H12L4 32Z"/>
+              <path d="M14 32L18 22H44L48 32"/>
+              <path d="M24 22V14H36V22"/>
+              <line x1="30" y1="6" x2="30" y2="14"/>
+              <line x1="48" y1="27" x2="58" y2="24"/>
+            </svg>
+            <div class="roe-prod-title">Военно-<br>морской флот</div>
+          </div>
+
+          <div class="roe-prod-card" onclick="showHome('ad')">
+            <svg width="86" height="64" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <rect x="8" y="30" width="48" height="10" rx="2"/>
+              <circle cx="16" cy="41" r="4" fill="#081324"/>
+              <circle cx="32" cy="41" r="4" fill="#081324"/>
+              <circle cx="48" cy="41" r="4" fill="#081324"/>
+              <path d="M18 30L38 10L44 16L24 30"/>
+              <path d="M38 10L46 6L44 16"/>
+            </svg>
+            <div class="roe-prod-title">Противовоздушная<br>оборона</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Комплексные решения РособоронЧПТК</h2>
         <div class="features-grid">
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('t14')">
-            <div class="feature-num">СУХОПУТНЫЕ ВОЙСКА • НОВОЕ ПОКОЛЕНИЕ</div>
-            <h3>Т-14 «Армата»</h3>
-            <p>Основной боевой танк с необитаемой башней, изолированной бронекапсулой экипажа и комплексом активной защиты «Афганит».</p>
+          <div class="feature-box">
+            <div class="feature-num">01 • ПОСТАВКИ ВВТ</div>
+            <h3>Современные образцы</h3>
+            <p>Снабжаем подразделения новейшей техникой: основными боевыми танками, системами управления огнём, авиацией и средствами ПВО.</p>
           </div>
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('su35')">
-            <div class="feature-num">ВОЗДУШНО-КОСМИЧЕСКИЕ СИЛЫ • ПОКОЛЕНИЕ 4++</div>
-            <h3>Истребитель Су-35С</h3>
-            <p>Сверхманёвренный многофункциональный истребитель с управляемым вектором тяги и РЛС «Ирбис» дальностью до 400 км.</p>
+          <div class="feature-box">
+            <div class="feature-num">02 • МОДЕРНИЗАЦИЯ</div>
+            <h3>Повышение боевой эффективности</h3>
+            <p>Установка тепловизионных прицелов «Сосна-У», динамической защиты 3-го поколения «Реликт» и противодроновых комплексов.</p>
           </div>
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('s400pu')">
-            <div class="feature-num">ПРОТИВОВОЗДУШНАЯ ОБОРОНА • ДАЛЬНИЙ РУБЕЖ</div>
-            <h3>ЗРС С-400 «Триумф»</h3>
-            <p>Зенитная ракетная система большой дальности для поражения всех современных средств воздушно-космического нападения.</p>
+          <div class="feature-box">
+            <div class="feature-num">03 • СЕРВИС И ОБУЧЕНИЕ</div>
+            <h3>Подготовка экипажей</h3>
+            <p>Интерактивные 3D-тренажёры, техническая документация и полное сервисное обслуживание боевых машин.</p>
           </div>
         </div>
       </div>
@@ -481,7 +482,6 @@ window.showHome = function(filter = 'all') {
     return;
   }
 
-  // Техника появляется при нажатии на род войск в шапке
   const list = items.filter(x => x.cat === filter);
 
   if (list.length > 0) {
@@ -496,7 +496,7 @@ window.showHome = function(filter = 'all') {
           ${d.hero 
             ? `<img src="${d.hero}" alt="${d.name}">`
             : `<div style="text-align:center; padding:20px;">
-                 <div style="color:#00ffa3; font-size:12px; font-weight:900; letter-spacing:1.5px; margin-bottom:8px;">3D-МОДЕЛЬ И ТОЧКИ ГОТОВЫ</div>
+                 <div style="color:#00b4ff; font-size:12px; font-weight:900; letter-spacing:1.5px; margin-bottom:8px;">3D-МОДЕЛЬ И ТОЧКИ ГОТОВЫ</div>
                  <div style="color:#ffffff; font-size:20px; font-weight:900; text-transform:uppercase;">${d.name}</div>
                </div>`
           }
@@ -512,9 +512,9 @@ window.showHome = function(filter = 'all') {
     `).join('');
   } else {
     box.innerHTML = `
-      <div style="grid-column: 1 / -1; padding: 45px; background: #121a14; border: 1px solid #2b473a; border-left: 4px solid #00ffa3;">
-        <h2 style="margin: 0 0 10px; color: #00ffa3; text-transform: uppercase;">${names[filter]}</h2>
-        <p style="margin: 0 0 20px; color: #c2bfb4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Корабли и подводные лодки будут добавлены позже.</p>
+      <div style="grid-column: 1 / -1; padding: 45px; background: #0b1829; border: 1px solid #183d66; border-left: 4px solid #00b4ff;">
+        <h2 style="margin: 0 0 10px; color: #00b4ff; text-transform: uppercase;">${names[filter]}</h2>
+        <p style="margin: 0 0 20px; color: #b8cde0;">Раздел каталога «РособоронЧПТК» готов к наполнению. Корабли и подводные лодки будут добавлены позже.</p>
         <button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button>
       </div>
     `;
@@ -546,9 +546,9 @@ window.openTank = function(id) {
       <img id="t-hero-img" src="${heroSrc}" alt="${d.name}" 
            style="width:100%; max-height:390px; object-fit:contain; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.85));"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <div style="display:none; height:340px; border:1px solid #00ffa3; background:#090d0a; position:relative; box-shadow:0 0 25px rgba(0,255,163,0.2);">
+      <div style="display:none; height:340px; border:1px solid #00b4ff; background:#060a10; position:relative; box-shadow:0 0 25px rgba(0,180,255,0.25);">
         <model-viewer src="${d.model}" auto-rotate camera-controls interaction-prompt="none" environment-image="neutral" tone-mapping="aces" shadow-intensity="1.5" shadow-softness="0.8" exposure="1.35" style="width:100%; height:100%;"></model-viewer>
-        <div style="position:absolute; bottom:10px; left:12px; color:#d4af6a; font-size:11px; font-weight:bold;">Для фото загрузите: img/${d.id}-hero.png</div>
+        <div style="position:absolute; bottom:10px; left:12px; color:#38c8ff; font-size:11px; font-weight:bold;">Для фото загрузите: img/${d.id}-hero.png</div>
       </div>
     `;
   }
@@ -580,9 +580,9 @@ function renderSlider() {
   track.innerHTML = photos.map((item, i) => `
     <div class="slide ${i === slideIdx ? 'active' : ''}">
       <img src="${item.src}" alt="Фото ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:#00ffa3; text-align:center; padding:20px;">
+      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:#00b4ff; text-align:center; padding:20px;">
         <div style="font-size:16px; font-weight:900; margin-bottom:8px;">СЛОТ ГАЛЕРЕИ ${i + 1} • ${currentItem.name}</div>
-        <div style="color:#d4af6a; font-size:13px;">Загрузите файл <b>${item.src.replace('./img/', '')}</b> в папку <b>img</b> на GitHub</div>
+        <div style="color:#8fb3d9; font-size:13px;">Загрузите файл <b>${item.src.replace('./img/', '')}</b> в папку <b>img</b> на GitHub</div>
       </div>
       <div class="slide-caption">${item.caption}</div>
     </div>
@@ -612,28 +612,27 @@ function buildHotspots(d) {
 
   const allRows = [...(d.specs || [])];
 
-  // Широко разведённые координаты по деталям самолётов, ПВО и бронетехники
   const coords = d.cat === 'air' ? [
-    '0m 1.1m 7.5m',    // Носовой обтекатель / РЛС
-    '0m 2.2m 4.0m',    // Фонарь кабины экипажа
-    '6.5m 0.8m -1.0m', // Правая консоль крыла и пилоны
-    '-6.5m 0.8m -1.0m',// Левая консоль крыла и вооружение
-    '0m 1.5m -7.5m',   // Сопла двигателей / Хвост
-    '0m 3.5m -5.5m'    // Киль / Хвостовое оперение
+    '0m 1.1m 7.5m',
+    '0m 2.2m 4.0m',
+    '6.5m 0.8m -1.0m',
+    '-6.5m 0.8m -1.0m',
+    '0m 1.5m -7.5m',
+    '0m 3.5m -5.5m'
   ] : d.cat === 'ad' ? [
-    '0m 3.2m -0.8m',   // Радиолокационный пост / Верх модуля
-    '1.1m 2.4m -1.8m', // Правый пакет пусковых контейнеров
-    '-1.1m 2.4m -1.8m',// Левый пакет пусковых контейнеров
-    '0m 1.8m 3.2m',    // Бронированная кабина расчёта
-    '1.4m 0.7m 1.0m',  // Передняя ось шасси
-    '-1.4m 0.7m -2.5m' // Задняя тележка шасси
+    '0m 3.2m -0.8m',
+    '1.1m 2.4m -1.8m',
+    '-1.1m 2.4m -1.8m',
+    '0m 1.8m 3.2m',
+    '1.4m 0.7m 1.0m',
+    '-1.4m 0.7m -2.5m'
   ] : [
-    '0m 2.1m 0.1m',    // Башня и прицельный комплекс
-    '0m 1.5m 3.1m',    // Ствол орудия / Лоб
-    '1.5m 1.2m 0.8m',  // Правый борт / Динамическая защита
-    '-0.6m 2.5m -0.3m',// Крыша / Зенитный пулемёт
-    '0m 1.2m -2.4m',   // Корма / Моторно-трансмиссионное отделение
-    '1.5m 0.5m -0.5m'  // Ходовая часть / Гусеницы или колёса
+    '0m 2.1m 0.1m',
+    '0m 1.5m 3.1m',
+    '1.5m 1.2m 0.8m',
+    '-0.6m 2.5m -0.3m',
+    '0m 1.2m -2.4m',
+    '1.5m 0.5m -0.5m'
   ];
 
   return allRows.slice(0, coords.length).map((pair, idx) => `
@@ -655,14 +654,14 @@ document.getElementById('open-3d').onclick = function() {
   modal.style.display = 'block';
 
   mvBox.innerHTML = `
-    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; text-align:center; background:rgba(9,13,10,0.95); padding:22px; border:1px solid #00ffa3; z-index:200; box-shadow:0 0 30px rgba(0,255,163,0.3);">
-      <div id="prog-text" style="color:#00ffa3; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
-      <div style="width:100%; height:6px; background:#1b2b23; overflow:hidden;">
-        <div id="update-bar" style="width:5%; height:100%; background:#00ffa3; transition:width 0.15s;"></div>
+    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; text-align:center; background:rgba(6,10,16,0.95); padding:22px; border:1px solid #00b4ff; z-index:200; box-shadow:0 0 30px rgba(0,180,255,0.35);">
+      <div id="prog-text" style="color:#00b4ff; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
+      <div style="width:100%; height:6px; background:#112a47; overflow:hidden;">
+        <div id="update-bar" style="width:5%; height:100%; background:#00b4ff; transition:width 0.15s;"></div>
       </div>
     </div>
 
-    <model-viewer id="mv-full" src="${modelSrc}" camera-controls environment-image="neutral" tone-mapping="aces" shadow-intensity="1.5" shadow-softness="0.8" exposure="1.35" style="width:100%;height:100%;background:radial-gradient(circle,#172b20 0%,#070a08 100%);">
+    <model-viewer id="mv-full" src="${modelSrc}" camera-controls environment-image="neutral" tone-mapping="aces" shadow-intensity="1.5" shadow-softness="0.8" exposure="1.35" style="width:100%;height:100%;background:radial-gradient(circle,#0f233d 0%,#050910 100%);">
       ${buildHotspots(currentItem)}
     </model-viewer>
   `;
