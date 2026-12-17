@@ -864,3 +864,26 @@ document.getElementById('open-3d').onclick = function() {
 
 document.getElementById('close-3d').onclick = function() { modal.style.display = 'none'; mvBox.innerHTML = ''; };
 showHome('all');
+(function swapSpecificPhotos() {
+  const updates = {
+    t14: './img/1646946211999955_ekm-lHoE.jpg',       // Т-14 «Армата»
+    t90m: './img/images (4).jpg',                      // Т-90М «Прорыв»
+    bmp3k: './img/ppnwa33h2je61.jpg',                  // БМП-3 (ДЗ «Кактус»)
+    bmp3f: './img/bmp3.jpg',                           // БМП-3Ф (Морская)
+    btr82cage: './img/23314967_original.jpg',          // БТР-82АТ (Решётчатые экраны)
+    typhoon30: './img/images (10).jpg',                // Тайфун-ВДВ (30-мм БМ-30-Д)
+    typhoonbase: './img/k4386_taifunvdv-qfrkqik1-1505929051.jpg' // Тайфун-ВДВ (К-4386)
+  };
+
+  if (typeof items !== 'undefined') {
+    Object.entries(updates).forEach(([id, imgPath]) => {
+      const item = items.find(x => x.id === id);
+      if (item) {
+        item.hero = imgPath;
+        if (item.photos && item.photos.length > 0) {
+          item.photos[0].src = imgPath;
+        }
+      }
+    });
+  }
+})();
