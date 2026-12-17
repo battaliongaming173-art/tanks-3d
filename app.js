@@ -9,7 +9,7 @@ const tanksData = {
     catName: 'Сухопутные войска • Основные боевые танки',
     name: 'Т-80БВМ (Обр. 2022)',
     short: 'Модернизированный основной боевой танк с газотурбинным двигателем ГТД-1250 мощностью 1250 л.с., многоканальным прицелом «Сосна-У» и встроенной ДЗ «Реликт».',
-    heroImg: './img/t80-1.png',
+    heroImg: './img/t80-hero.png',
     model: './models/t80bvm-compressed-compressed.glb',
     stats: [
       { val: '46 т', lbl: 'Боевая масса' },
@@ -17,7 +17,11 @@ const tanksData = {
       { val: 'до 70 км/ч', lbl: 'Макс. скорость' },
       { val: '500 км', lbl: 'Запас хода' }
     ],
-    photos: ['./img/t80-1.png', './img/t80-2.png', './img/t80-3.png'],
+    photos: [
+      './img/t80-1.jpg.webp',
+      './img/t80-2.jpg.jpeg',
+      './img/t80-3.jpg.jpg'
+    ],
     desc: [
       'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом и прицелом «Сосна-У» с тепловизором, лазерным дальномером и автоматом сопровождения цели.',
       'Многоуровневая защита включает 5-слойную комбинированную броню, динамическую защиту 3-го поколения «Реликт» и решётчатые экраны. Газотурбинный ГТД-1250 обеспечивает уверенный пуск при морозах до -50 °C.'
@@ -60,7 +64,7 @@ window.showHome = function(filter = 'all') {
         <div class="tank-card" onclick="openTank('t80')">
           <div class="tank-card-img">
             <span class="tank-card-tag">Доступен 3D-осмотр</span>
-            <img src="${d.heroImg}" alt="${d.name}" onerror="this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend', '<div style=\\'color:#c8a96e;font-weight:bold;padding:20px;\\'>Загрузите t80-1.png в папку img</div>');">
+            <img src="${d.heroImg}" alt="${d.name}">
           </div>
           <div class="tank-card-body">
             <div>
@@ -90,8 +94,7 @@ window.openTank = function(id) {
   const img = document.getElementById('t-hero-img');
   const fb = document.getElementById('hero-fb');
   img.style.display = 'inline-block';
-  fb.style.display = 'none';
-  fb.innerHTML = 'Загрузите файл <b>t80-1.png</b> в папку <b>img</b>';
+  if (fb) fb.style.display = 'none';
   img.src = d.heroImg;
 
   document.getElementById('t-stats').innerHTML = d.stats.map(s =>
@@ -114,8 +117,7 @@ function renderSlider() {
   const track = document.getElementById('slider-track');
   track.innerHTML = photos.map((src, i) => `
     <div class="slide ${i === slideIdx ? 'active' : ''}">
-      <img src="${src}" alt="Фото ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <div class="slide-placeholder" style="display:none;">Фото ${i + 1} (переименуйте файл в папке <b>img</b> в <b>${src.replace('./img/', '')}</b>)</div>
+      <img src="${src}" alt="Фото ${i + 1}">
     </div>
   `).join('');
   document.getElementById('slide-cnt').innerText = `${slideIdx + 1} / ${photos.length}`;
