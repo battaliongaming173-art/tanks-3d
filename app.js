@@ -887,3 +887,17 @@ showHome('all');
     });
   }
 })();
+(function hideAllGalleries() {
+  const noGalCss = document.createElement('style');
+  noGalCss.textContent = `.slider-box { display: none !important; }`;
+  document.head.appendChild(noGalCss);
+
+  const origOpenTank = window.openTank;
+  window.openTank = function(id) {
+    origOpenTank(id);
+    const sb = document.querySelector('.slider-box');
+    if (sb && sb.previousElementSibling) {
+      sb.previousElementSibling.style.display = 'none';
+    }
+  };
+})();
