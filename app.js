@@ -948,15 +948,15 @@ showHome('all');
   const iconStyle = document.createElement('style');
   iconStyle.textContent = `
     .roe-prod-card svg.clean-icon {
-      width: 68px !important;
-      height: 68px !important;
+      width: 108px !important;
+      height: 74px !important;
       color: #0095ff;
       filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
       margin-bottom: 22px !important;
       transition: 0.3s !important;
       display: block !important;
     }
-    .roe-prod-card:hover svg.clean-icon { transform: scale(1.12) !important; }
+    .roe-prod-card:hover svg.clean-icon { transform: scale(1.08) !important; }
     .roe-land:hover svg.clean-icon { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
     .roe-air:hover svg.clean-icon { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
     .roe-navy:hover svg.clean-icon { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
@@ -965,10 +965,50 @@ showHome('all');
   document.head.appendChild(iconStyle);
 
   const cleanSvgs = {
-    'roe-land': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/><path d="M8 6l6 -3"/></svg>`,
-    'roe-air': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/></svg>`,
-    'roe-navy': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-3h8l1 -3h4v6"/><path d="M10 7v-3"/></svg>`,
-    'roe-ad': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><circle cx="15" cy="9" r="1"/></svg>`
+    'roe-land': `<svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Боевой танк с гусеничной лентой, катками, низкопрофильной башней и 125-мм пушкой с эжектором -->
+      <rect x="8" y="38" width="66" height="12" rx="6"/>
+      <circle cx="16" cy="44" r="3"/>
+      <circle cx="26.5" cy="44" r="3"/>
+      <circle cx="37" cy="44" r="3"/>
+      <circle cx="47.5" cy="44" r="3"/>
+      <circle cx="58" cy="44" r="3"/>
+      <circle cx="67" cy="44" r="2.5"/>
+      <path d="M12 38L19 31H64L71 38"/>
+      <line x1="16" y1="35" x2="66" y2="35"/>
+      <path d="M26 31L31 23H53L58 31"/>
+      <path d="M35 23V19H44V23"/>
+      <line x1="57" y1="26.5" x2="90" y2="25"/>
+      <rect x="72" y="24.2" width="7" height="3.2" rx="0.8"/>
+    </svg>`,
+    'roe-air': `<svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Боевой сверхзвуковой истребитель (Су-35 / Су-57) -->
+      <path d="M84 32L65 28L55 26L36 8L31 10L41 26L23 27L16 17L11 18L16 29L12 32L16 35L11 46L16 47L23 37L41 38L31 54L36 56L55 38L65 36L84 32Z"/>
+      <path d="M56 30.5L68 32L56 33.5"/>
+      <line x1="23" y1="27" x2="23" y2="37"/>
+      <line x1="16" y1="29" x2="16" y2="35"/>
+    </svg>`,
+    'roe-navy': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Оставляем этот боевой корабль со второго скриншота -->
+      <path d="M7 38H73L66 45.5H14.5L7 38Z"/>
+      <path d="M15.5 38V33.5H21.5V38"/>
+      <line x1="15.5" y1="35" x2="9.5" y2="33"/>
+      <path d="M24 38V29.5H31L34.5 21.5H41.5L45 29.5H54V34H67V38"/>
+      <path d="M36 21.5L38 11.5L40 21.5"/>
+      <line x1="34.5" y1="15.5" x2="41.5" y2="15.5"/>
+      <path d="M47 29.5V24.5H51V29.5"/>
+    </svg>`,
+    'roe-ad': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Оставляем эту ПУ С-400 со второго скриншота -->
+      <rect x="13" y="9" width="4.8" height="34"/>
+      <rect x="17.8" y="9" width="4.8" height="34"/>
+      <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
+      <circle cx="31" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+      <circle cx="40" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+      <circle cx="55" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+      <circle cx="64" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+      <path d="M55 29.5V35H66.5"/>
+    </svg>`
   };
 
   function setIcons() {
@@ -988,4 +1028,3 @@ showHome('all');
   };
   setIcons();
 })();
-
