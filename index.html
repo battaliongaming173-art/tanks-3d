@@ -2,223 +2,168 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>3D Справочник техники ВС РФ — Т-80БВМ</title>
+  <title>Т-80БВМ — Каталог бронетанковой техники</title>
   <style>
-    body { margin: 0; overflow: hidden; background: #14191f; font-family: Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0d1512; color: #e2ebe6; font-family: Arial, sans-serif; line-height: 1.5; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
     
-    /* Фон полигона и бегущая дорога */
-    #sky {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 55vh;
-      background: linear-gradient(to bottom, #10161d 0%, #24303c 70%, #38444d 100%);
-      z-index: 0;
-    }
-    #ground-wrap {
-      position: fixed; bottom: 0; left: 0; width: 100vw; height: 48vh;
-      perspective: 450px; overflow: hidden; z-index: 1;
-      background: #1d221b;
-    }
-    #road {
-      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-      transform: rotateX(68deg);
-      background-color: #272c23;
-      background-image: 
-        repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(0,0,0,0.45) 38px, rgba(0,0,0,0.45) 44px),
-        linear-gradient(90deg, transparent 42%, #191d17 42%, #191d17 47%, transparent 47%, transparent 53%, #191d17 53%, #191d17 58%, transparent 58%);
-      background-size: 100% 88px, 100% 100%;
-    }
-    @keyframes driveAnim {
-      from { background-position: 0 0, 0 0; }
-      to { background-position: 0 880px, 0 0; }
-    }
-    .driving-road {
-      animation: driveAnim 1.2s linear infinite;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #24382f; padding-bottom: 20px; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+    .title-block h1 { margin: 0; font-size: 32px; color: #ffffff; letter-spacing: 0.5px; }
+    .title-block span { color: #7fa393; font-size: 13px; text-transform: uppercase; }
+    .btn-3d { background: #1e7a53; color: #ffffff; border: 1px solid #35b57e; padding: 14px 28px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+    .btn-3d:hover { background: #269667; box-shadow: 0 0 15px rgba(53, 181, 126, 0.4); }
 
-    model-viewer {
-      position: relative; z-index: 5;
-      width: 100vw; height: 100vh;
-      background-color: transparent;
-      --poster-color: transparent;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+    .stat-card { background: #131f1a; border: 1px solid #23382e; padding: 18px; border-radius: 4px; border-left: 3px solid #35b57e; }
+    .stat-val { font-size: 24px; font-weight: bold; color: #35b57e; margin-bottom: 4px; }
+    .stat-lbl { font-size: 13px; color: #9ab5a8; }
 
-    #menu { position: absolute; top: 15px; left: 15px; z-index: 10; background: rgba(20, 25, 30, 0.92); padding: 15px; border-radius: 8px; border: 1px solid #3a4450; }
-    #menu h3 { margin: 0 0 10px 0; color: #8fa1b3; font-size: 14px; text-transform: uppercase; }
-    .nav-btn { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
-    .nav-btn:hover { background: #3d4957; }
-    .action-btn { background: #006652; color: #00ffcc; border: 1px solid #00ffcc; }
-    .action-btn:hover { background: #00886d; }
-    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; max-width: 240px; }
+    .section-title { font-size: 20px; color: #ffffff; border-bottom: 1px solid #24382f; padding-bottom: 8px; margin: 25px 0 15px; }
+    .desc-text { color: #c7d6ce; font-size: 15px; margin-bottom: 20px; }
+    .photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 30px; }
+    .photo-box { background: #131f1a; border: 1px solid #23382e; height: 210px; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #6c8a7c; font-size: 14px; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Интерактивные точки на танке */
-    .hotspot {
-      width: 18px; height: 18px; border-radius: 50%;
-      background: #00ffcc; border: 2px solid #121518;
-      box-shadow: 0 0 10px #00ffcc; cursor: pointer;
-      transition: transform 0.2s;
-    }
-    .hotspot:hover { transform: scale(1.4); background: #ffffff; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    .specs-table td { padding: 12px 15px; border-bottom: 1px solid #1f3028; font-size: 14px; }
+    .specs-table td:first-child { color: #8aa899; width: 45%; }
+    .specs-table td:last-child { color: #ffffff; font-weight: bold; }
 
-    /* Всплывающая карточка с ТТХ */
-    .card {
-      display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
-      width: 340px; background: rgba(14, 18, 22, 0.96); color: #dce4ec;
-      padding: 14px; border-left: 4px solid #00ffcc; border-radius: 4px;
-      font-size: 13px; line-height: 1.4; text-align: left;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.85); pointer-events: none; z-index: 30;
-    }
-    .hotspot:hover .card, .hotspot:focus .card { display: block; }
-    .card .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #26303a; padding-bottom: 4px; }
-    .card ul { margin: 0; padding-left: 16px; }
-    .card li { margin-bottom: 4px; }
+    #viewer-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0b110e; z-index: 100; }
+    model-viewer { width: 100%; height: 100%; background: radial-gradient(circle at center, #182620 0%, #090e0c 100%); }
+    .viewer-ui { position: absolute; top: 20px; left: 20px; z-index: 110; display: flex; gap: 10px; flex-wrap: wrap; }
+    .ui-btn { background: #14221c; color: #e2ebe6; border: 1px solid #35b57e; padding: 11px 18px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .ui-btn:hover { background: #1e7a53; color: #ffffff; }
+    .close-btn { border-color: #c94a4a; color: #ff8a8a; }
+    .close-btn:hover { background: #8f2929; color: #ffffff; }
   </style>
 </head>
 <body>
-  <div id="sky"></div>
-  <div id="ground-wrap"><div id="road"></div></div>
 
-  <div id="menu">
-    <h3>Техника ВС РФ</h3>
-    <button class="nav-btn" id="btn-t80">Т-80БВМ (Обр. 2022)</button>
-    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Полигон)</button>
-    <div id="status">Загрузка 3D-модуля...</div>
+  <div class="container">
+    <div class="top-bar">
+      <div class="title-block">
+        <span>Сухопутные войска • Основные боевые танки</span>
+        <h1>Т-80БВМ (Обр. 2022)</h1>
+      </div>
+      <button class="btn-3d" id="open-3d">Посмотреть в 3D</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val">46 т</div><div class="stat-lbl">Боевая масса</div></div>
+      <div class="stat-card"><div class="stat-val">3 чел.</div><div class="stat-lbl">Экипаж</div></div>
+      <div class="stat-card"><div class="stat-val">до 70 км/ч</div><div class="stat-lbl">Макс. скорость по шоссе</div></div>
+      <div class="stat-card"><div class="stat-val">500 км</div><div class="stat-lbl">Запас хода</div></div>
+    </div>
+
+    <h2 class="section-title">Галерея</h2>
+    <div class="photos-grid">
+      <div class="photo-box"><img src="./img/t80-1.jpg" alt="Т-80БВМ вид спереди" onerror="this.style.display='none'; this.parentNode.innerText='Фото 1 (положите t80-1.jpg в папку img)'"></div>
+      <div class="photo-box"><img src="./img/t80-2.jpg" alt="Т-80БВМ на полигоне" onerror="this.style.display='none'; this.parentNode.innerText='Фото 2 (положите t80-2.jpg в папку img)'"></div>
+    </div>
+
+    <h2 class="section-title">Описание</h2>
+    <p class="desc-text">
+      Модернизированный основной боевой танк Т-80БВМ оснащён многоканальным прицелом наводчика «Сосна-У», усовершенствованной 125-мм гладкоствольной пушкой 2А46М-4 с возможностью пуска управляемых ракет и комплексом встроенной динамической защиты 3-го поколения «Реликт». Газотурбинная силовая установка ГТД-1250 мощностью 1250 л.с. обеспечивает высокую удельную мощность, манёвренность и гарантированный запуск при экстремально низких температурах.
+    </p>
+
+    <h2 class="section-title">Основные характеристики</h2>
+    <table class="specs-table">
+      <tr><td>Боевая масса, т</td><td>46</td></tr>
+      <tr><td>Двигатель</td><td>Газотурбинный ГТД-1250 (1250 л.с., до 26 650 об/мин)</td></tr>
+      <tr><td>Основное вооружение</td><td>125-мм гладкоствольная пушка 2А46М-4 (БК 45 выстрелов)</td></tr>
+      <tr><td>Прицельный комплекс</td><td>Многоканальный «Сосна-У» (тепловизор, лазерный дальномер, АСЦ)</td></tr>
+      <tr><td>Динамическая защита</td><td>Встроенная ДЗ «Реликт» (элементы 4С23 и 4С24) + решётчатые экраны</td></tr>
+      <tr><td>Бронирование корпуса (лоб / борт)</td><td>5-слойная комбинированная ВЛД (68°) / 80-мм монолитные борта + экраны</td></tr>
+      <tr><td>Дополнительное вооружение</td><td>12,7-мм зенитный пулемёт НСВТ «Утёс» (300 патронов) и 7,62-мм ПКТ</td></tr>
+    </table>
   </div>
 
-  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1.5" exposure="1.2" rotation-per-second="20deg">
-    
-    <!-- Точка 1: Башня -->
-    <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m">
-      <div class="card">
-        <span class="title">Башня и прицел «Сосна-У»</span>
-        <ul>
-          <li><b>Броня:</b> Литая сталь высокой твёрдости + корундовые (керамические) и полиуретановые ячейки</li>
-          <li><b>Прицел:</b> Многоканальный «Сосна-У» (тепловизор, лазерный дальномер, АСЦ до 5000 м)</li>
-          <li><b>Защита:</b> Система дымовых завес 902Б «Туча» (8 гранатомётов)</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 2: Пушка -->
-    <button class="hotspot" slot="hotspot-gun" data-position="0m 1.45m 2.6m" data-normal="0m 1m 0m">
-      <div class="card">
-        <span class="title">125-мм гладкоствольная пушка 2А46М-4</span>
-        <ul>
-          <li><b>Скорострельность:</b> до 8 выстр./мин (механизм заряжания на 28 выстрелов, общий БК — 45)</li>
-          <li><b>Снаряды:</b> Удлинённые БОПС «Свинец-1/2» (пробитие до 700–740 мм с 2 км)</li>
-          <li><b>Ракеты:</b> ПТУР 9М119М «Инвар» (дальность стрельбы до 5 км)</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 3: Корпус, бортовая броня и двигатель -->
-    <button class="hotspot" slot="hotspot-hull" data-position="0m 1.1m -1.8m" data-normal="0m 1m 0m">
-      <div class="card">
-        <span class="title">Бронекорпус, борта и двигатель ГТД-1250</span>
-        <ul>
-          <li><b>Боевая масса:</b> 46 тонн</li>
-          <li><b>Лоб (ВЛД, угол 68°):</b> 50мм сталь + 35мм стеклотекстолит + 50мм сталь + 35мм стеклотекстолит + 50мм сталь</li>
-          <li><b>Бортовая броня:</b> 80-мм монолитные бронелисты в районе обитаемого отделения (70-мм в районе МТО) + резинотканевые экраны со стальными листами и мягкие контейнеры ДЗ «Реликт» (4С24)</li>
-          <li><b>Двигатель:</b> ГТД-1250 (1250 л.с., обороты турбины до 26 650 об/мин)</li>
-          <li><b>Подвижность:</b> 70 км/ч по шоссе (до 80 км/ч без ограничителя), запас хода 500 км</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 4: ДЗ Реликт -->
-    <button class="hotspot" slot="hotspot-era" data-position="1.35m 0.95m 0.5m" data-normal="1m 0m 0m">
-      <div class="card">
-        <span class="title">Встроенная ДЗ «Реликт» (3-е поколение)</span>
-        <ul>
-          <li><b>Элементы:</b> 4С23 (на ВЛД и скулах башни)</li>
-          <li><b>Защита:</b> Снижает бронепробитие современных БОПС до 50%, полностью нейтрализует тандемные ПТУР</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 5: Ходовая часть -->
-    <button class="hotspot" slot="hotspot-tracks" data-position="1.4m 0.45m -0.5m" data-normal="1m 0m 0m">
-      <div class="card">
-        <span class="title">Ходовая часть и трансмиссия</span>
-        <ul>
-          <li><b>Трансмиссия:</b> Планетарная, 4 передачи вперёд / 1 назад</li>
-          <li><b>Гусеницы:</b> С резинометаллическим шарниром (РМШ) и обрезиненными беговыми дорожками</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 6: Зенитный пулемёт НСВТ «Утёс» -->
-    <button class="hotspot" slot="hotspot-mg" data-position="-0.45m 2.25m -0.15m" data-normal="0m 1m 0m">
-      <div class="card">
-        <span class="title">12,7-мм зенитный пулемёт НСВТ «Утёс»</span>
-        <ul>
-          <li><b>Калибр:</b> 12,7×108 мм</li>
-          <li><b>Скорострельность:</b> 700–800 выстр./мин</li>
-          <li><b>Прицельная дальность:</b> до 2000 м по наземным целям, до 1500 м по воздушным</li>
-          <li><b>Боекомплект:</b> 300 патронов</li>
-        </ul>
-      </div>
-    </button>
-
-    <!-- Точка 7: Решётчатые экраны -->
-    <button class="hotspot" slot="hotspot-slat" data-position="0m 1.15m -3.3m" data-normal="0m 0m -1m">
-      <div class="card">
-        <span class="title">Противокумулятивные решётчатые экраны</span>
-        <ul>
-          <li><b>Назначение:</b> Защита кормы башни и МТО от гранат РПГ-7 и ПТУР</li>
-          <li><b>Принцип действия:</b> Разрушение кумулятивной воронки или замыкание цепи взрывателя до срабатывания</li>
-        </ul>
-      </div>
-    </button>
-
-  </model-viewer>
+  <div id="viewer-modal">
+    <div class="viewer-ui">
+      <button class="ui-btn" id="toggle-anim">▶ Вращение башни и ствола</button>
+      <button class="ui-btn close-btn" id="close-3d">✕ Вернуться к описанию</button>
+    </div>
+    <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2"></model-viewer>
+  </div>
 
   <script>
-    const statusEl = document.getElementById('status');
-    const mv = document.getElementById('mv');
-    const btnDrive = document.getElementById('btn-drive');
-    const road = document.getElementById('road');
-
     const s = document.createElement('script');
     s.type = 'module';
     s.src = ['ht', 'tps://', 'ajax.googleapis', '.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js'].join('');
-    s.onload = () => { statusEl.innerText = 'Модуль готов. Загрузка танка...'; };
     document.head.appendChild(s);
 
-    let isDriving = false;
+    const modal = document.getElementById('viewer-modal');
+    const mv = document.getElementById('mv');
+    const animBtn = document.getElementById('toggle-anim');
+
+    let isAnimating = false;
     let time = 0;
+    let turretPivot = null;
+    let gunPivot = null;
+
+    document.getElementById('open-3d').onclick = () => { modal.style.display = 'block'; };
+    document.getElementById('close-3d').onclick = () => {
+      modal.style.display = 'none';
+      isAnimating = false;
+      animBtn.innerText = '▶ Вращение башни и ствола';
+    };
 
     mv.addEventListener('load', () => {
-      statusEl.innerText = 'Готово! Наведите на точки или включите Тест-драйв.';
+      const syms = Object.getOwnPropertySymbols(mv);
+      for (const sym of syms) {
+        const scene = mv[sym];
+        if (scene && scene.isScene) {
+          const turretNodes = [];
+          const gunNodes = [];
+
+          scene.traverse((obj) => {
+            if (!obj.isMesh) return;
+            obj.geometry.computeBoundingBox();
+            const center = obj.geometry.boundingBox.getCenter(obj.position.clone());
+            obj.localToWorld(center);
+
+            const n = (obj.name || '').toLowerCase();
+            if (n.includes('gun')) {
+              gunNodes.push(obj);
+            } else if (n.includes('turret') || n.includes('mg') || center.y > 1.25) {
+              turretNodes.push(obj);
+            }
+          });
+
+          if (turretNodes.length > 0) {
+            const Group = scene.constructor;
+            turretPivot = new Group();
+            turretPivot.position.set(0, 1.5, 0);
+            scene.add(turretPivot);
+            turretNodes.forEach(n => turretPivot.attach(n));
+
+            if (gunNodes.length > 0) {
+              gunPivot = new Group();
+              gunPivot.position.set(0, 1.45, 0.8);
+              turretPivot.add(gunPivot);
+              gunNodes.forEach(n => gunPivot.attach(n));
+            }
+          }
+        }
+      }
     });
 
-    btnDrive.onclick = () => {
-      isDriving = !isDriving;
-      if (isDriving) {
-        road.classList.add('driving-road');
-        mv.setAttribute('camera-orbit', '35deg 75deg 105%');
-        btnDrive.innerText = '⏸ Остановить тест-драйв';
-        statusEl.innerText = 'Марш по полигону: ГТД-1250 на оборотах.';
-      } else {
-        road.classList.remove('driving-road');
-        mv.style.transform = 'translateY(0px) rotate(0deg)';
-        btnDrive.innerText = '▶ Тест-драйв (Полигон)';
-        statusEl.innerText = 'Остановка.';
-      }
+    animBtn.onclick = () => {
+      isAnimating = !isAnimating;
+      animBtn.innerText = isAnimating ? '⏸ Остановить башню и ствол' : '▶ Вращение башни и ствола';
     };
 
-    function animate() {
-      requestAnimationFrame(animate);
-      if (isDriving) {
-        time += 0.25;
-        const bounce = Math.sin(time * 2.2) * 2;
-        const pitch = Math.sin(time * 0.9) * 0.5;
-        mv.style.transform = `translateY(${bounce}px) rotate(${pitch}deg)`;
+    function loop() {
+      requestAnimationFrame(loop);
+      if (isAnimating) {
+        time += 0.02;
+        if (turretPivot) turretPivot.rotation.y = Math.sin(time * 0.7) * 0.65;
+        if (gunPivot) gunPivot.rotation.x = Math.sin(time * 1.4) * 0.12 - 0.04;
       }
     }
-    animate();
-
-    document.getElementById('btn-t80').onclick = () => {
-      mv.src = './models/t80bvm-compressed-compressed.glb';
-    };
+    loop();
   </script>
 </body>
 </html>
