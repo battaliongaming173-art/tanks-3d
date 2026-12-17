@@ -944,133 +944,55 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
-(function initRoeProductionCards() {
-  if (!document.getElementById('roe-svg-sprite')) {
-    document.body.insertAdjacentHTML('afterbegin', `
-      <svg id="roe-svg-sprite" xmlns="http://w3.org" style="display:none;">
-        <!-- 1. Сухопутные войска: Бронеавтомобиль Тигр с ПТРК сверху (1-в-1 как на скриншоте) -->
-        <symbol id="icon-roe-land" viewBox="0 0 80 60">
-          <path d="M9 40H15C15 35.5 18.5 32 23 32C27.5 32 31 35.5 31 40H49C49 35.5 52.5 32 57 32C61.5 32 65 35.5 65 40H71V27L63 20H46L39 16H11V40Z"/>
-          <circle cx="23" cy="40" r="5.5" fill="#081324"/>
-          <circle cx="23" cy="40" r="2"/>
-          <circle cx="57" cy="40" r="5.5" fill="#081324"/>
-          <circle cx="57" cy="40" r="2"/>
-          <path d="M47 20H59.5L63.5 25.5H47V20Z"/>
-          <rect x="33" y="20" width="10" height="5.5" rx="0.5"/>
-          <rect x="17" y="20" width="12" height="5.5" rx="0.5"/>
-          <path d="M26 16V12H34V16"/>
-          <path d="M21 9.5L41 4.5L42 7.2L22 12.2Z"/>
-          <path d="M23 13.2L43 8.2L43.6 10.8L23.6 15.8Z"/>
-        </symbol>
-
-        <!-- 2. ВКС: Стреловидный истребитель под углом вверх-вправо (1-в-1 как на скриншоте) -->
-        <symbol id="icon-roe-air" viewBox="0 0 80 60">
-          <path d="M64 16L48 21.5L29 10L24.5 13L35.5 25.5L21 30.5L14 26.5L10.5 28.5L17.5 36L14.5 43.5L17.5 45.5L25 39L32 46.5L34.5 43.5L30.5 36L44 31.5L56 43.5L59.5 39.5L48 25L64 16Z"/>
-          <path d="M46 23.5L54.5 20.5"/>
-        </symbol>
-
-        <!-- 3. ВМФ: Корвет с носовой башней, мачтой и вертолётной палубой (1-в-1 как на скриншоте) -->
-        <symbol id="icon-roe-navy" viewBox="0 0 80 60">
-          <path d="M7 38H73L66 45.5H14.5L7 38Z"/>
-          <path d="M15.5 38V33.5H21.5V38"/>
-          <line x1="15.5" y1="35" x2="9.5" y2="33"/>
-          <path d="M24 38V29.5H31L34.5 21.5H41.5L45 29.5H54V34H67V38"/>
-          <path d="M36 21.5L38 11.5L40 21.5"/>
-          <line x1="34.5" y1="15.5" x2="41.5" y2="15.5"/>
-          <path d="M47 29.5V24.5H51V29.5"/>
-        </symbol>
-
-        <!-- 4. ПВО: ПУ С-400 с вертикальными контейнерами слева (1-в-1 как на скриншоте) -->
-        <symbol id="icon-roe-ad" viewBox="0 0 80 60">
-          <rect x="13" y="9" width="4.8" height="34"/>
-          <rect x="17.8" y="9" width="4.8" height="34"/>
-          <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
-          <circle cx="31" cy="42" r="3.2" fill="#081324"/>
-          <circle cx="40" cy="42" r="3.2" fill="#081324"/>
-          <circle cx="55" cy="42" r="3.2" fill="#081324"/>
-          <circle cx="64" cy="42" r="3.2" fill="#081324"/>
-          <path d="M55 29.5V35H66.5"/>
-        </symbol>
-      </svg>
-    `);
+(function loadCleanMilitaryIcons() {
+  if (!document.getElementById('fa-icons-cdn')) {
+    const link = document.createElement('link');
+    link.id = 'fa-icons-cdn';
+    link.rel = 'stylesheet';
+    link.href = 'https://cloudflare.com';
+    document.head.appendChild(link);
   }
 
-  const roeCardsCss = document.createElement('style');
-  roeCardsCss.textContent = `
-    .production-card-icon {
-      width: 96px !important;
-      height: 72px !important;
-      fill: none !important;
-      stroke: currentColor !important;
-      stroke-width: 2 !important;
-      stroke-linecap: round !important;
-      stroke-linejoin: round !important;
+  const faStyle = document.createElement('style');
+  faStyle.textContent = `
+    .roe-prod-card i.mil-icon {
+      font-size: 56px !important;
+      color: #0095ff;
+      filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
       margin-bottom: 24px !important;
       transition: 0.3s !important;
+      display: block !important;
     }
-    /* Сухопутные войска — зелёная подсветка при наведении (production-card-green) */
-    .roe-land:hover {
-      border-color: #2ecc71 !important;
-      background-image: linear-gradient(180deg, rgba(46, 204, 113, 0.32) 0%, rgba(7, 22, 13, 0.94) 50%, rgba(46, 204, 113, 0.32) 100%), linear-gradient(rgba(46, 204, 113, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(46, 204, 113, 0.1) 1px, transparent 1px) !important;
-      box-shadow: 0 0 38px rgba(46, 204, 113, 0.45), inset 0 0 35px rgba(46, 204, 113, 0.25) !important;
-    }
-    .roe-land:hover .production-card-icon, .roe-land:hover .roe-prod-title {
-      color: #2ecc71 !important;
-      filter: drop-shadow(0 0 18px #2ecc71) !important;
-    }
-
-    /* ВКС — светло-голубая подсветка при наведении (production-card-lightblue) */
-    .roe-air:hover {
-      border-color: #38bdf8 !important;
-      background-image: linear-gradient(180deg, rgba(56, 189, 248, 0.35) 0%, rgba(7, 19, 28, 0.94) 50%, rgba(56, 189, 248, 0.35) 100%), linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px) !important;
-      box-shadow: 0 0 38px rgba(56, 189, 248, 0.48), inset 0 0 35px rgba(56, 189, 248, 0.28) !important;
-    }
-    .roe-air:hover .production-card-icon, .roe-air:hover .roe-prod-title {
-      color: #5cd6ff !important;
-      filter: drop-shadow(0 0 18px #38bdf8) !important;
-    }
-
-    /* ВМФ — глубокая синяя подсветка при наведении */
-    .roe-navy:hover {
-      border-color: #0088ff !important;
-      background-image: linear-gradient(180deg, rgba(0, 136, 255, 0.38) 0%, rgba(6, 14, 28, 0.94) 50%, rgba(0, 136, 255, 0.38) 100%), linear-gradient(rgba(0, 136, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 136, 255, 0.1) 1px, transparent 1px) !important;
-      box-shadow: 0 0 38px rgba(0, 136, 255, 0.5), inset 0 0 35px rgba(0, 136, 255, 0.3) !important;
-    }
-    .roe-navy:hover .production-card-icon, .roe-navy:hover .roe-prod-title {
-      color: #33a1ff !important;
-      filter: drop-shadow(0 0 18px #0088ff) !important;
-    }
-
-    /* ПВО — оранжево-медная подсветка при наведении (production-card-brown, как на скриншоте) */
-    .roe-ad:hover {
-      border-color: #ff7b00 !important;
-      background-image: linear-gradient(180deg, rgba(255, 123, 0, 0.35) 0%, rgba(22, 13, 6, 0.94) 50%, rgba(255, 123, 0, 0.35) 100%), linear-gradient(rgba(255, 123, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 123, 0, 0.1) 1px, transparent 1px) !important;
-      box-shadow: 0 0 38px rgba(255, 123, 0, 0.45), inset 0 0 35px rgba(255, 123, 0, 0.25) !important;
-    }
-    .roe-ad:hover .production-card-icon, .roe-ad:hover .roe-prod-title {
-      color: #ff8c1a !important;
-      filter: drop-shadow(0 0 18px #ff7b00) !important;
-    }
+    .roe-prod-card:hover i.mil-icon { transform: scale(1.12) !important; }
+    .roe-land:hover i.mil-icon { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
+    .roe-air:hover i.mil-icon { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
+    .roe-navy:hover i.mil-icon { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
+    .roe-ad:hover i.mil-icon { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
   `;
-  document.head.appendChild(roeCardsCss);
+  document.head.appendChild(faStyle);
 
-  const origShowHome = window.showHome;
-  window.showHome = function(filter = 'all') {
-    origShowHome(filter);
-    if (filter === 'all') {
-      const spriteMap = {
-        'roe-land': '#icon-roe-land',
-        'roe-air': '#icon-roe-air',
-        'roe-navy': '#icon-roe-navy',
-        'roe-ad': '#icon-roe-ad'
-      };
-      Object.entries(spriteMap).forEach(([cls, href]) => {
-        const oldSvg = document.querySelector(`.${cls} svg`);
-        if (oldSvg) {
-          oldSvg.outerHTML = `<svg class="production-card-icon svg-icon"><use href="${href}"></use></svg>`;
-        }
-      });
-    }
+  const iconMap = {
+    'roe-land': '<i class="fa-solid fa-truck-monster mil-icon"></i>',
+    'roe-air': '<i class="fa-solid fa-jet-fighter-up mil-icon"></i>',
+    'roe-navy': '<i class="fa-solid fa-ship mil-icon"></i>',
+    'roe-ad': '<i class="fa-solid fa-rocket mil-icon"></i>'
   };
-  window.showHome('all');
+
+  function setIcons() {
+    Object.entries(iconMap).forEach(([cls, html]) => {
+      const card = document.querySelector(`.${cls}`);
+      if (card) {
+        const oldIcon = card.querySelector('svg, i.mil-icon');
+        if (oldIcon) oldIcon.outerHTML = html;
+      }
+    });
+  }
+
+  const prevShowHome = window.showHome;
+  window.showHome = function(filter = 'all') {
+    prevShowHome(filter);
+    if (filter === 'all') setIcons();
+  };
+  setIcons();
 })();
+
