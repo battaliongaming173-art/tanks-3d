@@ -1,6 +1,5 @@
 const extraCss = document.createElement('style');
 extraCss.textContent = `
-  /* Мощный неоново-изумрудный и песчано-зелёный фон в тактическую клетку */
   body {
     background-color: #090e0a !important;
     background-image: 
@@ -13,34 +12,12 @@ extraCss.textContent = `
     color: #f0ede4 !important;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
   }
-
-  /* Неоновая шапка и навигация */
-  header {
-    background: rgba(8, 13, 10, 0.96) !important;
-    border-bottom: 2px solid #00ffa3 !important;
-    box-shadow: 0 0 30px rgba(0, 255, 163, 0.25) !important;
-  }
-  .brand {
-    letter-spacing: 2px !important; font-weight: 900 !important;
-    color: #ffffff !important; text-shadow: 0 0 15px rgba(0, 255, 163, 0.6);
-  }
-  .brand-badge {
-    background: #00ffa3 !important; color: #060a08 !important;
-    font-weight: 900 !important; border: none !important;
-    box-shadow: 0 0 18px #00ffa3 !important;
-    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-  }
-  .nav-link:hover, .nav-item:hover .nav-link {
-    color: #00ffa3 !important; text-shadow: 0 0 10px rgba(0, 255, 163, 0.6);
-    border-bottom: 3px solid #00ffa3 !important;
-  }
-  .dropdown {
-    background: #0c140f !important; border: 1px solid #00ffa3 !important;
-    box-shadow: 0 10px 35px rgba(0, 255, 163, 0.25) !important;
-  }
+  header { background: rgba(8, 13, 10, 0.96) !important; border-bottom: 2px solid #00ffa3 !important; box-shadow: 0 0 30px rgba(0, 255, 163, 0.25) !important; }
+  .brand { letter-spacing: 2px !important; font-weight: 900 !important; color: #ffffff !important; text-shadow: 0 0 15px rgba(0, 255, 163, 0.6); }
+  .brand-badge { background: #00ffa3 !important; color: #060a08 !important; font-weight: 900 !important; border: none !important; box-shadow: 0 0 18px #00ffa3 !important; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+  .nav-link:hover, .nav-item:hover .nav-link { color: #00ffa3 !important; text-shadow: 0 0 10px rgba(0, 255, 163, 0.6); border-bottom: 3px solid #00ffa3 !important; }
+  .dropdown { background: #0c140f !important; border: 1px solid #00ffa3 !important; box-shadow: 0 10px 35px rgba(0, 255, 163, 0.25) !important; }
   .dropdown a:hover { background: #162b21 !important; color: #00ffa3 !important; }
-
-  /* Главный баннер и витрина техники с неоновым контуром */
   .home-banner, .hero-showcase {
     background: linear-gradient(125deg, #16291d 0%, #0b120d 55%, #2b2514 100%) !important;
     border: 1px solid #00ffa3 !important; border-left: 6px solid #00ffa3 !important;
@@ -49,73 +26,32 @@ extraCss.textContent = `
   }
   .home-banner h1, .hero-left h1 { text-shadow: 0 0 18px rgba(0, 255, 163, 0.35); }
   .hero-sub { color: #d4af6a !important; text-shadow: 0 0 8px rgba(212, 175, 106, 0.4); }
-
-  /* Неоновые и песчаные кнопки */
-  .btn-3d, .btn-go {
-    background: linear-gradient(90deg, #00ffa3 0%, #00cc82 100%) !important;
-    color: #060a08 !important; font-weight: 900 !important; letter-spacing: 1px !important;
-    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important;
-    border: none !important; box-shadow: 0 0 20px rgba(0, 255, 163, 0.5) !important;
-  }
-  .btn-3d:hover, .btn-go:hover {
-    background: #d4af6a !important; box-shadow: 0 0 25px #d4af6a !important;
-  }
-
-  .ui-btn {
-    background: #121c15 !important; color: #efece3 !important;
-    border: 1px solid #3c6e58 !important;
-    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important;
-  }
-  .ui-btn:hover {
-    border-color: #00ffa3 !important; color: #00ffa3 !important;
-    box-shadow: 0 0 15px rgba(0, 255, 163, 0.35) !important;
-  }
-
-  /* Карточки техники с неоновой обводкой */
-  .stat-card, .tank-card, .feature-box {
-    background: linear-gradient(160deg, #131f17 0%, #0a100c 100%) !important;
-    border: 1px solid #2c5443 !important; border-left: 4px solid #d4af6a !important;
-    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important;
-    transition: 0.25s !important;
-  }
-  .tank-card:hover {
-    border-color: #00ffa3 !important; border-left-color: #00ffa3 !important;
-    box-shadow: 0 0 30px rgba(0, 255, 163, 0.3) !important;
-    transform: translateY(-4px) !important;
-  }
-  .tank-card-tag {
-    border-color: #00ffa3 !important; color: #00ffa3 !important;
-    box-shadow: 0 0 10px rgba(0, 255, 163, 0.3);
-  }
+  .btn-3d, .btn-go { background: linear-gradient(90deg, #00ffa3 0%, #00cc82 100%) !important; color: #060a08 !important; font-weight: 900 !important; letter-spacing: 1px !important; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important; border: none !important; box-shadow: 0 0 20px rgba(0, 255, 163, 0.5) !important; }
+  .btn-3d:hover, .btn-go:hover { background: #d4af6a !important; box-shadow: 0 0 25px #d4af6a !important; }
+  .ui-btn { background: #121c15 !important; color: #efece3 !important; border: 1px solid #3c6e58 !important; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important; }
+  .ui-btn:hover { border-color: #00ffa3 !important; color: #00ffa3 !important; box-shadow: 0 0 15px rgba(0, 255, 163, 0.35) !important; }
+  .stat-card, .tank-card, .feature-box { background: linear-gradient(160deg, #131f17 0%, #0a100c 100%) !important; border: 1px solid #2c5443 !important; border-left: 4px solid #d4af6a !important; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%) !important; transition: 0.25s !important; }
+  .tank-card:hover { border-color: #00ffa3 !important; border-left-color: #00ffa3 !important; box-shadow: 0 0 30px rgba(0, 255, 163, 0.3) !important; transform: translateY(-4px) !important; }
+  .tank-card-tag { border-color: #00ffa3 !important; color: #00ffa3 !important; box-shadow: 0 0 10px rgba(0, 255, 163, 0.3); }
   .stat-val { color: #00ffa3 !important; font-size: 28px !important; text-shadow: 0 0 15px rgba(0, 255, 163, 0.55); }
-
   .section-title { border-bottom: 1px solid #2c5443 !important; position: relative !important; padding-bottom: 12px !important; }
   .section-title::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 120px; height: 3px; background: #00ffa3; box-shadow: 0 0 12px #00ffa3; }
-
-  /* Галерея и таблица */
   .slider-box { position: relative !important; width: 100% !important; height: 500px !important; background: #090d0a !important; border: 1px solid #00ffa3 !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.2) !important; overflow: hidden !important; margin-bottom: 40px !important; }
   .slide img { width: 100%; height: 100%; object-fit: cover; }
   .slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(9,13,10,0.96) 0%, transparent 100%); padding: 35px 25px 18px; color: #ffffff; font-size: 14px; font-weight: 700; text-transform: uppercase; border-left: 4px solid #00ffa3; }
   .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9, 13, 10, 0.92); color: #00ffa3; border: 1px solid #00ffa3; width: 52px; height: 52px; font-size: 22px; cursor: pointer; z-index: 15; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
   .slider-btn:hover { background: #00ffa3; color: #090d0a; box-shadow: 0 0 15px #00ffa3; }
-  .specs-table { background: #0e1611 !important; border: 1px solid #2c5443 !important; }
-  .specs-table tr:nth-child(even) { background: #131f17 !important; }
-  .specs-table td { border-bottom: 1px solid #223d31 !important; }
-
-  /* Неоновые точки внутри 3D-модели */
-  .hotspot {
-    width: 20px !important; height: 20px !important; border-radius: 50% !important;
-    background: #00ffa3 !important; border: 2px solid #060a08 !important;
-    box-shadow: 0 0 15px #00ffa3, 0 0 25px #00ffa3 !important;
-  }
+  .specs-table { background: linear-gradient(180deg, #0c1711 0%, #080e0b 100%) !important; border: 1px solid #00ffa3 !important; border-left: 4px solid #00ffa3 !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.2), inset 0 0 30px rgba(0, 255, 163, 0.05) !important; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%) !important; }
+  .specs-table tr { transition: background 0.2s, box-shadow 0.2s !important; }
+  .specs-table tr:nth-child(even) { background: rgba(0, 255, 163, 0.04) !important; }
+  .specs-table tr:hover { background: rgba(0, 255, 163, 0.14) !important; box-shadow: inset 4px 0 0 #00ffa3 !important; }
+  .specs-table td { border-bottom: 1px solid rgba(0, 255, 163, 0.22) !important; padding: 15px 20px !important; }
+  .specs-table td:first-child { color: #96b8a8 !important; letter-spacing: 0.8px !important; }
+  .specs-table td:last-child { color: #00ffa3 !important; text-shadow: 0 0 10px rgba(0, 255, 163, 0.45) !important; font-size: 15px !important; }
+  .hotspot { width: 20px !important; height: 20px !important; border-radius: 50% !important; background: #00ffa3 !important; border: 2px solid #060a08 !important; box-shadow: 0 0 15px #00ffa3, 0 0 25px #00ffa3 !important; }
   .hotspot:hover { background: #d4af6a !important; box-shadow: 0 0 20px #d4af6a !important; }
-  .card {
-    background: rgba(8, 14, 11, 0.97) !important;
-    border: 1px solid #00ffa3 !important; border-left: 4px solid #d4af6a !important;
-    box-shadow: 0 0 25px rgba(0, 255, 163, 0.3) !important;
-  }
+  .card { background: rgba(8, 14, 11, 0.97) !important; border: 1px solid #00ffa3 !important; border-left: 4px solid #d4af6a !important; box-shadow: 0 0 25px rgba(0, 255, 163, 0.3) !important; }
   .card .title { color: #00ffa3 !important; text-shadow: 0 0 8px rgba(0, 255, 163, 0.4); }
-
   footer { background: #060a08; border-top: 2px solid #00ffa3; box-shadow: 0 -5px 25px rgba(0, 255, 163, 0.15); padding: 50px 20px 30px; color: #8c9484; font-size: 13px; margin-top: 60px; }
   .footer-grid { max-width: 1240px; margin: 0 auto 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
   .footer-col h4 { color: #00ffa3; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #223d31; padding-bottom: 8px; }
@@ -219,6 +155,14 @@ window.openTank = function(id) {
   const d = items.find(x => x.id === id) || items[0];
   currentItem = d;
 
+  const heroSrc = d.hero || `./img/${d.id}-hero.png`;
+  const galleryList = d.photos || [
+    { src: `./img/${d.id}-1.jpg`, caption: `${d.name} • Общий вид и компоновка` },
+    { src: `./img/${d.id}-2.jpg`, caption: `${d.name} • Вооружение и боевое применение` },
+    { src: `./img/${d.id}-3.jpg`, caption: `${d.name} • Ходовая часть и подвижность` }
+  ];
+  currentItem._activePhotos = galleryList;
+
   document.getElementById('home-page').style.display = 'none';
   document.getElementById('tank-page').style.display = 'block';
   document.getElementById('bc-name').innerText = d.name;
@@ -227,16 +171,15 @@ window.openTank = function(id) {
 
   const heroRight = document.querySelector('.hero-right');
   if (heroRight) {
-    if (d.hero) {
-      heroRight.innerHTML = `<img id="t-hero-img" src="${d.hero}" alt="${d.name}" style="width:100%; max-height:390px; object-fit:contain; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.85));">`;
-    } else {
-      heroRight.innerHTML = `
-        <div style="height:340px; border:1px solid #00ffa3; background:#090d0a; position:relative; box-shadow:0 0 25px rgba(0,255,163,0.2);">
-          <model-viewer src="${d.model}" auto-rotate camera-controls interaction-prompt="none" shadow-intensity="1" exposure="1.2" style="width:100%; height:100%;"></model-viewer>
-          <div style="position:absolute; bottom:10px; right:12px; color:#00ffa3; font-size:11px; font-weight:bold; text-transform:uppercase;">Интерактивное 3D-превью</div>
-        </div>
-      `;
-    }
+    heroRight.innerHTML = `
+      <img id="t-hero-img" src="${heroSrc}" alt="${d.name}" 
+           style="width:100%; max-height:390px; object-fit:contain; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.85));"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div style="display:none; height:340px; border:1px solid #00ffa3; background:#090d0a; position:relative; box-shadow:0 0 25px rgba(0,255,163,0.2);">
+        <model-viewer src="${d.model}" auto-rotate camera-controls interaction-prompt="none" environment-image="neutral" tone-mapping="aces" shadow-intensity="1.5" shadow-softness="0.8" exposure="1.35" style="width:100%; height:100%;"></model-viewer>
+        <div style="position:absolute; bottom:10px; left:12px; color:#d4af6a; font-size:11px; font-weight:bold;">Для фото загрузите: img/${d.id}-hero.png</div>
+      </div>
+    `;
   }
 
   document.getElementById('t-stats').innerHTML = d.stats.map(s =>
@@ -245,15 +188,10 @@ window.openTank = function(id) {
 
   const sliderBox = document.querySelector('.slider-box');
   const galleryTitle = sliderBox ? sliderBox.previousElementSibling : null;
-  if (d.photos && d.photos.length > 0) {
-    if (sliderBox) sliderBox.style.display = 'block';
-    if (galleryTitle) galleryTitle.style.display = 'block';
-    slideIdx = 0;
-    renderSlider();
-  } else {
-    if (sliderBox) sliderBox.style.display = 'none';
-    if (galleryTitle) galleryTitle.style.display = 'none';
-  }
+  if (sliderBox) sliderBox.style.display = 'block';
+  if (galleryTitle) galleryTitle.style.display = 'block';
+  slideIdx = 0;
+  renderSlider();
 
   document.getElementById('t-desc').innerHTML = `<p class="desc-text">${d.short}</p>`;
   document.getElementById('t-table').innerHTML = d.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -264,12 +202,16 @@ window.openTank = function(id) {
 };
 
 function renderSlider() {
-  const photos = currentItem.photos || [];
+  const photos = currentItem._activePhotos || [];
   if (!photos.length) return;
   const track = document.getElementById('slider-track');
   track.innerHTML = photos.map((item, i) => `
     <div class="slide ${i === slideIdx ? 'active' : ''}">
-      <img src="${item.src}" alt="Фото ${i + 1}">
+      <img src="${item.src}" alt="Фото ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:#00ffa3; text-align:center; padding:20px;">
+        <div style="font-size:16px; font-weight:900; margin-bottom:8px;">СЛОТ ГАЛЕРЕИ ${i + 1} • ${currentItem.name}</div>
+        <div style="color:#d4af6a; font-size:13px;">Загрузите файл <b>${item.src.replace('./img/', '')}</b> в папку <b>img</b> на GitHub</div>
+      </div>
       <div class="slide-caption">${item.caption}</div>
     </div>
   `).join('');
@@ -277,13 +219,12 @@ function renderSlider() {
 }
 
 window.moveSlide = function(dir) {
-  const len = (currentItem.photos || []).length;
+  const len = (currentItem._activePhotos || []).length;
   if (!len) return;
   slideIdx = (slideIdx + dir + len) % len;
   renderSlider();
 };
 
-// Генератор неоновых точек (hotspot) для любого образца техники
 function buildHotspots(d) {
   if (d.id === 't80') {
     return `
@@ -297,31 +238,92 @@ function buildHotspots(d) {
     `;
   }
 
-  const sList = d.specs.map(r => `<li><b>${r[0]}:</b> ${r[1]}</li>`).join('');
-  const stList = d.stats.map(s => `<li><b>${s[1]}:</b> ${s[0]}</li>`).join('');
+  const sp = d.specs || [];
+  const st = d.stats || [];
+  const usedSp = new Set();
+  const usedSt = new Set();
 
-  if (d.cat === 'land') {
+  const takeSpec = (idx, fallback) => {
+    if (sp[idx] && !usedSp.has(idx)) {
+      usedSp.add(idx);
+      return `<li><b>${sp[idx][0]}:</b> ${sp[idx][1]}</li>`;
+    }
+    return `<li>${fallback}</li>`;
+  };
+
+  const takeStat = (idx, fallback) => {
+    if (st[idx] && !usedSt.has(idx)) {
+      usedSt.add(idx);
+      return `<li><b>${st[idx][1]}:</b> ${st[idx][0]}</li>`;
+    }
+    return `<li>${fallback}</li>`;
+  };
+
+  if (d.cat === 'ad') {
     return `
-      <button class="hotspot" slot="hotspot-1" data-position="0m 1.6m 0.3m" data-normal="0m 1m 0m"><div class="card"><span class="title">Боевой модуль / Башня • ${d.name}</span><ul>${sList}</ul></div></button>
-      <button class="hotspot" slot="hotspot-2" data-position="0m 1.2m 2.1m" data-normal="0m 1m 0m"><div class="card"><span class="title">Комплекс вооружения</span><ul>${sList}</ul></div></button>
-      <button class="hotspot" slot="hotspot-3" data-position="0m 0.9m -1.5m" data-normal="0m 1m 0m"><div class="card"><span class="title">Бронекорпус и силовая установка</span><ul>${stList}</ul></div></button>
-      <button class="hotspot" slot="hotspot-4" data-position="1.1m 0.4m 0m" data-normal="1m 0m 0m"><div class="card"><span class="title">Ходовая часть и подвижность</span><ul>${stList}</ul></div></button>
+      <button class="hotspot" slot="hotspot-1" data-position="0m 2.7m -0.6m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Боевой модуль / РЛС • ${d.name}</span><ul>${takeSpec(0, 'Многоканальное наведение и сопровождение')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-2" data-position="0.8m 2.1m -1.4m" data-normal="1m 0m 0m">
+        <div class="card"><span class="title">Пусковые контейнеры</span><ul>${takeStat(2, 'Готовность к пуску с места и коротких остановок')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-3" data-position="-0.8m 2.0m -0.5m" data-normal="-1m 0m 0m">
+        <div class="card"><span class="title">Боевые возможности</span><ul>${takeSpec(3, 'Работа в условиях радиоэлектронного противодействия')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-4" data-position="0m 1.5m 2.4m" data-normal="0m 0m 1m">
+        <div class="card"><span class="title">Автоматизированная кабина</span><ul>${takeSpec(2, 'Цифровая система управления огнём')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-5" data-position="1.15m 0.65m 0.4m" data-normal="1m 0m 0m">
+        <div class="card"><span class="title">Базовое шасси</span><ul>${takeSpec(1, 'Повышенная проходимость и автономность')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-6" data-position="-1.15m 0.65m -1.8m" data-normal="-1m 0m 0m">
+        <div class="card"><span class="title">Зона поражения и марш</span><ul>${takeStat(0, 'Высокая точность поражения')}${takeStat(3, 'Всепогодное применение')}</ul></div>
+      </button>
     `;
   }
 
   if (d.cat === 'air') {
     return `
-      <button class="hotspot" slot="hotspot-1" data-position="0m 1.2m 3.5m" data-normal="0m 1m 0m"><div class="card"><span class="title">Кабина экипажа и БРЭО • ${d.name}</span><ul>${stList}</ul></div></button>
-      <button class="hotspot" slot="hotspot-2" data-position="2.5m 0.5m 0m" data-normal="0m 1m 0m"><div class="card"><span class="title">Крыло и точки подвески вооружения</span><ul>${sList}</ul></div></button>
-      <button class="hotspot" slot="hotspot-3" data-position="0m 0.8m -3.5m" data-normal="0m 1m 0m"><div class="card"><span class="title">Силовая установка и ЛТХ</span><ul>${sList}</ul></div></button>
+      <button class="hotspot" slot="hotspot-1" data-position="0m 1.0m 4.2m" data-normal="0m 0m 1m">
+        <div class="card"><span class="title">Носовой обтекатель и БРЭО</span><ul>${takeSpec(2, 'Всепогодный прицельно-навигационный комплекс')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-2" data-position="0m 1.5m 2.2m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Кабина экипажа</span><ul>${takeStat(1, 'Современная индикация и защита экипажа')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-3" data-position="2.8m 0.5m -0.3m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Вооружение и подвески</span><ul>${takeSpec(1, 'Управляемые и неуправляемые средства поражения')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-4" data-position="-2.8m 0.5m -0.3m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Взлётная масса и нагрузка</span><ul>${takeStat(0, 'Усиленная конструкция планера')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-5" data-position="0m 1.1m -3.6m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Силовая установка</span><ul>${takeSpec(0, 'Высокая тяговооружённость и надёжность')}</ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-6" data-position="0m 1.8m -1.5m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Лётные характеристики</span><ul>${takeStat(2, 'Высокие скоростные показатели')}${takeStat(3, 'Большой радиус действия')}</ul></div>
+      </button>
     `;
   }
 
-  // Для комплексов ПВО (ad)
   return `
-    <button class="hotspot" slot="hotspot-1" data-position="0m 2.2m -1.5m" data-normal="0m 1m 0m"><div class="card"><span class="title">Пусковой / Радиолокационный модуль</span><ul>${sList}</ul></div></button>
-    <button class="hotspot" slot="hotspot-2" data-position="0m 1.3m 2.5m" data-normal="0m 1m 0m"><div class="card"><span class="title">Кабина управления и шасси</span><ul>${stList}</ul></div></button>
-    <button class="hotspot" slot="hotspot-3" data-position="1.2m 0.6m 0m" data-normal="1m 0m 0m"><div class="card"><span class="title">Боевые возможности • ${d.name}</span><ul>${sList}</ul></div></button>
+    <button class="hotspot" slot="hotspot-1" data-position="0m 1.85m 0.1m" data-normal="0m 1m 0m">
+      <div class="card"><span class="title">Прицельный комплекс и СУО</span><ul>${takeSpec(3, 'Всесуточное обнаружение и сопровождение целей')}</ul></div>
+    </button>
+    <button class="hotspot" slot="hotspot-2" data-position="0m 1.35m 2.4m" data-normal="0m 0m 1m">
+      <div class="card"><span class="title">Основное вооружение</span><ul>${takeSpec(2, 'Высокая огневая мощь и точность стрельбы')}</ul></div>
+    </button>
+    <button class="hotspot" slot="hotspot-3" data-position="1.25m 1.05m 0.8m" data-normal="1m 0m 0m">
+      <div class="card"><span class="title">Бронирование и защита</span><ul>${takeSpec(4, 'Комбинированная бронезащита и экранирование')}</ul></div>
+    </button>
+    <button class="hotspot" slot="hotspot-4" data-position="-0.5m 2.15m -0.2m" data-normal="0m 1m 0m">
+      <div class="card"><span class="title">Экипаж и размещение</span><ul>${takeStat(1, 'Эргономичное рабочее место экипажа')}</ul></div>
+    </button>
+    <button class="hotspot" slot="hotspot-5" data-position="0m 1.05m -1.9m" data-normal="0m 1m 0m">
+      <div class="card"><span class="title">Силовая установка и масса</span><ul>${takeSpec(1, 'Надёжный силовой блок')}${takeStat(0, 'Оптимальная удельная мощность')}</ul></div>
+    </button>
+    <button class="hotspot" slot="hotspot-6" data-position="1.3m 0.45m -0.4m" data-normal="1m 0m 0m">
+      <div class="card"><span class="title">Ходовая часть и запас хода</span><ul>${takeStat(2, 'Высокая скорость по шоссе и грунту')}${takeStat(3, 'Увеличенный запас хода')}</ul></div>
+    </button>
   `;
 }
 
@@ -341,7 +343,7 @@ document.getElementById('open-3d').onclick = function() {
       </div>
     </div>
 
-    <model-viewer id="mv-full" src="${modelSrc}" camera-controls shadow-intensity="1" exposure="1.2" style="width:100%;height:100%;background:radial-gradient(circle,#172b20 0%,#070a08 100%);">
+    <model-viewer id="mv-full" src="${modelSrc}" camera-controls environment-image="neutral" tone-mapping="aces" shadow-intensity="1.5" shadow-softness="0.8" exposure="1.35" style="width:100%;height:100%;background:radial-gradient(circle,#172b20 0%,#070a08 100%);">
       ${buildHotspots(currentItem)}
     </model-viewer>
   `;
