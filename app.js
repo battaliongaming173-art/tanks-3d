@@ -73,11 +73,11 @@ extraCss.textContent = `
   }
 
   .slider-box {
-    position: relative; width: 100%; height: 540px;
-    background: #0c100b; border: 1px solid #5c6b50;
-    border-top: 3px solid #c4a468;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.85);
-    overflow: hidden; margin-bottom: 40px;
+    position: relative !important; width: 100% !important; height: 540px !important;
+    background: #0c100b !important; border: 1px solid #5c6b50 !important;
+    border-top: 3px solid #c4a468 !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.85) !important;
+    overflow: hidden !important; margin-bottom: 40px !important;
   }
   .slide img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) brightness(0.95); }
   .slide-caption {
@@ -93,10 +93,17 @@ extraCss.textContent = `
     clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   }
   .slider-btn:hover { background: #c4a468; color: #0c100b; }
+  
+  /* Компактный бейдж 1 / 3 в углу вместо огромного столба */
   .slide-counter {
-    position: absolute; top: 16px; right: 20px; z-index: 15;
-    background: #0c100b; border: 1px solid #c4a468; color: #c4a468;
-    padding: 5px 14px; font-size: 13px; font-weight: bold;
+    position: absolute !important; top: 16px !important; right: 20px !important;
+    bottom: auto !important; left: auto !important;
+    width: auto !important; height: auto !important;
+    display: inline-block !important; z-index: 15 !important;
+    background: rgba(12, 16, 11, 0.92) !important; border: 1px solid #c4a468 !important;
+    color: #c4a468 !important; padding: 6px 14px !important;
+    font-size: 13px !important; font-weight: 800 !important; letter-spacing: 1px !important;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important;
   }
 
   .specs-table { background: #151b12 !important; border: 1px solid #3c4736 !important; }
@@ -191,9 +198,10 @@ window.showHome = function(filter = 'all') {
 
   const box = document.getElementById('catalog-container');
   if (box) {
+    let html = '';
     if (filter === 'all' || filter === 'land') {
       const d = tanksData.t80;
-      box.innerHTML = `
+      html += `
         <div class="tank-card" onclick="openTank('t80')">
           <div class="tank-card-img">
             <span class="tank-card-tag">Сухопутные войска • 3D</span>
@@ -209,15 +217,77 @@ window.showHome = function(filter = 'all') {
         </div>
       `;
     } else {
-      box.innerHTML = `
+      html += `
         <div style="grid-column: 1 / -1; padding: 45px; background: #181f15; border: 1px solid #3c4736; border-left: 4px solid #c4a468;">
           <h2 style="margin: 0 0 10px; color: #c4a468; text-transform: uppercase;">${names[filter]}</h2>
           <p style="margin: 0; color: #c2bfb4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Образцы данного рода войск будут добавлены в следующих обновлениях.</p>
         </div>
       `;
     }
+
+    html += `
+      <div style="grid-column: 1 / -1; margin-top: 30px;">
+        <h2 class="section-title">Комплексные решения РособоронЧПТК</h2>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-num">01 • ПОСТАВКИ ВВТ</div>
+            <h3>Современные образцы</h3>
+            <p>Оснащение подразделений новейшими основными боевыми танками, системами управления огнём и средствами защиты.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-num">02 • МОДЕРНИЗАЦИЯ</div>
+            <h3>Повышение боевой эффективности</h3>
+            <p>Установка тепловизионных прицелов «Сосна-У», динамической защиты 3-го поколения «Реликт» и противодроновых комплексов.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-num">03 • СЕРВИС И ОБУЧЕНИЕ</div>
+            <h3>Подготовка экипажей</h3>
+            <p>Интерактивные 3D-тренажёры, техническая документация и полное сервисное обслуживание газотурбинных установок.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Хронология развития платформы Т-80</h2>
+        <div style="background: #181f15; border: 1px solid #3c4736; border-left: 4px solid #c4a468; padding: 25px; margin-bottom: 40px;">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button class="ui-btn" onclick="setEra(1976)">1976 • Т-80</button>
+            <button class="ui-btn" onclick="setEra(1985)">1985 • Т-80БВ</button>
+            <button class="ui-btn" onclick="setEra(2017)">2017 • Т-80БВМ</button>
+            <button class="btn-3d" style="padding: 10px 18px; font-size: 13px;" onclick="setEra(2022)">2022 • Т-80БВМ (Обр. 2022)</button>
+          </div>
+          <div id="era-text" style="color: #efece3; font-size: 15px;">
+            <b style="color: #c4a468; text-transform: uppercase;">2022 год — Модернизация с учётом современного опыта:</b> усилена защита крыши и бортов башни дополнительными блоками ДЗ «Реликт», установлены решётчатые экраны, модернизированная радиостанция и защищённый прицельный комплекс.
+          </div>
+        </div>
+
+        <h2 class="section-title">Новости и обновления каталога</h2>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-num">ДЕКАБРЬ 2026 • ОБНОВЛЕНИЕ 3D</div>
+            <h3>Запущен интерактивный 3D-ангар Т-80БВМ</h3>
+            <p>В карточку танка добавлена полная 3D-модель с интерактивными точками бронирования, СУО «Сосна-У» и силовой установки ГТД-1250.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-num">ДЕКАБРЬ 2026 • СТРУКТУРА</div>
+            <h3>Открыты разделы ВКС, ВМФ и ПВО</h3>
+            <p>Каталог «РособоронЧПТК» расширен: в верхнем меню доступна навигация по всем основным видам и родам войск.</p>
+          </div>
+        </div>
+      </div>
+    `;
+    box.innerHTML = html;
   }
   window.scrollTo(0, 0);
+};
+
+window.setEra = function(year) {
+  const eras = {
+    1976: '<b style="color:#c4a468; text-transform:uppercase;">1976 год — Базовый Т-80:</b> первый в мире серийный основной боевой танк с единой газотурбинной силовой установкой (ГТД-1000Т мощностью 1000 л.с.) и гладкоствольной 125-мм пушкой 2А46.',
+    1985: '<b style="color:#c4a468; text-transform:uppercase;">1985 год — Т-80БВ:</b> оснащён навесной динамической защитой 1-го поколения «Контакт-1», комплексом управляемого вооружения 9К112 «Кобра» и усиленной комбинированной лобовой бронёй.',
+    2017: '<b style="color:#c4a468; text-transform:uppercase;">2017 год — Т-80БВМ:</b> глубокая модернизация с установкой прицела «Сосна-У», ДЗ «Реликт», пушки 2А46М-4 под снаряды «Свинец-1/2» и двигателя ГТД-1250 (1250 л.с.).',
+    2022: '<b style="color:#c4a468; text-transform:uppercase;">2022 год — Т-80БВМ (Обр. 2022):</b> усилена защита крыши и бортов башни дополнительными блоками ДЗ «Реликт», установлены решётчатые экраны, защитные козырьки и обновлённые средства связи.'
+  };
+  const el = document.getElementById('era-text');
+  if (el) el.innerHTML = eras[year];
 };
 
 window.openTank = function(id) {
