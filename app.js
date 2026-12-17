@@ -1,57 +1,119 @@
 const extraCss = document.createElement('style');
 extraCss.textContent = `
   body {
-    background-color: #0b0f09 !important;
+    background-color: #121711 !important;
     background-image: 
-      linear-gradient(rgba(200, 169, 110, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200, 169, 110, 0.06) 1px, transparent 1px),
-      linear-gradient(rgba(74, 94, 54, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(74, 94, 54, 0.08) 1px, transparent 1px) !important;
-    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px !important;
-    color: #ebe6d5 !important;
+      linear-gradient(rgba(196, 164, 104, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196, 164, 104, 0.07) 1px, transparent 1px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 12px) !important;
+    background-size: 80px 80px, 80px 80px, auto !important;
+    color: #efece3 !important;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
+  }
+
+  header {
+    background: #0c100b !important;
+    border-bottom: 1px solid #3c4736 !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.85) !important;
+  }
+  .brand { letter-spacing: 2px !important; font-weight: 800 !important; }
+  .brand-badge {
+    background: #c4a468 !important; color: #0c100b !important;
+    font-weight: 900 !important; border: none !important;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   }
 
   .home-banner, .hero-showcase {
-    background: linear-gradient(135deg, #1b2414 0%, #0e130b 55%, #2b2415 100%) !important;
-    border: 2px solid #596b45 !important;
-    border-left: 6px solid #d4af6a !important;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.85) !important;
+    background: linear-gradient(115deg, #232c1e 0%, #141912 60%, #2d2719 100%) !important;
+    border: 1px solid #4c5942 !important;
+    border-left: 5px solid #c4a468 !important;
+    clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important;
   }
-  .stat-card, .tank-card, .feature-box {
-    background: linear-gradient(160deg, #171f12 0%, #0d110a 100%) !important;
-    border: 1px solid #465736 !important;
-    border-top: 3px solid #d4af6a !important;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-  }
-  .stat-val { color: #d4af6a !important; text-shadow: 0 0 12px rgba(212, 175, 106, 0.35); }
+
   .btn-3d, .btn-go {
-    background: linear-gradient(90deg, #c8a96e 0%, #a38246 100%) !important;
-    color: #0b0f09 !important; font-weight: 900 !important;
+    background: #c4a468 !important; color: #0c100b !important;
+    font-weight: 800 !important; letter-spacing: 1px !important;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important;
+    border: none !important;
+  }
+  .btn-3d:hover, .btn-go:hover { background: #dec084 !important; }
+
+  .ui-btn {
+    background: #1a2117 !important; color: #efece3 !important;
+    border: 1px solid #5c6b50 !important;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%) !important;
+  }
+  .ui-btn:hover { border-color: #c4a468 !important; color: #c4a468 !important; }
+
+  .stat-card {
+    background: #181f15 !important;
+    border: 1px solid #3c4736 !important;
+    border-bottom: 3px solid #c4a468 !important;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%) !important;
+  }
+  .stat-val { color: #c4a468 !important; font-size: 30px !important; }
+
+  .tank-card, .feature-box {
+    background: #181f15 !important;
+    border: 1px solid #3c4736 !important;
+    border-left: 4px solid #c4a468 !important;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%) !important;
+  }
+  .tank-card:hover { border-color: #c4a468 !important; background: #1e261a !important; }
+
+  .section-title {
+    border-bottom: 1px solid #3c4736 !important;
+    position: relative !important;
+    padding-bottom: 12px !important;
+  }
+  .section-title::after {
+    content: ""; position: absolute; bottom: -1px; left: 0;
+    width: 110px; height: 3px; background: #c4a468;
+  }
+
+  .slider-box {
+    position: relative; width: 100%; height: 540px;
+    background: #0c100b; border: 1px solid #5c6b50;
+    border-top: 3px solid #c4a468;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.85);
+    overflow: hidden; margin-bottom: 40px;
+  }
+  .slide img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) brightness(0.95); }
+  .slide-caption {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    background: linear-gradient(to top, rgba(12,16,11,0.96) 0%, rgba(12,16,11,0.75) 60%, transparent 100%);
+    padding: 35px 25px 18px; color: #ffffff; font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; border-left: 4px solid #c4a468;
+  }
+  .slider-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(12, 16, 11, 0.9); color: #c4a468; border: 1px solid #c4a468;
+    width: 52px; height: 52px; font-size: 22px; cursor: pointer; z-index: 15;
     clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   }
-  .btn-3d:hover, .btn-go:hover { background: #e8ca8e !important; }
+  .slider-btn:hover { background: #c4a468; color: #0c100b; }
+  .slide-counter {
+    position: absolute; top: 16px; right: 20px; z-index: 15;
+    background: #0c100b; border: 1px solid #c4a468; color: #c4a468;
+    padding: 5px 14px; font-size: 13px; font-weight: bold;
+  }
 
-  .slider-box { position: relative; width: 100%; height: 540px; background: #0a0d08; border: 2px solid #d4af6a; box-shadow: inset 0 0 80px rgba(0,0,0,0.95), 0 15px 40px rgba(0,0,0,0.9); overflow: hidden; margin-bottom: 40px; }
-  .slider-box::before, .slider-box::after { content: ""; position: absolute; width: 36px; height: 36px; z-index: 12; pointer-events: none; }
-  .slider-box::before { top: 14px; left: 14px; border-top: 4px solid #d4af6a; border-left: 4px solid #d4af6a; }
-  .slider-box::after { bottom: 14px; right: 14px; border-bottom: 4px solid #d4af6a; border-right: 4px solid #d4af6a; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.22) saturate(1.1) brightness(0.92); transition: transform 0.6s ease; }
-  .slide.active img { transform: scale(1.03); }
-  .slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(8,10,7,0.98) 0%, rgba(8,10,7,0.7) 65%, transparent 100%); padding: 40px 25px 20px; color: #ffffff; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; border-left: 5px solid #d4af6a; }
-  .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(13, 16, 11, 0.95); color: #d4af6a; border: 2px solid #d4af6a; width: 60px; height: 60px; font-size: 26px; font-weight: bold; cursor: pointer; z-index: 15; clip-path: polygon(18% 0, 100% 0, 82% 100%, 0% 100%); transition: 0.2s; }
-  .slider-btn:hover { background: #d4af6a; color: #0d100b; }
-  .slide-counter { position: absolute; top: 16px; right: 20px; z-index: 15; background: #0d100b; border: 2px solid #d4af6a; color: #d4af6a; padding: 6px 16px; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; }
+  .specs-table { background: #151b12 !important; border: 1px solid #3c4736 !important; }
+  .specs-table tr:nth-child(even) { background: #1b2217 !important; }
+  .specs-table td { border-bottom: 1px solid #2b3526 !important; }
 
   .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin: 20px 0 40px; }
-  .feature-num { color: #d4af6a; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .feature-num { color: #c4a468; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 6px; }
   .feature-box h3 { margin: 0 0 10px; font-size: 18px; color: #ffffff; text-transform: uppercase; }
-  .feature-box p { margin: 0; color: #b5b2a4; font-size: 14px; }
-  footer { background: #070906; border-top: 3px solid #8c7343; padding: 50px 20px 30px; color: #8c9182; font-size: 13px; margin-top: 60px; }
+  .feature-box p { margin: 0; color: #c2bfb4; font-size: 14px; }
+
+  footer { background: #0a0d09; border-top: 2px solid #c4a468; padding: 50px 20px 30px; color: #8c9484; font-size: 13px; margin-top: 60px; }
   .footer-grid { max-width: 1240px; margin: 0 auto 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
-  .footer-col h4 { color: #d4af6a; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #232b1e; padding-bottom: 8px; }
-  .footer-col a { display: block; color: #a8ad9e; text-decoration: none; margin-bottom: 8px; cursor: pointer; font-size: 13px; }
-  .footer-col a:hover { color: #d4af6a; }
-  .footer-bottom { max-width: 1240px; margin: 0 auto; border-top: 1px solid #1c2418; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; text-transform: uppercase; font-size: 12px; }
+  .footer-col h4 { color: #c4a468; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #2b3526; padding-bottom: 8px; }
+  .footer-col a { display: block; color: #b5b8ac; text-decoration: none; margin-bottom: 8px; cursor: pointer; }
+  .footer-col a:hover { color: #c4a468; }
+  .footer-bottom { max-width: 1240px; margin: 0 auto; border-top: 1px solid #232b1f; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; text-transform: uppercase; font-size: 12px; }
 `;
 document.head.appendChild(extraCss);
 
@@ -148,9 +210,9 @@ window.showHome = function(filter = 'all') {
       `;
     } else {
       box.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 45px; background: #141911; border: 1px solid #3a472e; border-left: 4px solid #c8a96e;">
-          <h2 style="margin: 0 0 10px; color: #c8a96e; text-transform: uppercase;">${names[filter]}</h2>
-          <p style="margin: 0; color: #b5b2a4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Образцы данного рода войск будут добавлены в следующих обновлениях.</p>
+        <div style="grid-column: 1 / -1; padding: 45px; background: #181f15; border: 1px solid #3c4736; border-left: 4px solid #c4a468;">
+          <h2 style="margin: 0 0 10px; color: #c4a468; text-transform: uppercase;">${names[filter]}</h2>
+          <p style="margin: 0; color: #c2bfb4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Образцы данного рода войск будут добавлены в следующих обновлениях.</p>
         </div>
       `;
     }
@@ -235,10 +297,10 @@ document.getElementById('open-3d').onclick = function() {
   if (!modelSrc) return;
   modal.style.display = 'block';
   mvBox.innerHTML = `
-    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; text-align:center; background:rgba(13,16,11,0.95); padding:22px; border:1px solid #c8a96e; z-index:200; box-shadow:0 10px 30px rgba(0,0,0,0.9);">
-      <div id="prog-text" style="color:#c8a96e; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
-      <div style="width:100%; height:6px; background:#232b1e; overflow:hidden;">
-        <div id="update-bar" style="width:5%; height:100%; background:#c8a96e; transition:width 0.15s;"></div>
+    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; text-align:center; background:rgba(12,16,11,0.95); padding:22px; border:1px solid #c4a468; z-index:200; box-shadow:0 10px 30px rgba(0,0,0,0.9);">
+      <div id="prog-text" style="color:#c4a468; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
+      <div style="width:100%; height:6px; background:#232b1f; overflow:hidden;">
+        <div id="update-bar" style="width:5%; height:100%; background:#c4a468; transition:width 0.15s;"></div>
       </div>
     </div>
 
