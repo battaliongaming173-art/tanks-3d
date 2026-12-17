@@ -8,122 +8,119 @@
     model-viewer { width: 100vw; height: 100vh; background-color: #121518; }
     #menu { position: absolute; top: 15px; left: 15px; z-index: 10; background: rgba(25, 30, 36, 0.9); padding: 15px; border-radius: 8px; border: 1px solid #3a4450; }
     #menu h3 { margin: 0 0 10px 0; color: #8fa1b3; font-size: 14px; text-transform: uppercase; }
-    button { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
-    button:hover { background: #3d4957; }
-    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; max-width: 240px; }
-    #label { position: absolute; display: none; width: 340px; background: rgba(14, 18, 22, 0.95); color: #dce4ec; padding: 14px; border-left: 4px solid #00ffcc; border-radius: 4px; pointer-events: none; font-size: 13px; line-height: 1.4; z-index: 20; }
-    #label .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #26303a; padding-bottom: 4px; }
-    #label ul { margin: 0; padding-left: 16px; }
-    #label li { margin-bottom: 4px; }
+    .nav-btn { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
+    .nav-btn:hover { background: #3d4957; }
+    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; }
+
+    /* Интерактивные точки на танке */
+    .hotspot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #00ffcc; border: 2px solid #121518;
+      box-shadow: 0 0 10px #00ffcc; cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .hotspot:hover { transform: scale(1.4); background: #ffffff; }
+
+    /* Всплывающая карточка с ТТХ */
+    .card {
+      display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      width: 320px; background: rgba(14, 18, 22, 0.96); color: #dce4ec;
+      padding: 14px; border-left: 4px solid #00ffcc; border-radius: 4px;
+      font-size: 13px; line-height: 1.4; text-align: left;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.85); pointer-events: none; z-index: 30;
+    }
+    .hotspot:hover .card, .hotspot:focus .card { display: block; }
+    .card .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #26303a; padding-bottom: 4px; }
+    .card ul { margin: 0; padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
   <div id="menu">
     <h3>Техника ВС РФ</h3>
-    <button id="btn-t80">Т-80БВМ (Обр. 2022)</button>
+    <button class="nav-btn" id="btn-t80">Т-80БВМ (Обр. 2022)</button>
     <div id="status">Загрузка 3D-модуля...</div>
   </div>
-  <div id="label"></div>
 
-  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2"></model-viewer>
+  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2">
+    
+    <!-- Точка 1: Башня -->
+    <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m">
+      <div class="card">
+        <span class="title">Башня и прицел «Сосна-У»</span>
+        <ul>
+          <li><b>Броня:</b> Литая сталь + корундовые/полиуретановые ячейки</li>
+          <li><b>Прицел:</b> «Сосна-У» (тепловизор, дальномер, АСЦ до 5000 м)</li>
+          <li><b>Защита:</b> Система дымовых завес 902Б «Туча»</li>
+        </ul>
+      </div>
+    </button>
+
+    <!-- Точка 2: Пушка -->
+    <button class="hotspot" slot="hotspot-gun" data-position="0m 1.45m 2.6m" data-normal="0m 1m 0m">
+      <div class="card">
+        <span class="title">125-мм пушка 2А46М-4</span>
+        <ul>
+          <li><b>Скорострельность:</b> до 8 выстр./мин (БК 45 выстрелов)</li>
+          <li><b>Снаряды:</b> БОПС «Свинец-1/2» (пробитие до 740 мм), ПТУР «Инвар» (до 5 км)</li>
+        </ul>
+      </div>
+    </button>
+
+    <!-- Точка 3: Корпус и двигатель -->
+    <button class="hotspot" slot="hotspot-hull" data-position="0m 1.1m -1.8m" data-normal="0m 1m 0m">
+      <div class="card">
+        <span class="title">Бронекорпус и двигатель ГТД-1250</span>
+        <ul>
+          <li><b>Масса:</b> 46 т</li>
+          <li><b>Броня ВЛД:</b> 50мм сталь + 35мм стеклотекстолит + 50мм сталь + 35мм стеклотекстолит + 50мм сталь (68°)</li>
+          <li><b>Двигатель:</b> ГТД-1250 (1250 л.с., турбина до 26 650 об/мин)</li>
+          <li><b>Скорость:</b> 70 км/ч (до 80 км/ч), запас хода 500 км</li>
+        </ul>
+      </div>
+    </button>
+
+    <!-- Точка 4: ДЗ Реликт -->
+    <button class="hotspot" slot="hotspot-era" data-position="1.35m 0.95m 0.5m" data-normal="1m 0m 0m">
+      <div class="card">
+        <span class="title">ДЗ «Реликт» (3-е поколение)</span>
+        <ul>
+          <li><b>Элементы:</b> 4С23</li>
+          <li><b>Защита:</b> Снижает пробитие БОПС до 50%, нейтрализует тандемные ПТУР</li>
+        </ul>
+      </div>
+    </button>
+
+    <!-- Точка 5: Ходовая часть -->
+    <button class="hotspot" slot="hotspot-tracks" data-position="1.4m 0.45m -0.5m" data-normal="1m 0m 0m">
+      <div class="card">
+        <span class="title">Ходовая часть с РМШ</span>
+        <ul>
+          <li><b>Трансмиссия:</b> 4 вперед / 1 назад</li>
+          <li><b>Гусеницы:</b> Резинометаллический шарнир с обрезиненной дорожкой</li>
+        </ul>
+      </div>
+    </button>
+
+  </model-viewer>
 
   <script>
     const statusEl = document.getElementById('status');
     const mv = document.getElementById('mv');
-    const label = document.getElementById('label');
 
     const s = document.createElement('script');
     s.type = 'module';
     s.src = ['ht', 'tps://', 'ajax.googleapis', '.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js'].join('');
     s.onload = () => { statusEl.innerText = 'Модуль готов. Загрузка танка...'; };
-    s.onerror = () => { statusEl.style.color = '#ff4444'; statusEl.innerText = 'Ошибка загрузки модуля'; };
     document.head.appendChild(s);
 
-        const partsInfo = {
-      'hull': { title: 'Бронекорпус и двигатель ГТД-1250', specs: ['<b>Масса:</b> 46 т', '<b>Броня ВЛД:</b> 50мм сталь + 35мм стеклотекстолит + 50мм сталь + 35мм стеклотекстолит + 50мм сталь (68°)', '<b>Двигатель:</b> ГТД-1250 (1250 л.с., турбина до 26 650 об/мин)', '<b>Скорость:</b> 70 км/ч (до 80 км/ч), запас хода 500 км'] },
-      'body': { title: 'Бронекорпус и двигатель ГТД-1250', specs: ['<b>Масса:</b> 46 т', '<b>Броня ВЛД:</b> 50мм сталь + 35мм стеклотекстолит + 50мм сталь + 35мм стеклотекстолит + 50мм сталь (68°)', '<b>Двигатель:</b> ГТД-1250 (1250 л.с., турбина до 26 650 об/мин)', '<b>Скорость:</b> 70 км/ч (до 80 км/ч), запас хода 500 км'] },
-      'turret': { title: 'Башня и прицел «Сосна-У»', specs: ['<b>Броня:</b> Литая сталь + корундовые/полиуретановые ячейки', '<b>Прицел:</b> «Сосна-У» (тепловизор, дальномер, АСЦ до 5000 м)', '<b>Защита:</b> Система дымовых завес 902Б «Туча»'] },
-      'era': { title: 'ДЗ «Реликт» (3-е поколение)', specs: ['<b>Элементы:</b> 4С23', '<b>Защита:</b> Снижает пробитие БОПС до 50%, нейтрализует тандемные ПТУР'] },
-      'armor': { title: 'ДЗ «Реликт» и навесная броня', specs: ['<b>Поколение:</b> 3-е поколение (элементы 4С23)', '<b>Защита:</b> Снижает пробитие БОПС до 50%, полностью нейтрализует тандемные ПТУР'] },
-      'gun': { title: '125-мм пушка 2А46М-4', specs: ['<b>Скорострельность:</b> до 8 выстр./мин (БК 45 выстрелов)', '<b>Снаряды:</b> БОПС «Свинец-1/2» (пробитие до 740 мм), ПТУР «Инвар» (до 5 км)'] },
-      'barrel': { title: '125-мм пушка 2А46М-4', specs: ['<b>Скорострельность:</b> до 8 выстр./мин (БК 45 выстрелов)', '<b>Снаряды:</b> БОПС «Свинец-1/2» (пробитие до 740 мм), ПТУР «Инвар» (до 5 км)'] },
-      'mg': { title: '12,7-мм пулемет НСВТ «Утёс»', specs: ['<b>Скорострельность:</b> 700–800 выстр./мин', '<b>Дальность:</b> до 2000 м, БК 300 патронов'] },
-      'nsvt': { title: '12,7-мм пулемет НСВТ «Утёс»', specs: ['<b>Скорострельность:</b> 700–800 выстр./мин', '<b>Дальность:</b> до 2000 м, БК 300 патронов'] },
-      'slat': { title: 'Решетчатые экраны', specs: ['<b>Назначение:</b> Защита кормы и МТО от гранат РПГ-7 и ПТУР'] },
-      'net': { title: 'Решетчатые экраны', specs: ['<b>Назначение:</b> Защита кормы и МТО от гранат РПГ-7 и ПТУР'] },
-      'track': { title: 'Ходовая часть с РМШ', specs: ['<b>Трансмиссия:</b> 4 вперед / 1 назад', '<b>Гусеницы:</b> Резинометаллический шарнир с обрезиненной дорожкой'] }
-    };
-
-
     mv.addEventListener('load', () => {
-      statusEl.innerText = 'Готово! Наводите мышь на детали.';
-    });
-
-    mv.addEventListener('error', () => {
-      statusEl.style.color = '#ff4444';
-      statusEl.innerText = 'Ошибка модели: проверьте файл';
+      statusEl.innerText = 'Готово! Наведите курсор на светящиеся точки.';
     });
 
     document.getElementById('btn-t80').onclick = () => {
-      statusEl.innerText = 'Загрузка танка...';
       mv.src = './models/t80bvm-compressed-compressed.glb';
     };
-
-    let activeMat = null;
-    let origColor = null;
-
-    mv.addEventListener('mousemove', (e) => {
-      label.style.left = (e.clientX + 360 > window.innerWidth ? e.clientX - 360 : e.clientX + 15) + 'px';
-      label.style.top = (e.clientY + 200 > window.innerHeight ? e.clientY - 180 : e.clientY + 15) + 'px';
-
-      if (!mv.model) return;
-      const hit = mv.positionAndNormalFromPoint(e.clientX, e.clientY);
-
-      if (activeMat && origColor) {
-        activeMat.pbrMetallicRoughness.setBaseColorFactor(origColor);
-        activeMat = null;
-      }
-
-      if (hit) {
-        const mat = mv.materialFromPoint(e.clientX, e.clientY);
-        let partName = mat ? (mat.name || '') : '';
-
-        // Достаем имя 3D-объекта напрямую из сцены model-viewer
-        const syms = Object.getOwnPropertySymbols(mv);
-        for (const sym of syms) {
-          const val = mv[sym];
-          if (val && typeof val === 'object' && typeof val.positionAndNormalFromPoint === 'function') {
-            const mesh = val.meshFromPoint ? val.meshFromPoint(e.clientX, e.clientY) : null;
-            if (mesh) partName += ' ' + (mesh.name || '') + ' ' + (mesh.parent ? mesh.parent.name : '');
-          }
-        }
-
-        if (mat) {
-          activeMat = mat;
-          origColor = [...mat.pbrMetallicRoughness.baseColorFactor];
-          mat.pbrMetallicRoughness.setBaseColorFactor([0.2, 1.0, 0.7, 1.0]);
-        }
-
-        const searchStr = partName.toLowerCase();
-        let info = null;
-        for (const key in partsInfo) {
-          if (searchStr.includes(key)) {
-            info = partsInfo[key];
-            break;
-          }
-        }
-
-        if (info) {
-          label.innerHTML = `<span class="title">${info.title}</span><ul>${info.specs.map(i => `<li>${i}</li>`).join('')}</ul>`;
-          label.style.display = 'block';
-        } else {
-          label.innerHTML = `<span class="title">${partName.trim() || 'Деталь танка'}</span>`;
-          label.style.display = 'block';
-        }
-      } else {
-        label.style.display = 'none';
-      }
-    });
   </script>
 </body>
 </html>
