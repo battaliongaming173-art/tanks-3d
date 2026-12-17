@@ -5,51 +5,71 @@
   <title>Т-80БВМ — Каталог бронетанковой техники</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #0d1512; color: #e2ebe6; font-family: Arial, sans-serif; line-height: 1.5; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
-    
-    .top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #24382f; padding-bottom: 20px; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
-    .title-block h1 { margin: 0; font-size: 32px; color: #ffffff; letter-spacing: 0.5px; }
-    .title-block span { color: #7fa393; font-size: 13px; text-transform: uppercase; }
-    .btn-3d { background: #1e7a53; color: #ffffff; border: 1px solid #35b57e; padding: 14px 28px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
-    .btn-3d:hover { background: #269667; box-shadow: 0 0 15px rgba(53, 181, 126, 0.4); }
+    body { margin: 0; background: #0b1310; color: #e2ebe6; font-family: Arial, sans-serif; line-height: 1.5; }
+    .hero { background: radial-gradient(circle at 75% 45%, #1d3b2e 0%, #0b1310 70%); border-bottom: 1px solid #22382f; padding: 40px 20px; }
+    .hero-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+    .hero-text { flex: 1; min-width: 300px; }
+    .hero-cat { color: #54c794; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+    .hero-text h1 { margin: 8px 0 15px; font-size: 42px; color: #ffffff; }
+    .hero-text p { color: #b8ccc2; font-size: 15px; margin-bottom: 25px; max-width: 520px; }
+    .btn-3d { background: #1e7a53; color: #ffffff; border: 1px solid #35b57e; padding: 15px 32px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+    .btn-3d:hover { background: #269667; box-shadow: 0 0 20px rgba(53, 181, 126, 0.45); }
+    .hero-preview { flex: 1; min-width: 320px; height: 320px; border-radius: 6px; overflow: hidden; border: 1px solid #243b31; background: #0f1b16; position: relative; }
+    .hero-preview model-viewer { width: 100%; height: 100%; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
-    .stat-card { background: #131f1a; border: 1px solid #23382e; padding: 18px; border-radius: 4px; border-left: 3px solid #35b57e; }
-    .stat-val { font-size: 24px; font-weight: bold; color: #35b57e; margin-bottom: 4px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 35px; }
+    .stat-card { background: #121f19; border: 1px solid #22382f; padding: 20px; border-radius: 4px; border-left: 4px solid #35b57e; }
+    .stat-val { font-size: 26px; font-weight: bold; color: #35b57e; margin-bottom: 4px; }
     .stat-lbl { font-size: 13px; color: #9ab5a8; }
 
-    .section-title { font-size: 20px; color: #ffffff; border-bottom: 1px solid #24382f; padding-bottom: 8px; margin: 25px 0 15px; }
-    .desc-text { color: #c7d6ce; font-size: 15px; margin-bottom: 20px; }
-    .photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 30px; }
-    .photo-box { background: #131f1a; border: 1px solid #23382e; height: 210px; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #6c8a7c; font-size: 14px; }
+    .section-title { font-size: 22px; color: #ffffff; border-bottom: 1px solid #22382f; padding-bottom: 10px; margin: 35px 0 18px; }
+    .desc-text { color: #c7d6ce; font-size: 15px; margin-bottom: 18px; }
+    .photos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 30px; }
+    .photo-box { background: #121f19; border: 1px solid #22382f; height: 220px; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #6c8a7c; font-size: 14px; }
     .photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
-    .specs-table td { padding: 12px 15px; border-bottom: 1px solid #1f3028; font-size: 14px; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; background: #101b16; border: 1px solid #22382f; }
+    .specs-table td { padding: 13px 18px; border-bottom: 1px solid #1d2f27; font-size: 14px; }
     .specs-table td:first-child { color: #8aa899; width: 45%; }
     .specs-table td:last-child { color: #ffffff; font-weight: bold; }
 
-    #viewer-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0b110e; z-index: 100; }
-    model-viewer { width: 100%; height: 100%; background: radial-gradient(circle at center, #182620 0%, #090e0c 100%); }
+    #viewer-modal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #09100d; z-index: 100; }
+    #mv-full { width: 100%; height: 100%; background: radial-gradient(circle at center, #182922 0%, #080e0b 100%); }
     .viewer-ui { position: absolute; top: 20px; left: 20px; z-index: 110; display: flex; gap: 10px; flex-wrap: wrap; }
     .ui-btn { background: #14221c; color: #e2ebe6; border: 1px solid #35b57e; padding: 11px 18px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; }
     .ui-btn:hover { background: #1e7a53; color: #ffffff; }
     .close-btn { border-color: #c94a4a; color: #ff8a8a; }
     .close-btn:hover { background: #8f2929; color: #ffffff; }
+
+    .hotspot { width: 18px; height: 18px; border-radius: 50%; background: #00ffcc; border: 2px solid #0b1310; box-shadow: 0 0 10px #00ffcc; cursor: pointer; transition: transform 0.2s; }
+    .hotspot:hover { transform: scale(1.4); background: #ffffff; }
+    .card { display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); width: 330px; background: rgba(12, 20, 17, 0.96); color: #dce4ec; padding: 14px; border-left: 4px solid #00ffcc; border-radius: 4px; font-size: 13px; line-height: 1.4; text-align: left; box-shadow: 0 8px 25px rgba(0,0,0,0.85); pointer-events: none; z-index: 130; }
+    .hotspot:hover .card, .hotspot:focus .card { display: block; }
+    .card .title { display: block; color: #00ffcc; font-size: 15px; font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid #22382f; padding-bottom: 4px; }
+    .card ul { margin: 0; padding-left: 16px; }
+    .card li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="top-bar">
-      <div class="title-block">
-        <span>Сухопутные войска • Основные боевые танки</span>
+  <!-- Верхняя витрина в стиле Рособоронэкспорта -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-cat">Сухопутные войска • Основные боевые танки</div>
         <h1>Т-80БВМ (Обр. 2022)</h1>
+        <p>Модернизированный основной боевой танк с газотурбинной силовой установкой мощностью 1250 л.с., многоканальным прицельным комплексом «Сосна-У» и встроенной динамической защитой 3-го поколения «Реликт».</p>
+        <button class="btn-3d" id="open-3d">Посмотреть в 3D</button>
       </div>
-      <button class="btn-3d" id="open-3d">Посмотреть в 3D</button>
+      <div class="hero-preview">
+        <model-viewer src="./models/t80bvm-compressed-compressed.glb" auto-rotate camera-controls interaction-prompt="none" shadow-intensity="1" exposure="1.2"></model-viewer>
+      </div>
     </div>
+  </div>
 
+  <div class="container">
+    <!-- 4 ключевые цифры -->
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-val">46 т</div><div class="stat-lbl">Боевая масса</div></div>
       <div class="stat-card"><div class="stat-val">3 чел.</div><div class="stat-lbl">Экипаж</div></div>
@@ -57,35 +77,68 @@
       <div class="stat-card"><div class="stat-val">500 км</div><div class="stat-lbl">Запас хода</div></div>
     </div>
 
+    <!-- Галерея -->
     <h2 class="section-title">Галерея</h2>
     <div class="photos-grid">
-      <div class="photo-box"><img src="./img/t80-1.jpg" alt="Т-80БВМ вид спереди" onerror="this.style.display='none'; this.parentNode.innerText='Фото 1 (положите t80-1.jpg в папку img)'"></div>
-      <div class="photo-box"><img src="./img/t80-2.jpg" alt="Т-80БВМ на полигоне" onerror="this.style.display='none'; this.parentNode.innerText='Фото 2 (положите t80-2.jpg в папку img)'"></div>
+      <div class="photo-box"><img src="./img/t80-1.jpg" alt="Т-80БВМ" onerror="this.style.display='none'; this.parentNode.innerText='Фото 1 (закиньте t80-1.jpg в папку img)'"></div>
+      <div class="photo-box"><img src="./img/t80-2.jpg" alt="Т-80БВМ" onerror="this.style.display='none'; this.parentNode.innerText='Фото 2 (закиньте t80-2.jpg в папку img)'"></div>
     </div>
 
+    <!-- Два блока описания как на roe.ru -->
     <h2 class="section-title">Описание</h2>
     <p class="desc-text">
-      Модернизированный основной боевой танк Т-80БВМ оснащён многоканальным прицелом наводчика «Сосна-У», усовершенствованной 125-мм гладкоствольной пушкой 2А46М-4 с возможностью пуска управляемых ракет и комплексом встроенной динамической защиты 3-го поколения «Реликт». Газотурбинная силовая установка ГТД-1250 мощностью 1250 л.с. обеспечивает высокую удельную мощность, манёвренность и гарантированный запуск при экстремально низких температурах.
+      Танк Т-80БВМ оснащён усовершенствованной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом ствола и удлинённым механизмом заряжания под современные бронебойные подкалиберные снаряды «Свинец-1» и «Свинец-2». Многоканальный прицел наводчика «Сосна-У» с тепловизионным каналом, лазерным дальномером и автоматом сопровождения цели обеспечивает обнаружение и поражение бронетехники на дистанциях до 5000 м днём и ночью.
+    </p>
+    <p class="desc-text">
+      В машине реализована многоуровневая система защиты: комбинированная 5-слойная лобовая броня дополнена встроенной динамической защитой «Реликт» (элементы 4С23 на ВЛД и башне, а также мягкие контейнеры 4С24 на бортах) и кормовыми противокумулятивными решётчатыми экранами. Многотопливный газотурбинный двигатель ГТД-1250 обеспечивает удельную мощность 27,2 л.с./т и гарантированный запуск при морозах до -50 °C.
     </p>
 
+    <!-- Полная таблица характеристик -->
     <h2 class="section-title">Основные характеристики</h2>
     <table class="specs-table">
       <tr><td>Боевая масса, т</td><td>46</td></tr>
+      <tr><td>Экипаж, чел.</td><td>3</td></tr>
+      <tr><td>Удельная мощность, л.с./т</td><td>27,2</td></tr>
+      <tr><td>Скорость движения по шоссе, км/ч</td><td>до 70 (до 80 без ограничителя)</td></tr>
+      <tr><td>Запас хода по топливу, км</td><td>500</td></tr>
+      <tr><td>Пушка (калибр, марка, боекомплект)</td><td>125 мм, 2А46М-4, гладкоствольная, 45 выстрелов (28 в МЗ)</td></tr>
+      <tr><td>Управляемое вооружение</td><td>ПТУР 9М119М «Инвар» (дальность стрельбы до 5000 м)</td></tr>
+      <tr><td>Спаренный пулемёт</td><td>7,62 мм ПКТ, 1250 патронов</td></tr>
+      <tr><td>Зенитный пулемёт</td><td>12,7 мм НСВТ «Утёс», 300 патронов</td></tr>
       <tr><td>Двигатель</td><td>Газотурбинный ГТД-1250 (1250 л.с., до 26 650 об/мин)</td></tr>
-      <tr><td>Основное вооружение</td><td>125-мм гладкоствольная пушка 2А46М-4 (БК 45 выстрелов)</td></tr>
-      <tr><td>Прицельный комплекс</td><td>Многоканальный «Сосна-У» (тепловизор, лазерный дальномер, АСЦ)</td></tr>
-      <tr><td>Динамическая защита</td><td>Встроенная ДЗ «Реликт» (элементы 4С23 и 4С24) + решётчатые экраны</td></tr>
-      <tr><td>Бронирование корпуса (лоб / борт)</td><td>5-слойная комбинированная ВЛД (68°) / 80-мм монолитные борта + экраны</td></tr>
-      <tr><td>Дополнительное вооружение</td><td>12,7-мм зенитный пулемёт НСВТ «Утёс» (300 патронов) и 7,62-мм ПКТ</td></tr>
     </table>
   </div>
 
+  <!-- Полноэкранный 3D-режим со всеми 7 точками наведения -->
   <div id="viewer-modal">
     <div class="viewer-ui">
-      <button class="ui-btn" id="toggle-anim">▶ Вращение башни и ствола</button>
+      <button class="ui-btn" id="toggle-anim">▶ Вращение башни / Обзор</button>
       <button class="ui-btn close-btn" id="close-3d">✕ Вернуться к описанию</button>
     </div>
-    <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2"></model-viewer>
+
+    <model-viewer id="mv-full" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2">
+      <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Башня и прицел «Сосна-У»</span><ul><li><b>Броня:</b> Литая сталь + корундовые и полиуретановые ячейки</li><li><b>Прицел:</b> «Сосна-У» (тепловизор, дальномер, АСЦ до 5000 м)</li><li><b>Защита:</b> Система дымовых завес 902Б «Туча»</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-gun" data-position="0m 1.45m 2.6m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">125-мм пушка 2А46М-4</span><ul><li><b>Скорострельность:</b> до 8 выстр./мин (БК 45 выстрелов)</li><li><b>Снаряды:</b> БОПС «Свинец-1/2» (пробитие до 740 мм), ПТУР «Инвар» (до 5 км)</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-hull" data-position="0m 1.1m -1.8m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">Бронекорпус, борта и ГТД-1250</span><ul><li><b>Лоб (68°):</b> 5-слойная комбинированная броня (сталь + стеклотекстолит)</li><li><b>Борт:</b> 80-мм бронелисты (70-мм у МТО) + экраны и мягкие блоки ДЗ «Реликт»</li><li><b>Двигатель:</b> ГТД-1250 (1250 л.с., турбина до 26 650 об/мин)</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-era" data-position="1.35m 0.95m 0.5m" data-normal="1m 0m 0m">
+        <div class="card"><span class="title">Встроенная ДЗ «Реликт» (3-е поколение)</span><ul><li><b>Элементы:</b> 4С23 (на ВЛД и скулах башни)</li><li><b>Защита:</b> Снижает пробитие БОПС до 50%, нейтрализует тандемные ПТУР</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-tracks" data-position="1.4m 0.45m -0.5m" data-normal="1m 0m 0m">
+        <div class="card"><span class="title">Ходовая часть и трансмиссия</span><ul><li><b>Трансмиссия:</b> Планетарная, 4 передачи вперёд / 1 назад</li><li><b>Гусеницы:</b> С резинометаллическим шарниром (РМШ)</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-mg" data-position="-0.45m 2.25m -0.15m" data-normal="0m 1m 0m">
+        <div class="card"><span class="title">12,7-мм пулемёт НСВТ «Утёс»</span><ul><li><b>Скорострельность:</b> 700–800 выстр./мин</li><li><b>Дальность:</b> до 2000 м по наземным, до 1500 м по воздушным целям</li></ul></div>
+      </button>
+      <button class="hotspot" slot="hotspot-slat" data-position="0m 1.15m -3.3m" data-normal="0m 0m -1m">
+        <div class="card"><span class="title">Противокумулятивные решётчатые экраны</span><ul><li><b>Назначение:</b> Защита кормы башни и МТО от гранат РПГ-7 и ПТУР</li></ul></div>
+      </button>
+    </model-viewer>
   </div>
 
   <script>
@@ -95,7 +148,7 @@
     document.head.appendChild(s);
 
     const modal = document.getElementById('viewer-modal');
-    const mv = document.getElementById('mv');
+    const mv = document.getElementById('mv-full');
     const animBtn = document.getElementById('toggle-anim');
 
     let isAnimating = false;
@@ -107,7 +160,8 @@
     document.getElementById('close-3d').onclick = () => {
       modal.style.display = 'none';
       isAnimating = false;
-      animBtn.innerText = '▶ Вращение башни и ствола';
+      mv.removeAttribute('auto-rotate');
+      animBtn.innerText = '▶ Вращение башни / Обзор';
     };
 
     mv.addEventListener('load', () => {
@@ -117,28 +171,21 @@
         if (scene && scene.isScene) {
           const turretNodes = [];
           const gunNodes = [];
-
           scene.traverse((obj) => {
             if (!obj.isMesh) return;
             obj.geometry.computeBoundingBox();
             const center = obj.geometry.boundingBox.getCenter(obj.position.clone());
             obj.localToWorld(center);
-
             const n = (obj.name || '').toLowerCase();
-            if (n.includes('gun')) {
-              gunNodes.push(obj);
-            } else if (n.includes('turret') || n.includes('mg') || center.y > 1.25) {
-              turretNodes.push(obj);
-            }
+            if (n.includes('gun')) gunNodes.push(obj);
+            else if (n.includes('turret') || n.includes('mg') || center.y > 1.25) turretNodes.push(obj);
           });
-
           if (turretNodes.length > 0) {
             const Group = scene.constructor;
             turretPivot = new Group();
             turretPivot.position.set(0, 1.5, 0);
             scene.add(turretPivot);
             turretNodes.forEach(n => turretPivot.attach(n));
-
             if (gunNodes.length > 0) {
               gunPivot = new Group();
               gunPivot.position.set(0, 1.45, 0.8);
@@ -152,7 +199,13 @@
 
     animBtn.onclick = () => {
       isAnimating = !isAnimating;
-      animBtn.innerText = isAnimating ? '⏸ Остановить башню и ствол' : '▶ Вращение башни и ствола';
+      if (isAnimating) {
+        if (!turretPivot) mv.setAttribute('auto-rotate', '');
+        animBtn.innerText = '⏸ Остановить вращение';
+      } else {
+        mv.removeAttribute('auto-rotate');
+        animBtn.innerText = '▶ Вращение башни / Обзор';
+      }
     };
 
     function loop() {
