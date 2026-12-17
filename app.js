@@ -982,3 +982,27 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
+(function startBackground3DQueue() {
+  const priorityIds = ['t80', 't90m', 't14', 'su35', 'il76', 's400pu', 'tos1a', 'bmp3k', 'btr82at', 'typhoonk', 'tu95', 'tu22', 'mig35', 'su25', 'mi24', 'mi8', 's400radar', 's350', 'bukm3', 'pantsir'];
+  const queue = [
+    ...priorityIds.map(id => items.find(x => x.id === id)).filter(Boolean),
+    ...items.filter(x => !priorityIds.includes(x.id))
+  ].map(x => x.model).filter(Boolean);
+
+  let idx = 0;
+  function downloadNext() {
+    if (idx >= queue.length) return;
+    const url = queue[idx++];
+    if (preloadedModels.has(url)) {
+      downloadNext();
+      return;
+    }
+    preloadedModels.add(url);
+    fetch(url, { priority: 'low' })
+      .then(() => setTimeout(downloadNext, 400))
+      .catch(() => setTimeout(downloadNext, 400));
+  }
+
+  // Запускаем фоновую подкачку через 2 секунды после открытия главной страницы
+  setTimeout(downloadNext, 2000);
+})();
