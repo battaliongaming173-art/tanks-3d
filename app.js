@@ -648,55 +648,48 @@ window.showHome = function(filter = 'all') {
           <a onclick="showHome('land')" style="color:#0095ff; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none;">ВСЕ РАЗДЕЛЫ ↗</a>
         </div>
 
-        <!-- 4 вертикальные карточки с нормальными контурными иконками и разноцветной подсветкой -->
+        <!-- 4 вертикальные карточки с иконками 1-в-1 как на скриншоте -->
         <div class="roe-prod-grid">
           <div class="roe-prod-card roe-land" onclick="showHome('land')">
-            <svg width="108" height="72" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="10" y="36" width="76" height="14" rx="7"/>
-              <circle cx="20" cy="43" r="3.5"/>
-              <circle cx="34" cy="43" r="3.5"/>
-              <circle cx="48" cy="43" r="3.5"/>
-              <circle cx="62" cy="43" r="3.5"/>
-              <circle cx="76" cy="43" r="3.5"/>
-              <path d="M16 36L24 27H72L80 36"/>
-              <path d="M30 27L35 17H58L63 27"/>
-              <line x1="63" y1="21" x2="90" y2="18"/>
-              <rect x="85" y="16" width="6" height="4" rx="1"/>
-              <path d="M40 17V12H50V17"/>
+            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 40H16M28 40H50M62 40H68V32L63 26H43L35 20H16L12 27V40Z"/>
+              <circle cx="22" cy="41" r="6" fill="#081324"/>
+              <circle cx="56" cy="41" r="6" fill="#081324"/>
+              <path d="M21 20V16H31V20"/>
+              <path d="M16 14L33 9L34 12L17 17Z"/>
+              <path d="M17 24H33V29H17V24Z"/>
+              <path d="M46 26V32H61"/>
             </svg>
             <div class="roe-prod-title">Сухопутные<br>войска</div>
           </div>
 
           <div class="roe-prod-card roe-air" onclick="showHome('air')">
-            <svg width="108" height="72" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M84 32L64 26L40 6L34 8L45 26L23 27L15 18L10 19L15 32L10 45L15 46L23 37L45 38L34 56L40 58L64 38L84 32Z"/>
-              <path d="M54 30H68"/>
+            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M62 18L47 22L28 11L24 14L35 26L21 31L14 27L11 29L18 36L15 43L18 45L25 39L32 46L34 43L30 36L43 32L55 43L58 39L47 25L62 18Z"/>
             </svg>
             <div class="roe-prod-title">Воздушно-<br>космические<br>силы</div>
           </div>
 
           <div class="roe-prod-card roe-navy" onclick="showHome('navy')">
-            <svg width="108" height="72" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 40H88L76 50H18L8 40Z"/>
-              <path d="M20 40L26 30H56L62 40"/>
-              <path d="M32 30V21H45V30"/>
-              <path d="M38.5 21V11M34 15H43"/>
-              <path d="M50 30V24H55V30"/>
-              <path d="M67 40L71 34H78"/>
-              <line x1="78" y1="34" x2="86" y2="30"/>
+            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 38H70L63 45H16L10 38Z"/>
+              <path d="M16 38V33H26L30 27H42L45 33H55L58 38"/>
+              <path d="M33 27V21H39V27"/>
+              <line x1="36" y1="21" x2="36" y2="14"/>
+              <line x1="25" y1="33" x2="25" y2="26"/>
             </svg>
             <div class="roe-prod-title">Военно-<br>морской флот</div>
           </div>
 
           <div class="roe-prod-card roe-ad" onclick="showHome('ad')">
-            <svg width="108" height="72" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="12" y="38" width="72" height="11" rx="2"/>
-              <circle cx="24" cy="50" r="5.5" fill="#081324"/>
-              <circle cx="48" cy="50" r="5.5" fill="#081324"/>
-              <circle cx="72" cy="50" r="5.5" fill="#081324"/>
-              <path d="M26 38L56 12L64 20L35 38"/>
-              <path d="M56 12L67 7L64 20"/>
-              <path d="M18 38V28H31"/>
+            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="12" y="36" width="56" height="9" rx="2"/>
+              <circle cx="22" cy="46" r="5" fill="#081324"/>
+              <circle cx="40" cy="46" r="5" fill="#081324"/>
+              <circle cx="58" cy="46" r="5" fill="#081324"/>
+              <path d="M24 36L48 13L55 20L32 36"/>
+              <path d="M48 13L58 8L55 20"/>
+              <path d="M17 36V27H28"/>
             </svg>
             <div class="roe-prod-title">Противовоздушная<br>оборона</div>
           </div>
