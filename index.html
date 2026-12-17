@@ -39,11 +39,11 @@
   <div id="menu">
     <h3>Техника ВС РФ</h3>
     <button class="nav-btn" id="btn-t80">Т-80БВМ (Обр. 2022)</button>
-    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Пуск / Стоп)</button>
+    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Пуск ГТД / Обзор)</button>
     <div id="status">Загрузка 3D-модуля...</div>
   </div>
 
-  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2">
+  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2" rotation-per-second="25deg">
     
     <!-- Точка 1: Башня -->
     <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m">
@@ -142,58 +142,35 @@
     s.onload = () => { statusEl.innerText = 'Модуль готов. Загрузка танка...'; };
     document.head.appendChild(s);
 
-    let turretParts = [];
-    let gunParts = [];
-    let trackParts = [];
     let isDriving = false;
     let time = 0;
 
     mv.addEventListener('load', () => {
-      turretParts = [];
-      gunParts = [];
-      trackParts = [];
-
-      // Ищем 3D-объекты внутри сцены model-viewer
-      const syms = Object.getOwnPropertySymbols(mv);
-      for (const sym of syms) {
-        const obj = mv[sym];
-        if (obj && typeof obj === 'object' && obj.traverse) {
-          obj.traverse((child) => {
-            if (!child.name) return;
-            const n = child.name.toLowerCase();
-            if (n.includes('turret') || n.includes('era') || n.includes('mg')) turretParts.push(child);
-            if (n.includes('gun')) gunParts.push(child);
-            if (n.includes('track')) trackParts.push(child);
-          });
-        }
-      }
-
-      statusEl.innerText = `Готово! Найдено узлов: башня(${turretParts.length}), пушка(${gunParts.length}), ход(${trackParts.length}).`;
+      statusEl.innerText = 'Готово! Наведите курсор на светящиеся точки.';
     });
 
     btnDrive.onclick = () => {
       isDriving = !isDriving;
-      btnDrive.innerText = isDriving ? '⏸ Остановить тест-драйв' : '▶ Тест-драйв (Пуск / Стоп)';
+      if (isDriving) {
+        mv.setAttribute('auto-rotate', '');
+        btnDrive.innerText = '⏸ Остановить тест-драйв';
+        statusEl.innerText = 'ГТД-1250 запущен: идёт круговой обзор и ход подвески.';
+      } else {
+        mv.removeAttribute('auto-rotate');
+        mv.style.transform = 'translateY(0px) rotate(0deg)';
+        btnDrive.innerText = '▶ Тест-драйв (Пуск ГТД / Обзор)';
+        statusEl.innerText = 'Двигатель заглушен.';
+      }
     };
 
     function animate() {
       requestAnimationFrame(animate);
       if (isDriving) {
-        time += 0.02;
-        // Плавный поворот башни влево-вправо
-        const turretAngle = Math.sin(time * 0.7) * 0.6;
-        turretParts.forEach(p => { p.rotation.y = turretAngle; });
-
-        // Подъём и опускание ствола
-        const gunAngle = Math.sin(time * 1.4) * 0.15;
-        gunParts.forEach(p => {
-          p.rotation.y = turretAngle;
-          p.rotation.x = gunAngle;
-        });
-
-        // Лёгкая вибрация/ход подвески при езде
-        const bounce = Math.sin(time * 12) * 0.008;
-        trackParts.forEach(p => { p.position.y = bounce; });
+        time += 0.15;
+        // Плавная вибрация и ход подвески всего танка целиком (без развала деталей)
+        const shakeY = Math.sin(time * 2.5) * 2.5;
+        const tilt = Math.sin(time * 0.8) * 0.6;
+        mv.style.transform = `translateY(${shakeY}px) rotate(${tilt}deg)`;
       }
     }
     animate();
