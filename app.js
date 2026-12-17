@@ -48,11 +48,13 @@ window.showHome = function(filter = 'all') {
   
   const bc = document.getElementById('home-bc');
   const names = {
-    all: 'Каталог вооружения и военной техники',
+    all: 'Каталог продукции РособоронЧПТК',
     land: 'Сухопутные войска',
-    air: 'Воздушно-космические силы (ВКС)',
+    air: 'Воздушно-космические силы (Авиация)',
     navy: 'Военно-морской флот (ВМФ)',
-    ad: 'Противовоздушная оборона (ПВО)'
+    ad: 'Противовоздушная оборона (ПВО)',
+    ew: 'Средства разведки и РЭБ',
+    arms: 'Стрелковое оружие и боеприпасы'
   };
   if (bc) bc.innerText = names[filter] || names.all;
 
@@ -63,7 +65,7 @@ window.showHome = function(filter = 'all') {
       box.innerHTML = `
         <div class="tank-card" onclick="openTank('t80')">
           <div class="tank-card-img">
-            <span class="tank-card-tag">Доступен 3D-осмотр</span>
+            <span class="tank-card-tag">Сухопутные войска • 3D</span>
             <img src="${d.heroImg}" alt="${d.name}">
           </div>
           <div class="tank-card-body">
@@ -76,7 +78,12 @@ window.showHome = function(filter = 'all') {
         </div>
       `;
     } else {
-      box.innerHTML = `<div style="padding:40px; background:#141911; border:1px solid #333f29; color:#c8a96e; font-weight:bold; text-transform:uppercase;">Раздел «${names[filter]}» в разработке — образцы будут добавлены позже.</div>`;
+      box.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 45px; background: #141911; border: 1px solid #3a472e; border-left: 4px solid #c8a96e;">
+          <h2 style="margin: 0 0 10px; color: #c8a96e; text-transform: uppercase;">${names[filter]}</h2>
+          <p style="margin: 0; color: #b5b2a4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Скоро здесь появятся карточки образцов и 3D-модели.</p>
+        </div>
+      `;
     }
   }
   window.scrollTo(0, 0);
@@ -138,6 +145,13 @@ document.getElementById('open-3d').onclick = function() {
   modal.style.display = 'block';
   mvBox.innerHTML = `
     <model-viewer id="mv-full" src="${modelSrc}" camera-controls shadow-intensity="1" exposure="1.2" style="width:100%;height:100%;background:radial-gradient(circle,#222b1b 0%,#090c07 100%);">
+      <div slot="progress-bar" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:280px; text-align:center; background:rgba(13,16,11,0.92); padding:20px; border:1px solid #c8a96e;">
+        <div class="prog-text" style="color:#c8a96e; font-size:13px; font-weight:bold; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
+        <div style="width:100%; height:6px; background:#232b1e; overflow:hidden;">
+          <div class="update-bar" style="width:0%; height:100%; background:#c8a96e; transition:width 0.15s;"></div>
+        </div>
+      </div>
+
       <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m"><div class="card"><span class="title">Башня и прицел «Сосна-У»</span><ul><li><b>Броня:</b> Литая сталь + корундовые ячейки</li><li><b>Прицел:</b> «Сосна-У» (тепловизор, АСЦ до 5000 м)</li></ul></div></button>
       <button class="hotspot" slot="hotspot-gun" data-position="0m 1.45m 2.6m" data-normal="0m 1m 0m"><div class="card"><span class="title">125-мм пушка 2А46М-4</span><ul><li><b>Боекомплект:</b> 45 выстрелов (28 в МЗ)</li><li><b>Снаряды:</b> БОПС «Свинец-1/2», ПТУР «Инвар»</li></ul></div></button>
       <button class="hotspot" slot="hotspot-hull" data-position="0m 1.1m -1.8m" data-normal="0m 1m 0m"><div class="card"><span class="title">Корпус, борта и ГТД-1250</span><ul><li><b>Лоб / Борт:</b> 5-слойная ВЛД / 80-мм борт + экраны</li><li><b>Двигатель:</b> ГТД-1250 (1250 л.с.)</li></ul></div></button>
@@ -147,6 +161,19 @@ document.getElementById('open-3d').onclick = function() {
       <button class="hotspot" slot="hotspot-slat" data-position="0m 1.15m -3.3m" data-normal="0m 0m -1m"><div class="card"><span class="title">Решётчатые экраны</span><ul><li><b>Назначение:</b> Защита кормы и МТО от РПГ и ПТУР</li></ul></div></button>
     </model-viewer>
   `;
+
+  const mvEl = document.getElementById('mv-full');
+  mvEl.addEventListener('progress', (e) => {
+    const pct = Math.round(e.detail.totalProgress * 100);
+    const bar = mvEl.querySelector('.update-bar');
+    const txt = mvEl.querySelector('.prog-text');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.innerText = 'Загрузка 3D-модели: ' + pct + '%';
+    if (e.detail.totalProgress === 1) {
+      const wrap = mvEl.querySelector('[slot="progress-bar"]');
+      if (wrap) wrap.style.display = 'none';
+    }
+  });
 };
 
 document.getElementById('close-3d').onclick = function() {
