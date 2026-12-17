@@ -924,3 +924,15 @@ showHome('all');
     }
   }, true);
 })();
+(function fixCdnBase() {
+  const cdnBase = ['https://', 'cdn.jsdelivr', '.net/gh/rosoboron-cptk/tanks-3d@main/'].join('');
+  if (typeof items !== 'undefined') {
+    items.forEach(item => {
+      const raw = item._localModel || item.model;
+      if (raw && raw.startsWith('./')) {
+        item._localModel = raw;
+        item.model = cdnBase + raw.slice(2);
+      }
+    });
+  }
+})();
