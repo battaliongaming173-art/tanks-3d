@@ -25,14 +25,13 @@
   </div>
   <div id="label"></div>
 
-  <model-viewer id="mv" src="./models/t80bvm.glb" camera-controls shadow-intensity="1" exposure="1.2"></model-viewer>
+  <model-viewer id="mv" src="./models/t80bvm-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2"></model-viewer>
 
   <script>
     const statusEl = document.getElementById('status');
     const mv = document.getElementById('mv');
     const label = document.getElementById('label');
 
-    // Загружаем скрипт без обрезания ссылки
     const s = document.createElement('script');
     s.type = 'module';
     s.src = ['ht', 'tps://', 'ajax.googleapis', '.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js'].join('');
@@ -54,14 +53,14 @@
       statusEl.innerText = 'Готово! Наводите мышь на детали.';
     });
 
-    mv.addEventListener('error', (e) => {
+    mv.addEventListener('error', () => {
       statusEl.style.color = '#ff4444';
-      statusEl.innerText = 'Ошибка модели: проверьте файл t80bvm.glb';
+      statusEl.innerText = 'Ошибка модели: проверьте файл t80bvm-compressed.glb';
     });
 
     document.getElementById('btn-t80').onclick = () => {
       statusEl.innerText = 'Загрузка танка...';
-      mv.src = './models/t80bvm.glb';
+      mv.src = './models/t80bvm-compressed.glb';
     };
 
     let activeMat = null;
