@@ -1052,3 +1052,50 @@ showHome('all');
     }
   };
 })();
+(function autoAlignAll3DHotspots() {
+  const origOpen3D = document.getElementById('open-3d').onclick;
+  document.getElementById('open-3d').onclick = function() {
+    origOpen3D.call(this);
+    const mvEl = document.getElementById('mv-full');
+    if (!mvEl || currentItem.id === 't80') return;
+
+    mvEl.addEventListener('load', () => {
+      const size = mvEl.getDimensions();
+      const center = mvEl.getBoundingBoxCenter();
+      const hx = size.x * 0.42;
+      const hy = size.y * 0.45;
+      const hz = size.z * 0.42;
+
+      const spots = mvEl.querySelectorAll('.hotspot');
+      const layout = currentItem.cat === 'air' ? [
+        [center.x, center.y + hy * 0.25, center.z + hz * 0.85], // 1. Носовая часть / БРЛС / Кабина
+        [center.x + hx * 0.72, center.y + hy * 0.1, center.z + hz * 0.15], // 2. Правое крыло / Двигатели
+        [center.x - hx * 0.72, center.y + hy * 0.1, center.z + hz * 0.15], // 3. Левое крыло / Подвески вооружения
+        [center.x, center.y + hy * 0.35, center.z - hz * 0.05], // 4. Фюзеляж / Десантный или бомбовый отсек
+        [center.x, center.y + hy * 0.92, center.z - hz * 0.78], // 5. Хвостовое оперение / Кормовая установка
+        [center.x, center.y - hy * 0.45, center.z + hz * 0.1] // 6. Шасси / Силовая установка
+      ] : currentItem.cat === 'ad' ? [
+        [center.x, center.y + hy * 0.85, center.z - hz * 0.15], // 1. Пусковой блок / Антенна РЛС
+        [center.x + hx * 0.65, center.y + hy * 0.45, center.z - hz * 0.25], // 2. Боекомплект ракет / ТПК
+        [center.x - hx * 0.65, center.y + hy * 0.45, center.z - hz * 0.25], // 3. Система наведения
+        [center.x, center.y + hy * 0.35, center.z + hz * 0.75], // 4. Кабина расчёта / СУО
+        [center.x + hx * 0.85, center.y - hy * 0.35, center.z + hz * 0.2], // 5. Базовое шасси
+        [center.x - hx * 0.85, center.y - hy * 0.35, center.z - hz * 0.4] // 6. Энергоустановка / Двигатель
+      ] : [
+        [center.x, center.y + hy * 0.75, center.z + hz * 0.1], // 1. Башня / Боевой модуль
+        [center.x, center.y + hy * 0.35, center.z + hz * 0.88], // 2. Основное орудие / Лобовая броня
+        [center.x + hx * 0.85, center.y + hy * 0.15, center.z + hz * 0.1], // 3. Бортовая защита / ДЗ
+        [center.x - hx * 0.45, center.y + hy * 0.95, center.z - hz * 0.1], // 4. Прицелы / Турель
+        [center.x, center.y + hy * 0.35, center.z - hz * 0.82], // 5. Двигатель / Десантный отсек
+        [center.x + hx * 0.85, center.y - hy * 0.45, center.z - hz * 0.2] // 6. Ходовая часть / Шасси
+      ];
+
+      spots.forEach((spot, i) => {
+        if (layout[i]) {
+          const [px, py, pz] = layout[i];
+          spot.setAttribute('data-position', `${px.toFixed(2)}m ${py.toFixed(2)}m ${pz.toFixed(2)}m`);
+        }
+      });
+    });
+  };
+})();
