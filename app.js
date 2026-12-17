@@ -1,3 +1,29 @@
+const extraCss = document.createElement('style');
+extraCss.textContent = `
+  .slider-box { position: relative; width: 100%; height: 540px; background: #0a0d08; border: 2px solid #c8a96e; box-shadow: inset 0 0 80px rgba(0,0,0,0.95), 0 15px 40px rgba(0,0,0,0.9); overflow: hidden; margin-bottom: 40px; }
+  .slider-box::before, .slider-box::after { content: ""; position: absolute; width: 34px; height: 34px; z-index: 12; pointer-events: none; }
+  .slider-box::before { top: 14px; left: 14px; border-top: 4px solid #c8a96e; border-left: 4px solid #c8a96e; }
+  .slider-box::after { bottom: 14px; right: 14px; border-bottom: 4px solid #c8a96e; border-right: 4px solid #c8a96e; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.22) saturate(1.1) brightness(0.92); transition: transform 0.6s ease; }
+  .slide.active img { transform: scale(1.03); }
+  .slide-caption { position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(8,10,7,0.98) 0%, rgba(8,10,7,0.7) 65%, transparent 100%); padding: 40px 25px 20px; color: #ffffff; font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; border-left: 5px solid #c8a96e; }
+  .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(13, 16, 11, 0.95); color: #c8a96e; border: 2px solid #c8a96e; width: 60px; height: 60px; font-size: 26px; font-weight: bold; cursor: pointer; z-index: 15; clip-path: polygon(18% 0, 100% 0, 82% 100%, 0% 100%); transition: 0.2s; }
+  .slider-btn:hover { background: #c8a96e; color: #0d100b; }
+  .slide-counter { position: absolute; top: 16px; right: 20px; z-index: 15; background: #0d100b; border: 2px solid #c8a96e; color: #c8a96e; padding: 6px 16px; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin: 20px 0 40px; }
+  .feature-box { background: linear-gradient(145deg, #161d12 0%, #0e120c 100%); border: 1px solid #334027; border-top: 3px solid #c8a96e; padding: 24px; }
+  .feature-num { color: #c8a96e; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .feature-box h3 { margin: 0 0 10px; font-size: 18px; color: #ffffff; text-transform: uppercase; }
+  .feature-box p { margin: 0; color: #b5b2a4; font-size: 14px; }
+  footer { background: #070906; border-top: 3px solid #8c7343; padding: 50px 20px 30px; color: #8c9182; font-size: 13px; margin-top: 60px; }
+  .footer-grid { max-width: 1240px; margin: 0 auto 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+  .footer-col h4 { color: #c8a96e; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 14px; border-bottom: 1px solid #232b1e; padding-bottom: 8px; }
+  .footer-col a { display: block; color: #a8ad9e; text-decoration: none; margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+  .footer-col a:hover { color: #c8a96e; }
+  .footer-bottom { max-width: 1240px; margin: 0 auto; border-top: 1px solid #1c2418; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; text-transform: uppercase; font-size: 12px; }
+`;
+document.head.appendChild(extraCss);
+
 const mvScript = document.createElement('script');
 mvScript.type = 'module';
 mvScript.src = ['ht', 'tps://', 'ajax.googleapis', '.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js'].join('');
@@ -6,7 +32,6 @@ document.head.appendChild(mvScript);
 const tanksData = {
   t80: {
     category: 'land',
-    catName: 'Сухопутные войска • Основные боевые танки',
     name: 'Т-80БВМ (Обр. 2022)',
     short: 'Модернизированный основной боевой танк с газотурбинным двигателем ГТД-1250 мощностью 1250 л.с., многоканальным прицелом «Сосна-У» и встроенной ДЗ «Реликт».',
     heroImg: './img/t80-hero.png',
@@ -14,27 +39,40 @@ const tanksData = {
     stats: [
       { val: '46 т', lbl: 'Боевая масса' },
       { val: '3 чел.', lbl: 'Экипаж' },
-      { val: 'до 70 км/ч', lbl: 'Макс. скорость' },
+      { val: 'до 70 км/ч', lbl: 'Макс. скорость по шоссе' },
       { val: '500 км', lbl: 'Запас хода' }
     ],
     photos: [
-      './img/t80-1.jpg.webp',
-      './img/t80-2.jpg.jpeg',
-      './img/t80-3.jpg.jpg'
+      { src: './img/t80-1.jpg.webp', caption: 'Т-80БВМ • Огневая мощь и многоканальный прицел «Сосна-У»' },
+      { src: './img/t80-2.jpg.jpeg', caption: 'Т-80БВМ • Динамическая защита 3-го поколения «Реликт»' },
+      { src: './img/t80-3.jpg.jpg', caption: 'Т-80БВМ • Высокая подвижность на пересечённой местности' }
     ],
     desc: [
-      'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом и прицелом «Сосна-У» с тепловизором, лазерным дальномером и автоматом сопровождения цели.',
-      'Многоуровневая защита включает 5-слойную комбинированную броню, динамическую защиту 3-го поколения «Реликт» и решётчатые экраны. Газотурбинный ГТД-1250 обеспечивает уверенный пуск при морозах до -50 °C.'
+      'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом ствола и усовершенствованным механизмом заряжания под современные удлинённые бронебойные подкалиберные снаряды. Многоканальный прицел наводчика «Сосна-У» с тепловизором, лазерным дальномером и автоматом сопровождения цели обеспечивает обнаружение и поражение бронетехники с места и в движении днём и ночью.',
+      'В машине реализована многоуровневая система защиты: 5-слойная комбинированная лобовая броня дополнена встроенной динамической защитой «Реликт» (элементы 4С23 на ВЛД и башне, мягкие контейнеры 4С24 на бортах) и кормовыми решётчатыми экранами. Газотурбинный двигатель ГТД-1250 мощностью 1250 л.с. обеспечивает удельную мощность 27,2 л.с./т и гарантированный пуск при морозах до -50 °C.'
+    ],
+    features: [
+      { num: '01 • ОГНЕВАЯ МОЩЬ', title: 'Цифровая СУО «Сосна-У»', text: 'Тепловизионный канал 2-го поколения, лазерный дальномер и автомат сопровождения цели на дистанции до 5000 метров.' },
+      { num: '02 • ЗАЩИЩЁННОСТЬ', title: 'Комплекс ДЗ «Реликт»', text: 'Динамическая защита 3-го поколения снижает бронепробитие современных БОПС до 50% и нейтрализует тандемные кумулятивные боеприпасы.' },
+      { num: '03 • ПОДВИЖНОСТЬ', title: 'Газотурбинный ГТД-1250', text: 'Многотопливная турбина мощностью 1250 л.с. разгоняет 46-тонный танк до 70–80 км/ч и запускается без предпускового подогрева в Арктике.' }
+    ],
+    ammo: [
+      { num: 'БОПС', title: '«Свинец-1» и «Свинец-2»', text: 'Удлинённые бронебойные оперенные подкалиберные снаряды с вольфрамовым и урановым сердечником (пробитие до 700–740 мм с 2000 м).' },
+      { num: 'ПТУР', title: '9М119М «Инвар»', text: 'Управляемая ракета с тандемной кумулятивной боевой частью и наведением по лазерному лучу на дальность до 5000 м.' },
+      { num: 'ОФС', title: '3ОФ26 с дистанционным подрывом', text: 'Осколочно-фугасные снаряды для поражения живой силы, укреплений и низколетящих воздушных целей.' }
     ],
     specs: [
       ['Боевая масса, т', '46'],
       ['Экипаж, чел.', '3'],
       ['Удельная мощность, л.с./т', '27,2'],
       ['Макс. скорость по шоссе, км/ч', 'до 70 (до 80 без ограничителя)'],
-      ['Запас хода, км', '500'],
-      ['Основное орудие', '125-мм пушка 2А46М-4 (45 выстрелов)'],
-      ['Пулемёты', '12,7-мм НСВТ «Утёс» и 7,62-мм ПКТ'],
-      ['Двигатель', 'Газотурбинный ГТД-1250 (1250 л.с.)']
+      ['Запас хода по топливу, км', '500'],
+      ['Основное орудие', '125-мм гладкоствольная пушка 2А46М-4 (45 выстрелов)'],
+      ['Стабилизатор вооружения', 'Электрогидравлический 2Э42М «Жасмин»'],
+      ['Спаренный пулемёт', '7,62-мм ПКТ (1250 патронов)'],
+      ['Зенитный пулемёт', '12,7-мм НСВТ «Утёс» (300 патронов)'],
+      ['Система постановки дымовых завес', '902Б «Туча» (8 гранатомётов калибра 81 мм)'],
+      ['Двигатель', 'Многотопливный газотурбинный ГТД-1250 (1250 л.с.)']
     ]
   }
 };
@@ -81,7 +119,7 @@ window.showHome = function(filter = 'all') {
       box.innerHTML = `
         <div style="grid-column: 1 / -1; padding: 45px; background: #141911; border: 1px solid #3a472e; border-left: 4px solid #c8a96e;">
           <h2 style="margin: 0 0 10px; color: #c8a96e; text-transform: uppercase;">${names[filter]}</h2>
-          <p style="margin: 0; color: #b5b2a4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Скоро здесь появятся карточки образцов и 3D-модели.</p>
+          <p style="margin: 0; color: #b5b2a4;">Раздел каталога «РособоронЧПТК» готов к наполнению. Образцы данного рода войск будут добавлены в следующих обновлениях.</p>
         </div>
       `;
     }
@@ -99,9 +137,7 @@ window.openTank = function(id) {
   document.getElementById('t-short').innerText = d.short;
 
   const img = document.getElementById('t-hero-img');
-  const fb = document.getElementById('hero-fb');
   img.style.display = 'inline-block';
-  if (fb) fb.style.display = 'none';
   img.src = d.heroImg;
 
   document.getElementById('t-stats').innerHTML = d.stats.map(s =>
@@ -112,6 +148,29 @@ window.openTank = function(id) {
   renderSlider();
 
   document.getElementById('t-desc').innerHTML = d.desc.map(p => `<p class="desc-text">${p}</p>`).join('');
+  
+  const featBox = document.getElementById('t-features');
+  if (featBox && d.features) {
+    featBox.innerHTML = d.features.map(f => `
+      <div class="feature-box">
+        <div class="feature-num">${f.num}</div>
+        <h3>${f.title}</h3>
+        <p>${f.text}</p>
+      </div>
+    `).join('');
+  }
+
+  const ammoBox = document.getElementById('t-ammo');
+  if (ammoBox && d.ammo) {
+    ammoBox.innerHTML = d.ammo.map(a => `
+      <div class="feature-box">
+        <div class="feature-num">${a.num}</div>
+        <h3>${a.title}</h3>
+        <p>${a.text}</p>
+      </div>
+    `).join('');
+  }
+
   document.getElementById('t-table').innerHTML = d.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
   const btn3d = document.getElementById('open-3d');
@@ -122,9 +181,10 @@ window.openTank = function(id) {
 function renderSlider() {
   const photos = tanksData[currentTank].photos;
   const track = document.getElementById('slider-track');
-  track.innerHTML = photos.map((src, i) => `
+  track.innerHTML = photos.map((item, i) => `
     <div class="slide ${i === slideIdx ? 'active' : ''}">
-      <img src="${src}" alt="Фото ${i + 1}">
+      <img src="${item.src}" alt="Фото ${i + 1}">
+      <div class="slide-caption">${item.caption}</div>
     </div>
   `).join('');
   document.getElementById('slide-cnt').innerText = `${slideIdx + 1} / ${photos.length}`;
