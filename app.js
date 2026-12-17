@@ -982,4 +982,26 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
+(function fixWhiteBmp3fMaterial() {
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'open-3d' && currentItem && currentItem.id === 'bmp3f') {
+      setTimeout(() => {
+        const mv = document.getElementById('mv-full');
+        if (!mv) return;
+        mv.setAttribute('exposure', '0.85');
+        mv.addEventListener('load', () => {
+          if (mv.model && mv.model.materials) {
+            mv.model.materials.forEach((mat) => {
+              if (mat.pbrMetallicRoughness) {
+                mat.pbrMetallicRoughness.setBaseColorFactor([0.26, 0.32, 0.25, 1.0]);
+                mat.pbrMetallicRoughness.setMetallicFactor(0.15);
+                mat.pbrMetallicRoughness.setRoughnessFactor(0.78);
+              }
+            });
+          }
+        });
+      }, 60);
+    }
+  });
+})();
 
