@@ -947,49 +947,59 @@ showHome('all');
 (function fixIconsExact() {
   const exactIcons = {
     land: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Бронеавтомобиль Тигр лицом ВПРАВО 1-в-1 -->
+      <!-- Бронеавтомобиль Тигр лицом ВПРАВО с ПТРК сверху -->
       <path d="M10 38H16C16 34 19 31 23 31C27 31 30 34 30 38H51C51 34 54 31 58 31C62 31 65 34 65 38H70V26L63 20H46L39 16H12V38Z"/>
       <circle cx="23" cy="39" r="5" fill="#081324"/>
       <circle cx="23" cy="39" r="1.8"/>
       <circle cx="58" cy="39" r="5" fill="#081324"/>
       <circle cx="58" cy="39" r="1.8"/>
-      <!-- Окна кузова и кабины -->
       <path d="M47 20H59L63 25H47V20Z"/>
       <rect x="33" y="20" width="10" height="5" rx="0.5"/>
       <rect x="18" y="20" width="11" height="5" rx="0.5"/>
-      <!-- ПТРК Корнет на крыше -->
       <path d="M26 16V12H34V16"/>
       <path d="M22 10L41 5.5L42 8L23 12.5Z"/>
       <path d="M24 13.5L43 9L43.5 11.5L24.5 16Z"/>
     </svg>`,
     air: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Истребитель под углом ВВЕРХ-ВПРАВО 1-в-1 -->
+      <!-- Истребитель под углом ВВЕРХ-ВПРАВО -->
       <path d="M62 17L47 22L28 11L24 14L35 26L21 31L14 27L11 29L18 36L15 43L18 45L25 39L32 46L34 43L30 36L43 32L55 43L58 39L47 25L62 17Z"/>
       <path d="M45 24L53 21"/>
     </svg>`,
     navy: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Корвет с высокой надстройкой слева и вертолётной палубой справа 1-в-1 -->
+      <!-- Боевой корабль с мачтой и вертолётной палубой справа -->
       <path d="M8 38H72L65 45H15L8 38Z"/>
-      <!-- Носовая пушка слева -->
       <path d="M16 38V34H22V38"/>
       <line x1="16" y1="35.5" x2="10" y2="33.5"/>
-      <!-- Главная надстройка и высокая мачта слева-в центре -->
       <path d="M24 38V30H31L34 22H41L44 30H53V34H66V38"/>
       <path d="M35.5 22L37.5 12L39.5 22"/>
       <line x1="34" y1="16" x2="41" y2="16"/>
       <path d="M46 30V25H50V30"/>
     </svg>`,
     ad: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Пусковая установка ПВО -->
-      <rect x="12" y="36" width="56" height="8" rx="2"/>
-      <circle cx="22" cy="45" r="4.5" fill="#081324"/>
-      <circle cx="40" cy="45" r="4.5" fill="#081324"/>
-      <circle cx="58" cy="45" r="4.5" fill="#081324"/>
-      <path d="M25 36L49 14L55 20L32 36"/>
-      <path d="M49 14L58 9L55 20"/>
-      <path d="M17 36V28H27"/>
+      <!-- ПУ С-400 с вертикально поднятыми слева 2 ТПК 1-в-1 как на фото -->
+      <rect x="14" y="10" width="4.5" height="33"/>
+      <rect x="18.5" y="10" width="4.5" height="33"/>
+      <path d="M23 41H28M34 41H37M43 41H52M58 41H61M67 41H70V34L65 30H53L50 35H23V41Z"/>
+      <circle cx="31" cy="41.5" r="3" fill="#081324"/>
+      <circle cx="40" cy="41.5" r="3" fill="#081324"/>
+      <circle cx="55" cy="41.5" r="3" fill="#081324"/>
+      <circle cx="64" cy="41.5" r="3" fill="#081324"/>
+      <path d="M55 30V35H66"/>
     </svg>`
   };
+
+  // Оранжево-медная неоновая подсветка карточки ПВО при наведении 1-в-1 как на фото
+  const adOrangeCss = document.createElement('style');
+  adOrangeCss.textContent = `
+    .roe-ad:hover {
+      border-color: #ff7b00 !important;
+      background-image: linear-gradient(180deg, rgba(255, 123, 0, 0.35) 0%, rgba(22, 13, 6, 0.94) 50%, rgba(255, 123, 0, 0.35) 100%), linear-gradient(rgba(255, 123, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 123, 0, 0.1) 1px, transparent 1px) !important;
+      box-shadow: 0 0 38px rgba(255, 123, 0, 0.45), inset 0 0 35px rgba(255, 123, 0, 0.25) !important;
+    }
+    .roe-ad:hover svg, .roe-ad:hover .roe-prod-title { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
+  `;
+  document.head.appendChild(adOrangeCss);
+
   const origShowHome = window.showHome;
   window.showHome = function(filter = 'all') {
     origShowHome(filter);
