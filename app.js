@@ -944,12 +944,12 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
-(function loadCleanMilitaryIcons() {
+(function loadFinalIconsAndPreload() {
   const iconStyle = document.createElement('style');
   iconStyle.textContent = `
     .roe-prod-card svg.clean-icon {
-      width: 108px !important;
-      height: 74px !important;
+      width: 112px !important;
+      height: 76px !important;
       color: #0095ff;
       filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
       margin-bottom: 22px !important;
@@ -965,31 +965,39 @@ showHome('all');
   document.head.appendChild(iconStyle);
 
   const cleanSvgs = {
-    'roe-land': `<svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Боевой танк с гусеничной лентой, катками, низкопрофильной башней и 125-мм пушкой с эжектором -->
-      <rect x="8" y="38" width="66" height="12" rx="6"/>
-      <circle cx="16" cy="44" r="3"/>
-      <circle cx="26.5" cy="44" r="3"/>
-      <circle cx="37" cy="44" r="3"/>
-      <circle cx="47.5" cy="44" r="3"/>
-      <circle cx="58" cy="44" r="3"/>
-      <circle cx="67" cy="44" r="2.5"/>
-      <path d="M12 38L19 31H64L71 38"/>
-      <line x1="16" y1="35" x2="66" y2="35"/>
-      <path d="M26 31L31 23H53L58 31"/>
-      <path d="M35 23V19H44V23"/>
-      <line x1="57" y1="26.5" x2="90" y2="25"/>
-      <rect x="72" y="24.2" width="7" height="3.2" rx="0.8"/>
+    'roe-land': `<svg class="clean-icon" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Т-80БВМ / Т-90М: 6 катков, бортовые экраны, клиновидная башня с ДЗ Реликт, Сосна-У и пулемётом -->
+      <rect x="10" y="40" width="66" height="11" rx="5.5"/>
+      <circle cx="17" cy="45.5" r="2.8"/>
+      <circle cx="27.5" cy="45.5" r="2.8"/>
+      <circle cx="38" cy="45.5" r="2.8"/>
+      <circle cx="48.5" cy="45.5" r="2.8"/>
+      <circle cx="59" cy="45.5" r="2.8"/>
+      <circle cx="69" cy="45.5" r="2.8"/>
+      <!-- Надгусеничная полка, бортовые экраны и кормовые баки -->
+      <path d="M12 40L19 33H66L74 40"/>
+      <line x1="15" y1="37" x2="70" y2="37"/>
+      <rect x="6" y="31" width="6" height="6" rx="1"/>
+      <!-- Низкопрофильная башня Т-90М / Т-80БВМ с клиньями ДЗ Реликт -->
+      <path d="M22 33L25 25H53L62 30L58 33"/>
+      <path d="M53 25L62 30L56 32"/>
+      <!-- Прицел Сосна-У и зенитный пулемёт на крыше башни -->
+      <rect x="44" y="21" width="5" height="4"/>
+      <path d="M31 25V21H37"/>
+      <line x1="35" y1="21" x2="43" y2="19"/>
+      <!-- 125-мм гладкоствольная пушка с эжектором и термокожухом -->
+      <line x1="60" y1="28.5" x2="94" y2="27.2"/>
+      <rect x="74" y="26.5" width="7" height="3.2" rx="0.8"/>
     </svg>`,
     'roe-air': `<svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Боевой сверхзвуковой истребитель (Су-35 / Су-57) -->
+      <!-- Боевой истребитель Су-35 / Су-57 -->
       <path d="M84 32L65 28L55 26L36 8L31 10L41 26L23 27L16 17L11 18L16 29L12 32L16 35L11 46L16 47L23 37L41 38L31 54L36 56L55 38L65 36L84 32Z"/>
       <path d="M56 30.5L68 32L56 33.5"/>
       <line x1="23" y1="27" x2="23" y2="37"/>
       <line x1="16" y1="29" x2="16" y2="35"/>
     </svg>`,
     'roe-navy': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Оставляем этот боевой корабль со второго скриншота -->
+      <!-- Боевой корабль -->
       <path d="M7 38H73L66 45.5H14.5L7 38Z"/>
       <path d="M15.5 38V33.5H21.5V38"/>
       <line x1="15.5" y1="35" x2="9.5" y2="33"/>
@@ -999,7 +1007,7 @@ showHome('all');
       <path d="M47 29.5V24.5H51V29.5"/>
     </svg>`,
     'roe-ad': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Оставляем эту ПУ С-400 со второго скриншота -->
+      <!-- ПУ С-400 с вертикальными контейнерами -->
       <rect x="13" y="9" width="4.8" height="34"/>
       <rect x="17.8" y="9" width="4.8" height="34"/>
       <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
@@ -1027,4 +1035,20 @@ showHome('all');
     if (filter === 'all') setIcons();
   };
   setIcons();
+
+  // Фоновая предзагрузка 3D-модели при открытии карточки техники
+  const preloadedSet = new Set();
+  const origOpenTank = window.openTank;
+  window.openTank = function(id) {
+    origOpenTank(id);
+    const item = items.find(x => x.id === id);
+    if (item && item.model && !preloadedSet.has(item.model)) {
+      preloadedSet.add(item.model);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = item.model;
+      document.head.appendChild(link);
+      fetch(item.model).catch(() => {});
+    }
+  };
 })();
