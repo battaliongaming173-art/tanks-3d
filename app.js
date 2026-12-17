@@ -270,7 +270,8 @@ const items = [
       ['Скорострельность и наведение', 'Время полного залпа 24 снарядами — 6 секунд; лазерный дальномер 1Д14, баллистический вычислитель, датчик крена'],
       ['Силовая установка и ход', 'V-образный 12-цилиндровый дизель В-84МС мощностью 840 л.с., скорость по шоссе 60 км/ч, запас хода 550 км']
     ]
-  },
+  }
+  ,
   { id: 'bmp3k', cat: 'land', tag: 'БМП • 3D', name: 'БМП-3 (ДЗ «Кактус»)', model: './bmp-3_kaktus_era__russian_army_warno_mod.glb', hero: './img/bmp3.jpg',
     photos: [{src:'./img/bmp3.jpg',caption:''},{src:'./img/bmp3_1000.jpg',caption:''},{src:'./img/ef5e99cb1e222f98a9b549811ec3b52b.jpg',caption:''}],
     short: 'Боевая машина пехоты с комплексом динамической защиты «Кактус» и мощным блоком вооружения из 100-мм орудия и 30-мм автопушки.',
@@ -571,7 +572,8 @@ const items = [
       ['Стрелковое вооружение', 'Подвижные 7,62-мм пулемёты ПКТ в носовой и кормовой установках + возможность установки 12,7-мм «Корд» в дверных проёмах'],
       ['Силовая установка и полёт', '2 × высотных турбовальных двигателя ВК-2500 (мощность 2 × 2400 л.с.), макс. скорость 250 км/ч, потолок 6000 м, дальность 610 км']
     ]
-  },
+  }
+  ,
   { id: 's400pu', cat: 'ad', tag: 'ПВО • 3D', name: 'С-400 «Триумф» (ПУ 5П85СМ2)', model: './s-400_tractor_truck__russian_army_warno_mod.glb', hero: './img/С-400_«Триумф».JPG',
     photos: [{src:'./img/С-400_«Триумф».JPG',caption:''},{src:'./img/S-400_Triumf.jpg',caption:''},{src:'./img/5806156_original.jpg',caption:''}],
     short: 'Самоходная пусковая установка зенитной ракетной системы большой и средней дальности для поражения всех типов аэродинамических и баллистических целей.',
@@ -661,7 +663,6 @@ const preloadedModels = new Set();
 window.showHome = function(filter = 'all') {
   document.getElementById('home-page').style.display = 'block';
   document.getElementById('tank-page').style.display = 'none';
-  
   const bc = document.getElementById('home-bc');
   const names = {
     all: 'Главная витрина • РособоронЧПТК',
@@ -671,7 +672,6 @@ window.showHome = function(filter = 'all') {
     ad: 'Противовоздушная оборона (5 образцов)'
   };
   if (bc) bc.innerText = names[filter] || names.all;
-
   const box = document.getElementById('catalog-container');
   if (!box) return;
 
@@ -682,7 +682,6 @@ window.showHome = function(filter = 'all') {
           <h2 style="margin:0; font-size:32px; font-weight:800; color:#ffffff;">Наша продукция</h2>
           <a onclick="showHome('land')" style="color:#0095ff; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none;">ВСЕ РАЗДЕЛЫ ↗</a>
         </div>
-
         <div class="roe-prod-grid">
           <div class="roe-prod-card roe-land" onclick="showHome('land')">
             <svg class="clean-icon" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -696,7 +695,6 @@ window.showHome = function(filter = 'all') {
             </svg>
             <div class="roe-prod-title">Сухопутные<br>войска</div>
           </div>
-
           <div class="roe-prod-card roe-air" onclick="showHome('air')">
             <svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M84 32L65 28L55 26L36 8L31 10L41 26L23 27L16 17L11 18L16 29L12 32L16 35L11 46L16 47L23 37L41 38L31 54L36 56L55 38L65 36L84 32Z"/>
@@ -704,7 +702,6 @@ window.showHome = function(filter = 'all') {
             </svg>
             <div class="roe-prod-title">Воздушно-<br>космические<br>силы</div>
           </div>
-
           <div class="roe-prod-card roe-navy" onclick="showHome('navy')">
             <svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 38H73L66 45.5H14.5L7 38Z"/><path d="M15.5 38V33.5H21.5V38"/><line x1="15.5" y1="35" x2="9.5" y2="33"/>
@@ -713,7 +710,6 @@ window.showHome = function(filter = 'all') {
             </svg>
             <div class="roe-prod-title">Военно-<br>морской флот</div>
           </div>
-
           <div class="roe-prod-card roe-ad" onclick="showHome('ad')">
             <svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="13" y="9" width="4.8" height="34"/><rect x="17.8" y="9" width="4.8" height="34"/>
@@ -725,43 +721,17 @@ window.showHome = function(filter = 'all') {
             <div class="roe-prod-title">Противовоздушная<br>оборона</div>
           </div>
         </div>
-
         <h2 class="section-title">Комплексные решения РособоронЧПТК</h2>
         <div class="features-grid">
-          <div class="feature-box">
-            <div class="feature-num">01 • ПОСТАВКИ ВВТ</div>
-            <h3>Современные образцы</h3>
-            <p>Снабжаем подразделения новейшей техникой: основными боевыми танками, системами управления огнём, авиацией и средствами ПВО.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-num">02 • МОДЕРНИЗАЦИЯ</div>
-            <h3>Повышение боевой эффективности</h3>
-            <p>Установка тепловизионных прицелов «Сосна-У», динамической защиты 3-го поколения «Реликт» и противодроновых комплексов.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-num">03 • СЕРВИС И ОБУЧЕНИЕ</div>
-            <h3>Подготовка экипажей</h3>
-            <p>Интерактивные 3D-тренажёры, техническая документация и полное сервисное обслуживание боевых машин.</p>
-          </div>
+          <div class="feature-box"><div class="feature-num">01 • ПОСТАВКИ ВВТ</div><h3>Современные образцы</h3><p>Снабжаем подразделения новейшей техникой: основными боевыми танками, системами управления огнём, авиацией и средствами ПВО.</p></div>
+          <div class="feature-box"><div class="feature-num">02 • МОДЕРНИЗАЦИЯ</div><h3>Повышение боевой эффективности</h3><p>Установка тепловизионных прицелов «Сосна-У», динамической защиты 3-го поколения «Реликт» и противодроновых комплексов.</p></div>
+          <div class="feature-box"><div class="feature-num">03 • СЕРВИС И ОБУЧЕНИЕ</div><h3>Подготовка экипажей</h3><p>Интерактивные 3D-тренажёры, техническая документация и полное сервисное обслуживание боевых машин.</p></div>
         </div>
-
         <h2 class="section-title">Передовые образцы вооружения</h2>
         <div class="features-grid">
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('t14')">
-            <div class="feature-num">СУХОПУТНЫЕ ВОЙСКА • НОВОЕ ПОКОЛЕНИЕ</div>
-            <h3>Т-14 «Армата»</h3>
-            <p>Основной боевой танк с необитаемой башней, изолированной бронекапсулой экипажа и комплексом активной защиты «Афганит».</p>
-          </div>
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('su35')">
-            <div class="feature-num">ВОЗДУШНО-КОСМИЧЕСКИЕ СИЛЫ • ПОКОЛЕНИЕ 4++</div>
-            <h3>Истребитель Су-35С</h3>
-            <p>Сверхманёвренный многофункциональный истребитель с управляемым вектором тяги и РЛС «Ирбис» дальностью до 400 км.</p>
-          </div>
-          <div class="feature-box" style="cursor:pointer;" onclick="openTank('s400pu')">
-            <div class="feature-num">ПРОТИВОВОЗДУШНАЯ ОБОРОНА • ДАЛЬНИЙ РУБЕЖ</div>
-            <h3>ЗРС С-400 «Триумф»</h3>
-            <p>Зенитная ракетная система большой дальности для поражения всех современных средств воздушно-космического нападения.</p>
-          </div>
+          <div class="feature-box" style="cursor:pointer;" onclick="openTank('t14')"><div class="feature-num">СУХОПУТНЫЕ ВОЙСКА • НОВОЕ ПОКОЛЕНИЕ</div><h3>Т-14 «Армата»</h3><p>Основной боевой танк с необитаемой башней, изолированной бронекапсулой экипажа и комплексом активной защиты «Афганит».</p></div>
+          <div class="feature-box" style="cursor:pointer;" onclick="openTank('su35')"><div class="feature-num">ВОЗДУШНО-КОСМИЧЕСКИЕ СИЛЫ • ПОКОЛЕНИЕ 4++</div><h3>Истребитель Су-35С</h3><p>Сверхманёвренный многофункциональный истребитель с управляемым вектором тяги и РЛС «Ирбис» дальностью до 400 км.</p></div>
+          <div class="feature-box" style="cursor:pointer;" onclick="openTank('s400pu')"><div class="feature-num">ПРОТИВОВОЗДУШНАЯ ОБОРОНА • ДАЛЬНИЙ РУБЕЖ</div><h3>ЗРС С-400 «Триумф»</h3><p>Зенитная ракетная система большой дальности для поражения всех современных средств воздушно-космического нападения.</p></div>
         </div>
       </div>
     `;
@@ -770,41 +740,19 @@ window.showHome = function(filter = 'all') {
   }
 
   const list = items.filter(x => x.cat === filter);
-
   if (list.length > 0) {
-    box.innerHTML = `
-      <div style="grid-column: 1 / -1; margin-bottom: 10px;">
-        <button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button>
-      </div>
-    ` + list.map(d => `
-      <div class="tank-card" onclick="openTank('${d.id}')">
-        <div class="tank-card-img">
-          <span class="tank-card-tag">${d.tag}</span>
-          ${d.hero 
-            ? `<img src="${d.hero}" alt="${d.name}">`
-            : `<div style="text-align:center; padding:20px;">
-                 <div style="color:#00b4ff; font-size:12px; font-weight:900; letter-spacing:1.5px; margin-bottom:8px;">3D-МОДЕЛЬ И ТОЧКИ ГОТОВЫ</div>
-                 <div style="color:#ffffff; font-size:20px; font-weight:900; text-transform:uppercase;">${d.name}</div>
-               </div>`
-          }
-        </div>
-        <div class="tank-card-body">
-          <div>
-            <h2>${d.name}</h2>
-            <p>${d.short}</p>
+    box.innerHTML = `<div style="grid-column: 1 / -1; margin-bottom: 10px;"><button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button></div>` +
+      list.map(d => `
+        <div class="tank-card" onclick="openTank('${d.id}')">
+          <div class="tank-card-img">
+            <span class="tank-card-tag">${d.tag}</span>
+            ${d.hero ? `<img src="${d.hero}" alt="${d.name}">` : `<div style="text-align:center; padding:20px;"><div style="color:#ffffff; font-size:20px; font-weight:900; text-transform:uppercase;">${d.name}</div></div>`}
           </div>
-          <div class="btn-go">Перейти к образцу и 3D →</div>
+          <div class="tank-card-body"><div><h2>${d.name}</h2><p>${d.short}</p></div><div class="btn-go">Перейти к образцу и 3D →</div></div>
         </div>
-      </div>
-    `).join('');
+      `).join('');
   } else {
-    box.innerHTML = `
-      <div style="grid-column: 1 / -1; padding: 45px; background: #0b1829; border: 1px solid #183d66; border-left: 4px solid #00b4ff;">
-        <h2 style="margin: 0 0 10px; color: #00b4ff; text-transform: uppercase;">${names[filter]}</h2>
-        <p style="margin: 0 0 20px; color: #b8cde0;">Раздел каталога «РособоронЧПТК» готов к наполнению. Корабли и подводные лодки будут добавлены позже.</p>
-        <button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button>
-      </div>
-    `;
+    box.innerHTML = `<div style="grid-column: 1 / -1; padding: 45px; background: #0b1829; border: 1px solid #183d66; border-left: 4px solid #00b4ff;"><h2 style="margin: 0 0 10px; color: #00b4ff; text-transform: uppercase;">${names[filter]}</h2><p style="margin: 0 0 20px; color: #b8cde0;">Раздел каталога «РособоронЧПТК» готов к наполнению. Корабли и подводные лодки будут добавлены позже.</p><button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button></div>`;
   }
   window.scrollTo(0, 0);
 };
@@ -812,24 +760,11 @@ window.showHome = function(filter = 'all') {
 window.openTank = function(id) {
   const d = items.find(x => x.id === id) || items[0];
   currentItem = d;
-
   if (d.model && !preloadedModels.has(d.model)) {
     preloadedModels.add(d.model);
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = d.model;
-    document.head.appendChild(link);
     fetch(d.model).catch(() => {});
   }
-
-  const heroSrc = d.hero || `./img/${d.id}-hero.png`;
-  const galleryList = d.photos || [
-    { src: `./img/${d.id}-1.jpg`, caption: '' },
-    { src: `./img/${d.id}-2.jpg`, caption: '' },
-    { src: `./img/${d.id}-3.jpg`, caption: '' }
-  ];
-  currentItem._activePhotos = galleryList;
-
+  currentItem._activePhotos = d.photos || [];
   document.getElementById('home-page').style.display = 'none';
   document.getElementById('tank-page').style.display = 'block';
   document.getElementById('bc-name').innerText = d.name;
@@ -838,24 +773,9 @@ window.openTank = function(id) {
 
   const heroRight = document.querySelector('.hero-right');
   if (heroRight) {
-    heroRight.innerHTML = `
-      <img id="t-hero-img" src="${heroSrc}" alt="${d.name}" 
-           style="width:100%; max-height:390px; object-fit:contain; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.85));"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <div style="display:none; height:340px; border:1px solid #00b4ff; background:#060a10; position:relative; box-shadow:0 0 25px rgba(0,180,255,0.25);">
-        <model-viewer src="${d.model}" auto-rotate camera-controls interaction-prompt="none" shadow-intensity="0.6" exposure="0.85" style="width:100%; height:100%;"></model-viewer>
-      </div>
-    `;
+    heroRight.innerHTML = `<img id="t-hero-img" src="${d.hero}" alt="${d.name}" style="width:100%; max-height:390px; object-fit:contain; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.85));">`;
   }
-
-  document.getElementById('t-stats').innerHTML = d.stats.map(s =>
-    `<div class="stat-card"><div class="stat-val">${s[0]}</div><div class="stat-lbl">${s[1]}</div></div>`
-  ).join('');
-
-  const sliderBox = document.querySelector('.slider-box');
-  const galleryTitle = sliderBox ? sliderBox.previousElementSibling : null;
-  if (sliderBox) sliderBox.style.display = 'block';
-  if (galleryTitle) galleryTitle.style.display = 'block';
+  document.getElementById('t-stats').innerHTML = d.stats.map(s => `<div class="stat-card"><div class="stat-val">${s[0]}</div><div class="stat-lbl">${s[1]}</div></div>`).join('');
   slideIdx = 0;
   renderSlider();
 
@@ -865,25 +785,13 @@ window.openTank = function(id) {
   }
   document.getElementById('t-desc').innerHTML = descParas.map(p => `<p class="desc-text">${p}</p>`).join('');
   document.getElementById('t-table').innerHTML = d.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-
-  const btn3d = document.getElementById('open-3d');
-  if (btn3d) btn3d.style.display = d.model ? 'inline-block' : 'none';
   window.scrollTo(0, 0);
 };
 
 function renderSlider() {
   const photos = currentItem._activePhotos || [];
   if (!photos.length) return;
-  const track = document.getElementById('slider-track');
-  track.innerHTML = photos.map((item, i) => `
-    <div class="slide ${i === slideIdx ? 'active' : ''}">
-      <img src="${item.src}" alt="Фото ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-      <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:#00b4ff; text-align:center; padding:20px;">
-        <div style="font-size:16px; font-weight:900; margin-bottom:8px;">СЛОТ ГАЛЕРЕИ ${i + 1} • ${currentItem.name}</div>
-        <div style="color:#8fb3d9; font-size:13px;">Файл: <b>${item.src.replace('./img/', '')}</b></div>
-      </div>
-    </div>
-  `).join('');
+  document.getElementById('slider-track').innerHTML = photos.map((item, i) => `<div class="slide ${i === slideIdx ? 'active' : ''}"><img src="${item.src}" alt="Фото ${i + 1}"></div>`).join('');
   document.getElementById('slide-cnt').innerText = `${slideIdx + 1} / ${photos.length}`;
 }
 
@@ -893,23 +801,6 @@ window.moveSlide = function(dir) {
   slideIdx = (slideIdx + dir + len) % len;
   renderSlider();
 };
-
-function getHotspotCardsData(d) {
-  if (d.id === 'il76') {
-    return [
-      { title: 'Носовая кабина и экипаж (7 чел.)', text: 'Экипаж 7 чел. со съёмными бронеплитами, навигационно-прицельный комплекс «Купол-II-76»' },
-      { title: 'Силовая установка (4 × Д-30КП-2)', text: '4 × ТРДД Д-30КП-2 (тяга 4 × 12 000 кгс), реверс тяги, работа с грунтовых аэродромов' },
-      { title: 'Крыло и топливная система', text: 'Размах крыла 50,50 м, площадь 300 м², дальность полёта 4400 км с грузом 50 т' },
-      { title: 'Десантная и грузовая кабина', text: '126 парашютистов, 145 бойцов с оружием или 3 ед. БМД-4М; рампа, 4 электролебёдки, груз до 50 т' },
-      { title: 'Хвост и кормовая пушечная установка', text: 'Установка 9А-503 с двумя 23-мм двуствольными пушками ГШ-23Л (боекомплект 1200 снарядов)' },
-      { title: 'Многоколёсное шасси (20 колёс)', text: '4 основных 4-колёсных тележки + 4-колёсная передняя стойка для посадки на грунт, снег и лёд' }
-    ];
-  }
-  return (d.specs || []).slice(0, 6).map(pair => ({
-    title: pair[0],
-    text: `${d.name}: ${pair[1]}`
-  }));
-}
 
 function buildInitialHotspots(d) {
   if (d.id === 't80') {
@@ -923,102 +814,53 @@ function buildInitialHotspots(d) {
       <button class="hotspot" slot="hotspot-slat" data-position="0m 1.15m -3.3m" data-normal="0m 0m -1m"><div class="card"><span class="title">Решётчатые экраны</span><ul><li><b>Назначение:</b> Защита кормы и МТО от РПГ и ПТУР</li></ul></div></button>
     `;
   }
-  const cards = getHotspotCardsData(d);
-  return cards.map((c, idx) => `
-    <button class="hotspot" slot="hotspot-${idx + 1}" data-position="0m 1m 0m" data-normal="0m 1m 0m">
-      <div class="card"><span class="title">${c.title}</span><ul><li>${c.text}</li></ul></div>
-    </button>
-  `).join('');
+  const cards = d.id === 'il76' ? [
+    ['Носовая кабина (7 чел.)', 'Экипаж 7 чел., бронеплиты рабочих мест, комплекс «Купол-II-76»'],
+    ['4 × ТРДД Д-30КП-2', 'Тяга 4 × 12 000 кгс, реверс тяги, работа с грунтовых ВПП'],
+    ['Крыло и дальность', 'Размах 50,5 м, площадь 300 м², дальность 4400 км с грузом 50 т'],
+    ['Десантная кабина', '126 парашютистов, 145 бойцов или 3 ед. БМД-4М; рампа, груз до 50 т'],
+    ['Хвост и пушки ГШ-23Л', 'Установка 9А-503 с двумя 23-мм пушками ГШ-23Л (1200 снарядов)'],
+    ['Шасси (20 колёс)', '4 основных 4-колёсных тележки для посадки на грунт, снег и лёд']
+  ] : (d.specs || []).slice(0, 6);
+  return cards.map((c, i) => `<button class="hotspot" slot="hotspot-${i + 1}" data-position="0m 1m 0m" data-normal="0m 1m 0m"><div class="card"><span class="title">${c[0]}</span><ul><li>${c[1]}</li></ul></div></button>`).join('');
 }
 
 const modal = document.getElementById('viewer-modal');
 const mvBox = document.getElementById('mv-container');
 
 document.getElementById('open-3d').onclick = function() {
-  const modelSrc = currentItem.model;
-  if (!modelSrc) return;
+  if (!currentItem.model) return;
   modal.style.display = 'block';
-
-  const expVal = currentItem.id === '
-bmp3f' ? '0.75' : '1.15';
-
-  mvBox.innerHTML = `
-    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:310px; text-align:center; background:rgba(6,10,16,0.95); padding:22px; border:1px solid #00b4ff; z-index:200; box-shadow:0 0 30px rgba(0,180,255,0.35);">
-      <div id="prog-text" style="color:#00b4ff; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
-      <div style="width:100%; height:6px; background:#112a47; overflow:hidden;">
-        <div id="update-bar" style="width:5%; height:100%; background:#00b4ff; transition:width 0.15s;"></div>
-      </div>
-    </div>
-
-    <model-viewer id="mv-full" src="${modelSrc}" camera-controls interaction-prompt="none" shadow-intensity="0.6" exposure="${expVal}" style="width:100%;height:100%;background:radial-gradient(circle,#0f233d 0%,#050910 100%);">
-      ${buildInitialHotspots(currentItem)}
-    </model-viewer>
-  `;
-
+  const exp = currentItem.id === 'bmp3f' ? '0.75' : '1.15';
+  mvBox.innerHTML = `<div id="custom-loader" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:310px;text-align:center;background:rgba(6,10,16,0.95);padding:22px;border:1px solid #00b4ff;z-index:200;"><div id="prog-text" style="color:#00b4ff;font-size:13px;font-weight:bold;margin-bottom:12px;">Загрузка 3D-модели: 0%</div><div style="width:100%;height:6px;background:#112a47;"><div id="update-bar" style="width:5%;height:100%;background:#00b4ff;"></div></div></div><model-viewer id="mv-full" src="${currentItem.model}" camera-controls interaction-prompt="none" shadow-intensity="0.6" exposure="${exp}" style="width:100%;height:100%;background:radial-gradient(circle,#0f233d 0%,#050910 100%);">${buildInitialHotspots(currentItem)}</model-viewer>`;
   const mvEl = document.getElementById('mv-full');
-  const loaderBox = document.getElementById('custom-loader');
-  const bar = document.getElementById('update-bar');
-  const txt = document.getElementById('prog-text');
-
   mvEl.addEventListener('progress', (e) => {
-    const pct = Math.round(e.detail.totalProgress * 100);
-    if (bar) bar.style.width = pct + '%';
-    if (txt) txt.innerText = pct < 95 ? `Загрузка 3D: ${pct}%` : 'Подготовка 3D-сцены...';
+    const p = Math.round(e.detail.totalProgress * 100);
+    document.getElementById('update-bar').style.width = p + '%';
+    document.getElementById('prog-text').innerText = p < 95 ? `Загрузка 3D: ${p}%` : 'Подготовка 3D-сцены...';
   });
-
   mvEl.addEventListener('load', () => {
-    if (loaderBox) loaderBox.style.display = 'none';
-
+    document.getElementById('custom-loader').style.display = 'none';
     if (currentItem.id === 'bmp3f' && mvEl.model && mvEl.model.materials) {
-      mvEl.model.materials.forEach((mat) => {
-        if (mat.pbrMetallicRoughness) {
-          mat.pbrMetallicRoughness.setBaseColorFactor([0.08, 0.13, 0.07, 1.0]);
-          mat.pbrMetallicRoughness.setMetallicFactor(0.18);
-          mat.pbrMetallicRoughness.setRoughnessFactor(0.82);
+      mvEl.model.materials.forEach(m => {
+        if (m.pbrMetallicRoughness) {
+          m.pbrMetallicRoughness.setBaseColorFactor([0.08, 0.13, 0.07, 1.0]);
+          m.pbrMetallicRoughness.setMetallicFactor(0.18);
+          m.pbrMetallicRoughness.setRoughnessFactor(0.82);
         }
       });
     }
-
     if (currentItem.id === 't80') return;
-
-    const size = mvEl.getDimensions();
-    const center = mvEl.getBoundingBoxCenter();
-    const longIsX = size.x > size.z;
-
-    const offsets = longIsX ? [
-      [0.44, 0.12, 0.0],
-      [0.05, 0.12, 0.38],
-      [0.05, 0.12, -0.38],
-      [0.0, 0.34, 0.0],
-      [-0.44, 0.32, 0.0],
-      [0.12, -0.24, 0.0]
-    ] : [
-      [0.0, 0.12, 0.44],
-      [0.38, 0.12, 0.05],
-      [-0.38, 0.12, 0.05],
-      [0.0, 0.34, 0.0],
-      [0.0, 0.32, -0.44],
-      [0.0, -0.24, 0.12]
-    ];
-
-    const spots = mvEl.querySelectorAll('.hotspot');
-    spots.forEach((spot, i) => {
-      const o = offsets[i % offsets.length];
-      const px = center.x + size.x * o[0];
-      const py = center.y + size.y * o[1];
-      const pz = center.z + size.z * o[2];
-      const posStr = `${px.toFixed(2)}m ${py.toFixed(2)}m ${pz.toFixed(2)}m`;
-      spot.setAttribute('data-position', posStr);
-      if (typeof mvEl.updateHotspot === 'function') {
-        mvEl.updateHotspot({ name: spot.getAttribute('slot'), position: posStr });
-      }
+    const s = mvEl.getDimensions(), c = mvEl.getBoundingBoxCenter(), xLong = s.x > s.z;
+    const off = xLong ? [[0.44,0.12,0],[0.05,0.12,0.38],[0.05,0.12,-0.38],[0,0.34,0],[-0.44,0.32,0],[0.12,-0.24,0]] : [[0,0.12,0.44],[0.38,0.12,0.05],[-0.38,0.12,0.05],[0,0.34,0],[0,0.32,-0.44],[0,-0.24,0.12]];
+    mvEl.querySelectorAll('.hotspot').forEach((sp, i) => {
+      const o = off[i % off.length];
+      const pos = `${(c.x + s.x * o[0]).toFixed(2)}m ${(c.y + s.y * o[1]).toFixed(2)}m ${(c.z + s.z * o[2]).toFixed(2)}m`;
+      sp.setAttribute('data-position', pos);
+      if (mvEl.updateHotspot) mvEl.updateHotspot({ name: sp.getAttribute('slot'), position: pos });
     });
   });
 };
 
-document.getElementById('close-3d').onclick = function() {
-  modal.style.display = 'none';
-  mvBox.innerHTML = '';
-};
-
+document.getElementById('close-3d').onclick = function() { modal.style.display = 'none'; mvBox.innerHTML = ''; };
 showHome('all');
