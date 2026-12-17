@@ -10,9 +10,10 @@
     #menu h3 { margin: 0 0 10px 0; color: #8fa1b3; font-size: 14px; text-transform: uppercase; }
     .nav-btn { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
     .nav-btn:hover { background: #3d4957; }
-    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; }
+    .action-btn { background: #006652; color: #00ffcc; border: 1px solid #00ffcc; }
+    .action-btn:hover { background: #00886d; }
+    #status { color: #00ffcc; font-size: 12px; margin-top: 8px; max-width: 240px; }
 
-    /* Интерактивные точки на танке */
     .hotspot {
       width: 18px; height: 18px; border-radius: 50%;
       background: #00ffcc; border: 2px solid #121518;
@@ -21,7 +22,6 @@
     }
     .hotspot:hover { transform: scale(1.4); background: #ffffff; }
 
-    /* Всплывающая карточка с ТТХ */
     .card {
       display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
       width: 340px; background: rgba(14, 18, 22, 0.96); color: #dce4ec;
@@ -39,6 +39,7 @@
   <div id="menu">
     <h3>Техника ВС РФ</h3>
     <button class="nav-btn" id="btn-t80">Т-80БВМ (Обр. 2022)</button>
+    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Пуск / Стоп)</button>
     <div id="status">Загрузка 3D-модуля...</div>
   </div>
 
@@ -133,6 +134,7 @@
   <script>
     const statusEl = document.getElementById('status');
     const mv = document.getElementById('mv');
+    const btnDrive = document.getElementById('btn-drive');
 
     const s = document.createElement('script');
     s.type = 'module';
@@ -140,9 +142,61 @@
     s.onload = () => { statusEl.innerText = 'Модуль готов. Загрузка танка...'; };
     document.head.appendChild(s);
 
+    let turretParts = [];
+    let gunParts = [];
+    let trackParts = [];
+    let isDriving = false;
+    let time = 0;
+
     mv.addEventListener('load', () => {
-      statusEl.innerText = 'Готово! Наведите курсор на светящиеся точки.';
+      turretParts = [];
+      gunParts = [];
+      trackParts = [];
+
+      // Ищем 3D-объекты внутри сцены model-viewer
+      const syms = Object.getOwnPropertySymbols(mv);
+      for (const sym of syms) {
+        const obj = mv[sym];
+        if (obj && typeof obj === 'object' && obj.traverse) {
+          obj.traverse((child) => {
+            if (!child.name) return;
+            const n = child.name.toLowerCase();
+            if (n.includes('turret') || n.includes('era') || n.includes('mg')) turretParts.push(child);
+            if (n.includes('gun')) gunParts.push(child);
+            if (n.includes('track')) trackParts.push(child);
+          });
+        }
+      }
+
+      statusEl.innerText = `Готово! Найдено узлов: башня(${turretParts.length}), пушка(${gunParts.length}), ход(${trackParts.length}).`;
     });
+
+    btnDrive.onclick = () => {
+      isDriving = !isDriving;
+      btnDrive.innerText = isDriving ? '⏸ Остановить тест-драйв' : '▶ Тест-драйв (Пуск / Стоп)';
+    };
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (isDriving) {
+        time += 0.02;
+        // Плавный поворот башни влево-вправо
+        const turretAngle = Math.sin(time * 0.7) * 0.6;
+        turretParts.forEach(p => { p.rotation.y = turretAngle; });
+
+        // Подъём и опускание ствола
+        const gunAngle = Math.sin(time * 1.4) * 0.15;
+        gunParts.forEach(p => {
+          p.rotation.y = turretAngle;
+          p.rotation.x = gunAngle;
+        });
+
+        // Лёгкая вибрация/ход подвески при езде
+        const bounce = Math.sin(time * 12) * 0.008;
+        trackParts.forEach(p => { p.position.y = bounce; });
+      }
+    }
+    animate();
 
     document.getElementById('btn-t80').onclick = () => {
       mv.src = './models/t80bvm-compressed-compressed.glb';
