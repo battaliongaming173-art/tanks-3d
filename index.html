@@ -4,9 +4,44 @@
   <meta charset="UTF-8">
   <title>3D Справочник техники ВС РФ — Т-80БВМ</title>
   <style>
-    body { margin: 0; overflow: hidden; background: #121518; font-family: Arial, sans-serif; }
-    model-viewer { width: 100vw; height: 100vh; background-color: #121518; }
-    #menu { position: absolute; top: 15px; left: 15px; z-index: 10; background: rgba(25, 30, 36, 0.9); padding: 15px; border-radius: 8px; border: 1px solid #3a4450; }
+    body { margin: 0; overflow: hidden; background: #14191f; font-family: Arial, sans-serif; }
+    
+    /* Фон полигона и бегущая дорога */
+    #sky {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 55vh;
+      background: linear-gradient(to bottom, #10161d 0%, #24303c 70%, #38444d 100%);
+      z-index: 0;
+    }
+    #ground-wrap {
+      position: fixed; bottom: 0; left: 0; width: 100vw; height: 48vh;
+      perspective: 450px; overflow: hidden; z-index: 1;
+      background: #1d221b;
+    }
+    #road {
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      transform: rotateX(68deg);
+      background-color: #272c23;
+      background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(0,0,0,0.45) 38px, rgba(0,0,0,0.45) 44px),
+        linear-gradient(90deg, transparent 42%, #191d17 42%, #191d17 47%, transparent 47%, transparent 53%, #191d17 53%, #191d17 58%, transparent 58%);
+      background-size: 100% 88px, 100% 100%;
+    }
+    @keyframes driveAnim {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 880px, 0 0; }
+    }
+    .driving-road {
+      animation: driveAnim 1.2s linear infinite;
+    }
+
+    model-viewer {
+      position: relative; z-index: 5;
+      width: 100vw; height: 100vh;
+      background-color: transparent;
+      --poster-color: transparent;
+    }
+
+    #menu { position: absolute; top: 15px; left: 15px; z-index: 10; background: rgba(20, 25, 30, 0.92); padding: 15px; border-radius: 8px; border: 1px solid #3a4450; }
     #menu h3 { margin: 0 0 10px 0; color: #8fa1b3; font-size: 14px; text-transform: uppercase; }
     .nav-btn { display: block; width: 100%; margin-bottom: 8px; padding: 10px 15px; background: #2b333d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-align: left; font-weight: bold; }
     .nav-btn:hover { background: #3d4957; }
@@ -14,6 +49,7 @@
     .action-btn:hover { background: #00886d; }
     #status { color: #00ffcc; font-size: 12px; margin-top: 8px; max-width: 240px; }
 
+    /* Интерактивные точки на танке */
     .hotspot {
       width: 18px; height: 18px; border-radius: 50%;
       background: #00ffcc; border: 2px solid #121518;
@@ -22,6 +58,7 @@
     }
     .hotspot:hover { transform: scale(1.4); background: #ffffff; }
 
+    /* Всплывающая карточка с ТТХ */
     .card {
       display: none; position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
       width: 340px; background: rgba(14, 18, 22, 0.96); color: #dce4ec;
@@ -36,14 +73,17 @@
   </style>
 </head>
 <body>
+  <div id="sky"></div>
+  <div id="ground-wrap"><div id="road"></div></div>
+
   <div id="menu">
     <h3>Техника ВС РФ</h3>
     <button class="nav-btn" id="btn-t80">Т-80БВМ (Обр. 2022)</button>
-    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Пуск ГТД / Обзор)</button>
+    <button class="nav-btn action-btn" id="btn-drive">▶ Тест-драйв (Полигон)</button>
     <div id="status">Загрузка 3D-модуля...</div>
   </div>
 
-  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1" exposure="1.2" rotation-per-second="25deg">
+  <model-viewer id="mv" src="./models/t80bvm-compressed-compressed.glb" camera-controls shadow-intensity="1.5" exposure="1.2" rotation-per-second="20deg">
     
     <!-- Точка 1: Башня -->
     <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m">
@@ -135,6 +175,7 @@
     const statusEl = document.getElementById('status');
     const mv = document.getElementById('mv');
     const btnDrive = document.getElementById('btn-drive');
+    const road = document.getElementById('road');
 
     const s = document.createElement('script');
     s.type = 'module';
@@ -146,31 +187,31 @@
     let time = 0;
 
     mv.addEventListener('load', () => {
-      statusEl.innerText = 'Готово! Наведите курсор на светящиеся точки.';
+      statusEl.innerText = 'Готово! Наведите на точки или включите Тест-драйв.';
     });
 
     btnDrive.onclick = () => {
       isDriving = !isDriving;
       if (isDriving) {
-        mv.setAttribute('auto-rotate', '');
+        road.classList.add('driving-road');
+        mv.setAttribute('camera-orbit', '35deg 75deg 105%');
         btnDrive.innerText = '⏸ Остановить тест-драйв';
-        statusEl.innerText = 'ГТД-1250 запущен: идёт круговой обзор и ход подвески.';
+        statusEl.innerText = 'Марш по полигону: ГТД-1250 на оборотах.';
       } else {
-        mv.removeAttribute('auto-rotate');
+        road.classList.remove('driving-road');
         mv.style.transform = 'translateY(0px) rotate(0deg)';
-        btnDrive.innerText = '▶ Тест-драйв (Пуск ГТД / Обзор)';
-        statusEl.innerText = 'Двигатель заглушен.';
+        btnDrive.innerText = '▶ Тест-драйв (Полигон)';
+        statusEl.innerText = 'Остановка.';
       }
     };
 
     function animate() {
       requestAnimationFrame(animate);
       if (isDriving) {
-        time += 0.15;
-        // Плавная вибрация и ход подвески всего танка целиком (без развала деталей)
-        const shakeY = Math.sin(time * 2.5) * 2.5;
-        const tilt = Math.sin(time * 0.8) * 0.6;
-        mv.style.transform = `translateY(${shakeY}px) rotate(${tilt}deg)`;
+        time += 0.25;
+        const bounce = Math.sin(time * 2.2) * 2;
+        const pitch = Math.sin(time * 0.9) * 0.5;
+        mv.style.transform = `translateY(${bounce}px) rotate(${pitch}deg)`;
       }
     }
     animate();
