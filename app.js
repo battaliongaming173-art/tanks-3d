@@ -944,70 +944,131 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
-(function fixIconsExact() {
-  const exactIcons = {
-    land: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Бронеавтомобиль Тигр лицом ВПРАВО с ПТРК сверху -->
-      <path d="M10 38H16C16 34 19 31 23 31C27 31 30 34 30 38H51C51 34 54 31 58 31C62 31 65 34 65 38H70V26L63 20H46L39 16H12V38Z"/>
-      <circle cx="23" cy="39" r="5" fill="#081324"/>
-      <circle cx="23" cy="39" r="1.8"/>
-      <circle cx="58" cy="39" r="5" fill="#081324"/>
-      <circle cx="58" cy="39" r="1.8"/>
-      <path d="M47 20H59L63 25H47V20Z"/>
-      <rect x="33" y="20" width="10" height="5" rx="0.5"/>
-      <rect x="18" y="20" width="11" height="5" rx="0.5"/>
-      <path d="M26 16V12H34V16"/>
-      <path d="M22 10L41 5.5L42 8L23 12.5Z"/>
-      <path d="M24 13.5L43 9L43.5 11.5L24.5 16Z"/>
-    </svg>`,
-    air: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Истребитель под углом ВВЕРХ-ВПРАВО -->
-      <path d="M62 17L47 22L28 11L24 14L35 26L21 31L14 27L11 29L18 36L15 43L18 45L25 39L32 46L34 43L30 36L43 32L55 43L58 39L47 25L62 17Z"/>
-      <path d="M45 24L53 21"/>
-    </svg>`,
-    navy: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Боевой корабль с мачтой и вертолётной палубой справа -->
-      <path d="M8 38H72L65 45H15L8 38Z"/>
-      <path d="M16 38V34H22V38"/>
-      <line x1="16" y1="35.5" x2="10" y2="33.5"/>
-      <path d="M24 38V30H31L34 22H41L44 30H53V34H66V38"/>
-      <path d="M35.5 22L37.5 12L39.5 22"/>
-      <line x1="34" y1="16" x2="41" y2="16"/>
-      <path d="M46 30V25H50V30"/>
-    </svg>`,
-    ad: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- ПУ С-400 с вертикально поднятыми слева 2 ТПК 1-в-1 как на фото -->
-      <rect x="14" y="10" width="4.5" height="33"/>
-      <rect x="18.5" y="10" width="4.5" height="33"/>
-      <path d="M23 41H28M34 41H37M43 41H52M58 41H61M67 41H70V34L65 30H53L50 35H23V41Z"/>
-      <circle cx="31" cy="41.5" r="3" fill="#081324"/>
-      <circle cx="40" cy="41.5" r="3" fill="#081324"/>
-      <circle cx="55" cy="41.5" r="3" fill="#081324"/>
-      <circle cx="64" cy="41.5" r="3" fill="#081324"/>
-      <path d="M55 30V35H66"/>
-    </svg>`
-  };
+(function initRoeProductionCards() {
+  if (!document.getElementById('roe-svg-sprite')) {
+    document.body.insertAdjacentHTML('afterbegin', `
+      <svg id="roe-svg-sprite" xmlns="http://w3.org" style="display:none;">
+        <!-- 1. Сухопутные войска: Бронеавтомобиль Тигр с ПТРК сверху (1-в-1 как на скриншоте) -->
+        <symbol id="icon-roe-land" viewBox="0 0 80 60">
+          <path d="M9 40H15C15 35.5 18.5 32 23 32C27.5 32 31 35.5 31 40H49C49 35.5 52.5 32 57 32C61.5 32 65 35.5 65 40H71V27L63 20H46L39 16H11V40Z"/>
+          <circle cx="23" cy="40" r="5.5" fill="#081324"/>
+          <circle cx="23" cy="40" r="2"/>
+          <circle cx="57" cy="40" r="5.5" fill="#081324"/>
+          <circle cx="57" cy="40" r="2"/>
+          <path d="M47 20H59.5L63.5 25.5H47V20Z"/>
+          <rect x="33" y="20" width="10" height="5.5" rx="0.5"/>
+          <rect x="17" y="20" width="12" height="5.5" rx="0.5"/>
+          <path d="M26 16V12H34V16"/>
+          <path d="M21 9.5L41 4.5L42 7.2L22 12.2Z"/>
+          <path d="M23 13.2L43 8.2L43.6 10.8L23.6 15.8Z"/>
+        </symbol>
 
-  // Оранжево-медная неоновая подсветка карточки ПВО при наведении 1-в-1 как на фото
-  const adOrangeCss = document.createElement('style');
-  adOrangeCss.textContent = `
+        <!-- 2. ВКС: Стреловидный истребитель под углом вверх-вправо (1-в-1 как на скриншоте) -->
+        <symbol id="icon-roe-air" viewBox="0 0 80 60">
+          <path d="M64 16L48 21.5L29 10L24.5 13L35.5 25.5L21 30.5L14 26.5L10.5 28.5L17.5 36L14.5 43.5L17.5 45.5L25 39L32 46.5L34.5 43.5L30.5 36L44 31.5L56 43.5L59.5 39.5L48 25L64 16Z"/>
+          <path d="M46 23.5L54.5 20.5"/>
+        </symbol>
+
+        <!-- 3. ВМФ: Корвет с носовой башней, мачтой и вертолётной палубой (1-в-1 как на скриншоте) -->
+        <symbol id="icon-roe-navy" viewBox="0 0 80 60">
+          <path d="M7 38H73L66 45.5H14.5L7 38Z"/>
+          <path d="M15.5 38V33.5H21.5V38"/>
+          <line x1="15.5" y1="35" x2="9.5" y2="33"/>
+          <path d="M24 38V29.5H31L34.5 21.5H41.5L45 29.5H54V34H67V38"/>
+          <path d="M36 21.5L38 11.5L40 21.5"/>
+          <line x1="34.5" y1="15.5" x2="41.5" y2="15.5"/>
+          <path d="M47 29.5V24.5H51V29.5"/>
+        </symbol>
+
+        <!-- 4. ПВО: ПУ С-400 с вертикальными контейнерами слева (1-в-1 как на скриншоте) -->
+        <symbol id="icon-roe-ad" viewBox="0 0 80 60">
+          <rect x="13" y="9" width="4.8" height="34"/>
+          <rect x="17.8" y="9" width="4.8" height="34"/>
+          <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
+          <circle cx="31" cy="42" r="3.2" fill="#081324"/>
+          <circle cx="40" cy="42" r="3.2" fill="#081324"/>
+          <circle cx="55" cy="42" r="3.2" fill="#081324"/>
+          <circle cx="64" cy="42" r="3.2" fill="#081324"/>
+          <path d="M55 29.5V35H66.5"/>
+        </symbol>
+      </svg>
+    `);
+  }
+
+  const roeCardsCss = document.createElement('style');
+  roeCardsCss.textContent = `
+    .production-card-icon {
+      width: 96px !important;
+      height: 72px !important;
+      fill: none !important;
+      stroke: currentColor !important;
+      stroke-width: 2 !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+      margin-bottom: 24px !important;
+      transition: 0.3s !important;
+    }
+    /* Сухопутные войска — зелёная подсветка при наведении (production-card-green) */
+    .roe-land:hover {
+      border-color: #2ecc71 !important;
+      background-image: linear-gradient(180deg, rgba(46, 204, 113, 0.32) 0%, rgba(7, 22, 13, 0.94) 50%, rgba(46, 204, 113, 0.32) 100%), linear-gradient(rgba(46, 204, 113, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(46, 204, 113, 0.1) 1px, transparent 1px) !important;
+      box-shadow: 0 0 38px rgba(46, 204, 113, 0.45), inset 0 0 35px rgba(46, 204, 113, 0.25) !important;
+    }
+    .roe-land:hover .production-card-icon, .roe-land:hover .roe-prod-title {
+      color: #2ecc71 !important;
+      filter: drop-shadow(0 0 18px #2ecc71) !important;
+    }
+
+    /* ВКС — светло-голубая подсветка при наведении (production-card-lightblue) */
+    .roe-air:hover {
+      border-color: #38bdf8 !important;
+      background-image: linear-gradient(180deg, rgba(56, 189, 248, 0.35) 0%, rgba(7, 19, 28, 0.94) 50%, rgba(56, 189, 248, 0.35) 100%), linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px) !important;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.48), inset 0 0 35px rgba(56, 189, 248, 0.28) !important;
+    }
+    .roe-air:hover .production-card-icon, .roe-air:hover .roe-prod-title {
+      color: #5cd6ff !important;
+      filter: drop-shadow(0 0 18px #38bdf8) !important;
+    }
+
+    /* ВМФ — глубокая синяя подсветка при наведении */
+    .roe-navy:hover {
+      border-color: #0088ff !important;
+      background-image: linear-gradient(180deg, rgba(0, 136, 255, 0.38) 0%, rgba(6, 14, 28, 0.94) 50%, rgba(0, 136, 255, 0.38) 100%), linear-gradient(rgba(0, 136, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 136, 255, 0.1) 1px, transparent 1px) !important;
+      box-shadow: 0 0 38px rgba(0, 136, 255, 0.5), inset 0 0 35px rgba(0, 136, 255, 0.3) !important;
+    }
+    .roe-navy:hover .production-card-icon, .roe-navy:hover .roe-prod-title {
+      color: #33a1ff !important;
+      filter: drop-shadow(0 0 18px #0088ff) !important;
+    }
+
+    /* ПВО — оранжево-медная подсветка при наведении (production-card-brown, как на скриншоте) */
     .roe-ad:hover {
       border-color: #ff7b00 !important;
       background-image: linear-gradient(180deg, rgba(255, 123, 0, 0.35) 0%, rgba(22, 13, 6, 0.94) 50%, rgba(255, 123, 0, 0.35) 100%), linear-gradient(rgba(255, 123, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 123, 0, 0.1) 1px, transparent 1px) !important;
       box-shadow: 0 0 38px rgba(255, 123, 0, 0.45), inset 0 0 35px rgba(255, 123, 0, 0.25) !important;
     }
-    .roe-ad:hover svg, .roe-ad:hover .roe-prod-title { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
+    .roe-ad:hover .production-card-icon, .roe-ad:hover .roe-prod-title {
+      color: #ff8c1a !important;
+      filter: drop-shadow(0 0 18px #ff7b00) !important;
+    }
   `;
-  document.head.appendChild(adOrangeCss);
+  document.head.appendChild(roeCardsCss);
 
   const origShowHome = window.showHome;
   window.showHome = function(filter = 'all') {
     origShowHome(filter);
     if (filter === 'all') {
-      const map = { 'roe-land': exactIcons.land, 'roe-air': exactIcons.air, 'roe-navy': exactIcons.navy, 'roe-ad': exactIcons.ad };
-      Object.entries(map).forEach(([cls, svg]) => {
+      const spriteMap = {
+        'roe-land': '#icon-roe-land',
+        'roe-air': '#icon-roe-air',
+        'roe-navy': '#icon-roe-navy',
+        'roe-ad': '#icon-roe-ad'
+      };
+      Object.entries(spriteMap).forEach(([cls, href]) => {
         const oldSvg = document.querySelector(`.${cls} svg`);
-        if (oldSvg) oldSvg.outerHTML = svg;
+        if (oldSvg) {
+          oldSvg.outerHTML = `<svg class="production-card-icon svg-icon"><use href="${href}"></use></svg>`;
+        }
       });
     }
   };
