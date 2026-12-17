@@ -944,3 +944,55 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
+(function fixIconsExact() {
+  const exactIcons = {
+    land: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 38H15C15 34 18 31 22 31C26 31 29 34 29 38H50C50 34 53 31 57 31C61 31 64 34 64 38H70V24H42L34 17H16L10 25V38Z"/>
+      <circle cx="22" cy="39" r="5" fill="#081324"/>
+      <circle cx="22" cy="39" r="1.8"/>
+      <circle cx="57" cy="39" r="5" fill="#081324"/>
+      <circle cx="57" cy="39" r="1.8"/>
+      <path d="M16 25H32V20H20L16 25Z"/>
+      <rect x="36" y="21" width="11" height="5" rx="0.5"/>
+      <rect x="51" y="21" width="12" height="5" rx="0.5"/>
+      <path d="M36 17V13H44V17"/>
+      <path d="M25 12L46 6.5L47 9L26 14.5Z"/>
+      <path d="M27 15.5L48 10L48.5 12.5L27.5 18Z"/>
+    </svg>`,
+    air: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M68 30L50 26L31 11L26 13L35 26L20 27L14 19L10 20L14 30L10 40L14 41L20 33L35 34L26 47L31 49L50 34L68 30Z"/>
+      <path d="M46 28.5L56 30"/>
+      <line x1="20" y1="27" x2="20" y2="33"/>
+    </svg>`,
+    navy: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 36H72L68 43H16L8 36Z"/>
+      <path d="M18 36V32H24V36"/>
+      <line x1="18" y1="33.5" x2="11" y2="31.5"/>
+      <path d="M26 36V29H33L36 23H42L45 29H56V33H67V36"/>
+      <path d="M37 23L39 14L41 23"/>
+      <line x1="36" y1="18" x2="42" y2="18"/>
+      <path d="M48 29V24H52V29"/>
+    </svg>`,
+    ad: `<svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="36" width="56" height="8" rx="2"/>
+      <circle cx="22" cy="45" r="4.5" fill="#081324"/>
+      <circle cx="40" cy="45" r="4.5" fill="#081324"/>
+      <circle cx="58" cy="45" r="4.5" fill="#081324"/>
+      <path d="M25 36L49 14L55 20L32 36"/>
+      <path d="M49 14L58 9L55 20"/>
+      <path d="M17 36V28H27"/>
+    </svg>`
+  };
+  const origShowHome = window.showHome;
+  window.showHome = function(filter = 'all') {
+    origShowHome(filter);
+    if (filter === 'all') {
+      const map = { 'roe-land': exactIcons.land, 'roe-air': exactIcons.air, 'roe-navy': exactIcons.navy, 'roe-ad': exactIcons.ad };
+      Object.entries(map).forEach(([cls, svg]) => {
+        const oldSvg = document.querySelector(`.${cls} svg`);
+        if (oldSvg) oldSvg.outerHTML = svg;
+      });
+    }
+  };
+  window.showHome('all');
+})();
