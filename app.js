@@ -144,14 +144,14 @@ document.getElementById('open-3d').onclick = function() {
   if (!modelSrc) return;
   modal.style.display = 'block';
   mvBox.innerHTML = `
-    <model-viewer id="mv-full" src="${modelSrc}" camera-controls shadow-intensity="1" exposure="1.2" style="width:100%;height:100%;background:radial-gradient(circle,#222b1b 0%,#090c07 100%);">
-      <div slot="progress-bar" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:280px; text-align:center; background:rgba(13,16,11,0.92); padding:20px; border:1px solid #c8a96e;">
-        <div class="prog-text" style="color:#c8a96e; font-size:13px; font-weight:bold; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
-        <div style="width:100%; height:6px; background:#232b1e; overflow:hidden;">
-          <div class="update-bar" style="width:0%; height:100%; background:#c8a96e; transition:width 0.15s;"></div>
-        </div>
+    <div id="custom-loader" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; text-align:center; background:rgba(13,16,11,0.95); padding:22px; border:1px solid #c8a96e; z-index:200; box-shadow:0 10px 30px rgba(0,0,0,0.9);">
+      <div id="prog-text" style="color:#c8a96e; font-size:13px; font-weight:bold; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">Загрузка 3D-модели: 0%</div>
+      <div style="width:100%; height:6px; background:#232b1e; overflow:hidden;">
+        <div id="update-bar" style="width:5%; height:100%; background:#c8a96e; transition:width 0.15s;"></div>
       </div>
+    </div>
 
+    <model-viewer id="mv-full" src="${modelSrc}" camera-controls shadow-intensity="1" exposure="1.2" style="width:100%;height:100%;background:radial-gradient(circle,#222b1b 0%,#090c07 100%);">
       <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m"><div class="card"><span class="title">Башня и прицел «Сосна-У»</span><ul><li><b>Броня:</b> Литая сталь + корундовые ячейки</li><li><b>Прицел:</b> «Сосна-У» (тепловизор, АСЦ до 5000 м)</li></ul></div></button>
       <button class="hotspot" slot="hotspot-gun" data-position="0m 1.45m 2.6m" data-normal="0m 1m 0m"><div class="card"><span class="title">125-мм пушка 2А46М-4</span><ul><li><b>Боекомплект:</b> 45 выстрелов (28 в МЗ)</li><li><b>Снаряды:</b> БОПС «Свинец-1/2», ПТУР «Инвар»</li></ul></div></button>
       <button class="hotspot" slot="hotspot-hull" data-position="0m 1.1m -1.8m" data-normal="0m 1m 0m"><div class="card"><span class="title">Корпус, борта и ГТД-1250</span><ul><li><b>Лоб / Борт:</b> 5-слойная ВЛД / 80-мм борт + экраны</li><li><b>Двигатель:</b> ГТД-1250 (1250 л.с.)</li></ul></div></button>
@@ -163,16 +163,18 @@ document.getElementById('open-3d').onclick = function() {
   `;
 
   const mvEl = document.getElementById('mv-full');
+  const loaderBox = document.getElementById('custom-loader');
+  const bar = document.getElementById('update-bar');
+  const txt = document.getElementById('prog-text');
+
   mvEl.addEventListener('progress', (e) => {
     const pct = Math.round(e.detail.totalProgress * 100);
-    const bar = mvEl.querySelector('.update-bar');
-    const txt = mvEl.querySelector('.prog-text');
     if (bar) bar.style.width = pct + '%';
     if (txt) txt.innerText = 'Загрузка 3D-модели: ' + pct + '%';
-    if (e.detail.totalProgress === 1) {
-      const wrap = mvEl.querySelector('[slot="progress-bar"]');
-      if (wrap) wrap.style.display = 'none';
-    }
+  });
+
+  mvEl.addEventListener('load', () => {
+    if (loaderBox) loaderBox.style.display = 'none';
   });
 };
 
