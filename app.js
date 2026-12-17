@@ -39,36 +39,41 @@ extraCss.textContent = `
     text-align: center; padding: 25px; transition: 0.3s;
   }
   .roe-prod-card:hover { transform: translateY(-6px); }
-  .roe-prod-card svg { color: #0095ff; filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7)); margin-bottom: 26px; transition: 0.3s; }
-  .roe-prod-card:hover svg { transform: scale(1.08); }
+  .roe-prod-card svg.clean-icon {
+    width: 112px !important; height: 76px !important; color: #0095ff;
+    filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
+    margin-bottom: 22px !important; transition: 0.3s !important; display: block !important;
+  }
+  .roe-prod-card:hover svg.clean-icon { transform: scale(1.08) !important; }
   .roe-prod-title { color: #ffffff; font-size: 19px; font-weight: 600; line-height: 1.35; transition: 0.3s; }
 
   .roe-land:hover {
-    border-color: #ffcc66 !important;
-    background-image: linear-gradient(180deg, rgba(212, 175, 106, 0.35) 0%, rgba(18, 15, 8, 0.94) 50%, rgba(212, 175, 106, 0.35) 100%), linear-gradient(rgba(212, 175, 106, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 106, 0.1) 1px, transparent 1px) !important;
-    box-shadow: 0 0 38px rgba(255, 204, 102, 0.45), inset 0 0 35px rgba(212, 175, 106, 0.25) !important;
+    border-color: #2ecc71 !important;
+    background-image: linear-gradient(180deg, rgba(46, 204, 113, 0.32) 0%, rgba(7, 22, 13, 0.94) 50%, rgba(46, 204, 113, 0.32) 100%), linear-gradient(rgba(46, 204, 113, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(46, 204, 113, 0.1) 1px, transparent 1px) !important;
+    box-shadow: 0 0 38px rgba(46, 204, 113, 0.45), inset 0 0 35px rgba(46, 204, 113, 0.25) !important;
   }
-  .roe-land:hover svg, .roe-land:hover .roe-prod-title { color: #ffcc66 !important; filter: drop-shadow(0 0 18px #ffcc66) !important; }
+  .roe-land:hover svg.clean-icon, .roe-land:hover .roe-prod-title { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
 
   .roe-air:hover {
-    border-color: #ff3b3b !important;
-    background-image: linear-gradient(180deg, rgba(255, 59, 59, 0.35) 0%, rgba(22, 8, 8, 0.94) 50%, rgba(255, 59, 59, 0.35) 100%), linear-gradient(rgba(255, 59, 59, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 59, 59, 0.1) 1px, transparent 1px) !important;
-    box-shadow: 0 0 38px rgba(255, 59, 59, 0.45), inset 0 0 35px rgba(255, 59, 59, 0.25) !important;
+    border-color: #38bdf8 !important;
+    background-image: linear-gradient(180deg, rgba(56, 189, 248, 0.35) 0%, rgba(7, 19, 28, 0.94) 50%, rgba(56, 189, 248, 0.35) 100%), linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px) !important;
+    box-shadow: 0 0 38px rgba(56, 189, 248, 0.48), inset 0 0 35px rgba(56, 189, 248, 0.28) !important;
   }
-  .roe-air:hover svg, .roe-air:hover .roe-prod-title { color: #ff4d4d !important; filter: drop-shadow(0 0 18px #ff3b3b) !important; }
+  .roe-air:hover svg.clean-icon, .roe-air:hover .roe-prod-title { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
 
   .roe-navy:hover {
-    border-color: #00b4ff !important;
-    box-shadow: 0 0 38px rgba(0, 180, 255, 0.5), inset 0 0 35px rgba(0, 180, 255, 0.3) !important;
+    border-color: #0088ff !important;
+    background-image: linear-gradient(180deg, rgba(0, 136, 255, 0.38) 0%, rgba(6, 14, 28, 0.94) 50%, rgba(0, 136, 255, 0.38) 100%), linear-gradient(rgba(0, 136, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 136, 255, 0.1) 1px, transparent 1px) !important;
+    box-shadow: 0 0 38px rgba(0, 136, 255, 0.5), inset 0 0 35px rgba(0, 136, 255, 0.3) !important;
   }
-  .roe-navy:hover svg, .roe-navy:hover .roe-prod-title { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #00b4ff) !important; }
+  .roe-navy:hover svg.clean-icon, .roe-navy:hover .roe-prod-title { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
 
   .roe-ad:hover {
-    border-color: #00ffa3 !important;
-    background-image: linear-gradient(180deg, rgba(0, 255, 163, 0.32) 0%, rgba(7, 20, 14, 0.94) 50%, rgba(0, 255, 163, 0.32) 100%), linear-gradient(rgba(0, 255, 163, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 163, 0.1) 1px, transparent 1px) !important;
-    box-shadow: 0 0 38px rgba(0, 255, 163, 0.45), inset 0 0 35px rgba(0, 255, 163, 0.25) !important;
+    border-color: #ff7b00 !important;
+    background-image: linear-gradient(180deg, rgba(255, 123, 0, 0.35) 0%, rgba(22, 13, 6, 0.94) 50%, rgba(255, 123, 0, 0.35) 100%), linear-gradient(rgba(255, 123, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 123, 0, 0.1) 1px, transparent 1px) !important;
+    box-shadow: 0 0 38px rgba(255, 123, 0, 0.45), inset 0 0 35px rgba(255, 123, 0, 0.25) !important;
   }
-  .roe-ad:hover svg, .roe-ad:hover .roe-prod-title { color: #00ffa3 !important; filter: drop-shadow(0 0 18px #00ffa3) !important; }
+  .roe-ad:hover svg.clean-icon, .roe-ad:hover .roe-prod-title { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
 
   .home-banner, .hero-showcase { background: linear-gradient(125deg, #0b1c33 0%, #070d17 60%, #0d223d 100%) !important; border: 1px solid #00b4ff !important; border-left: 6px solid #00b4ff !important; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%) !important; box-shadow: 0 0 35px rgba(0, 180, 255, 0.2), inset 0 0 50px rgba(0,0,0,0.85) !important; }
   .home-banner h1, .hero-left h1 { text-shadow: 0 0 18px rgba(0, 180, 255, 0.45); }
@@ -622,6 +627,7 @@ const items = [
 
 let currentItem = items[0];
 let slideIdx = 0;
+const preloadedModels = new Set();
 
 window.showHome = function(filter = 'all') {
   document.getElementById('home-page').style.display = 'block';
@@ -648,48 +654,44 @@ window.showHome = function(filter = 'all') {
           <a onclick="showHome('land')" style="color:#0095ff; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; text-decoration:none;">ВСЕ РАЗДЕЛЫ ↗</a>
         </div>
 
-        <!-- 4 вертикальные карточки с иконками 1-в-1 как на скриншоте -->
         <div class="roe-prod-grid">
           <div class="roe-prod-card roe-land" onclick="showHome('land')">
-            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 40H16M28 40H50M62 40H68V32L63 26H43L35 20H16L12 27V40Z"/>
-              <circle cx="22" cy="41" r="6" fill="#081324"/>
-              <circle cx="56" cy="41" r="6" fill="#081324"/>
-              <path d="M21 20V16H31V20"/>
-              <path d="M16 14L33 9L34 12L17 17Z"/>
-              <path d="M17 24H33V29H17V24Z"/>
-              <path d="M46 26V32H61"/>
+            <svg class="clean-icon" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="40" width="66" height="11" rx="5.5"/>
+              <circle cx="17" cy="45.5" r="2.8"/><circle cx="27.5" cy="45.5" r="2.8"/><circle cx="38" cy="45.5" r="2.8"/>
+              <circle cx="48.5" cy="45.5" r="2.8"/><circle cx="59" cy="45.5" r="2.8"/><circle cx="69" cy="45.5" r="2.8"/>
+              <path d="M12 40L19 33H66L74 40"/><line x1="15" y1="37" x2="70" y2="37"/><rect x="6" y="31" width="6" height="6" rx="1"/>
+              <path d="M22 33L25 25H53L62 30L58 33"/><path d="M53 25L62 30L56 32"/>
+              <rect x="44" y="21" width="5" height="4"/><path d="M31 25V21H37"/><line x1="35" y1="21" x2="43" y2="19"/>
+              <line x1="60" y1="28.5" x2="94" y2="27.2"/><rect x="74" y="26.5" width="7" height="3.2" rx="0.8"/>
             </svg>
             <div class="roe-prod-title">Сухопутные<br>войска</div>
           </div>
 
           <div class="roe-prod-card roe-air" onclick="showHome('air')">
-            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M62 18L47 22L28 11L24 14L35 26L21 31L14 27L11 29L18 36L15 43L18 45L25 39L32 46L34 43L30 36L43 32L55 43L58 39L47 25L62 18Z"/>
+            <svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M84 32L65 28L55 26L36 8L31 10L41 26L23 27L16 17L11 18L16 29L12 32L16 35L11 46L16 47L23 37L41 38L31 54L36 56L55 38L65 36L84 32Z"/>
+              <path d="M56 30.5L68 32L56 33.5"/><line x1="23" y1="27" x2="23" y2="37"/><line x1="16" y1="29" x2="16" y2="35"/>
             </svg>
             <div class="roe-prod-title">Воздушно-<br>космические<br>силы</div>
           </div>
 
           <div class="roe-prod-card roe-navy" onclick="showHome('navy')">
-            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 38H70L63 45H16L10 38Z"/>
-              <path d="M16 38V33H26L30 27H42L45 33H55L58 38"/>
-              <path d="M33 27V21H39V27"/>
-              <line x1="36" y1="21" x2="36" y2="14"/>
-              <line x1="25" y1="33" x2="25" y2="26"/>
+            <svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 38H73L66 45.5H14.5L7 38Z"/><path d="M15.5 38V33.5H21.5V38"/><line x1="15.5" y1="35" x2="9.5" y2="33"/>
+              <path d="M24 38V29.5H31L34.5 21.5H41.5L45 29.5H54V34H67V38"/>
+              <path d="M36 21.5L38 11.5L40 21.5"/><line x1="34.5" y1="15.5" x2="41.5" y2="15.5"/><path d="M47 29.5V24.5H51V29.5"/>
             </svg>
             <div class="roe-prod-title">Военно-<br>морской флот</div>
           </div>
 
           <div class="roe-prod-card roe-ad" onclick="showHome('ad')">
-            <svg width="96" height="72" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="12" y="36" width="56" height="9" rx="2"/>
-              <circle cx="22" cy="46" r="5" fill="#081324"/>
-              <circle cx="40" cy="46" r="5" fill="#081324"/>
-              <circle cx="58" cy="46" r="5" fill="#081324"/>
-              <path d="M24 36L48 13L55 20L32 36"/>
-              <path d="M48 13L58 8L55 20"/>
-              <path d="M17 36V27H28"/>
+            <svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="13" y="9" width="4.8" height="34"/><rect x="17.8" y="9" width="4.8" height="34"/>
+              <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
+              <circle cx="31" cy="42" r="3.2" fill="#081324" stroke="currentColor"/><circle cx="40" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+              <circle cx="55" cy="42" r="3.2" fill="#081324" stroke="currentColor"/><circle cx="64" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
+              <path d="M55 29.5V35H66.5"/>
             </svg>
             <div class="roe-prod-title">Противовоздушная<br>оборона</div>
           </div>
@@ -782,6 +784,16 @@ window.openTank = function(id) {
   const d = items.find(x => x.id === id) || items[0];
   currentItem = d;
 
+  // Фоновая предзагрузка 3D-модели в кэш сразу при открытии страницы
+  if (d.model && !preloadedModels.has(d.model)) {
+    preloadedModels.add(d.model);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = d.model;
+    document.head.appendChild(link);
+    fetch(d.model).catch(() => {});
+  }
+
   const heroSrc = d.hero || `./img/${d.id}-hero.png`;
   const galleryList = d.photos || [
     { src: `./img/${d.id}-1.jpg`, caption: `${d.name} • Общий вид и компоновка` },
@@ -820,7 +832,10 @@ window.openTank = function(id) {
   slideIdx = 0;
   renderSlider();
 
-  const descParas = d.fullDesc || [d.short];
+  const descParas = [...(d.fullDesc || [d.short])];
+  if (descParas.length < 3 && d.specs) {
+    descParas.push(`Основные тактико-технические показатели ${d.name}: ${d.specs.slice(0, 4).map(s => `${s[0]} — ${s[1]}`).join('; ')}. Конструкция комплекса адаптирована для длительной эксплуатации и высокой живучести.`);
+  }
   document.getElementById('t-desc').innerHTML = descParas.map(p => `<p class="desc-text">${p}</p>`).join('');
   document.getElementById('t-table').innerHTML = d.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 
@@ -853,7 +868,24 @@ window.moveSlide = function(dir) {
   renderSlider();
 };
 
-function buildHotspots(d) {
+function getHotspotCardsData(d) {
+  if (d.id === 'il76') {
+    return [
+      { title: 'Носовая кабина и экипаж (7 чел.)', text: 'Экипаж 7 чел. со съёмными бронеплитами, навигационно-прицельный комплекс «Купол-II-76»' },
+      { title: 'Силовая установка (4 × Д-30КП-2)', text: '4 × ТРДД Д-30КП-2 (тяга 4 × 12 000 кгс), реверс тяги, работа с грунтовых аэродромов' },
+      { title: 'Крыло и топливная система', text: 'Размах крыла 50,50 м, площадь 300 м², дальность полёта 4400 км с грузом 50 т' },
+      { title: 'Десантная и грузовая кабина', text: '126 парашютистов, 145 бойцов с оружием или 3 ед. БМД-4М; рампа, 4 электролебёдки, груз до 50 т' },
+      { title: 'Хвост и кормовая пушечная установка', text: 'Установка 9А-503 с двумя 23-мм двуствольными пушками ГШ-23Л (боекомплект 1200 снарядов)' },
+      { title: 'Многоколёсное шасси (20 колёс)', text: '4 основных 4-колёсных тележки + 4-колёсная передняя стойка для посадки на грунт, снег и лёд' }
+    ];
+  }
+  return (d.specs || []).slice(0, 6).map(pair => ({
+    title: pair[0],
+    text: `${d.name}: ${pair[1]}`
+  }));
+}
+
+function buildInitialHotspots(d) {
   if (d.id === 't80') {
     return `
       <button class="hotspot" slot="hotspot-turret" data-position="0m 1.75m 0.2m" data-normal="0m 1m 0m"><div class="card"><span class="title">Башня и прицел «Сосна-У»</span><ul><li><b>Броня:</b> Литая сталь + корундовые ячейки</li><li><b>Прицел:</b> «Сосна-У» (тепловизор, АСЦ до 5000 м)</li></ul></div></button>
@@ -865,38 +897,10 @@ function buildHotspots(d) {
       <button class="hotspot" slot="hotspot-slat" data-position="0m 1.15m -3.3m" data-normal="0m 0m -1m"><div class="card"><span class="title">Решётчатые экраны</span><ul><li><b>Назначение:</b> Защита кормы и МТО от РПГ и ПТУР</li></ul></div></button>
     `;
   }
-
-  const allRows = [...(d.specs || [])];
-
-  const coords = d.cat === 'air' ? [
-    '0m 1.1m 7.5m',
-    '0m 2.2m 4.0m',
-    '6.5m 0.8m -1.0m',
-    '-6.5m 0.8m -1.0m',
-    '0m 1.5m -7.5m',
-    '0m 3.5m -5.5m'
-  ] : d.cat === 'ad' ? [
-    '0m 3.2m -0.8m',
-    '1.1m 2.4m -1.8m',
-    '-1.1m 2.4m -1.8m',
-    '0m 1.8m 3.2m',
-    '1.4m 0.7m 1.0m',
-    '-1.4m 0.7m -2.5m'
-  ] : [
-    '0m 2.1m 0.1m',
-    '0m 1.5m 3.1m',
-    '1.5m 1.2m 0.8m',
-    '-0.6m 2.5m -0.3m',
-    '0m 1.2m -2.4m',
-    '1.5m 0.5m -0.5m'
-  ];
-
-  return allRows.slice(0, coords.length).map((pair, idx) => `
-    <button class="hotspot" slot="hotspot-${idx + 1}" data-position="${coords[idx]}" data-normal="0m 1m 0m">
-      <div class="card">
-        <span class="title">${pair[0]}</span>
-        <ul><li><b>${d.name}:</b> ${pair[1]}</li></ul>
-      </div>
+  const cards = getHotspotCardsData(d);
+  return cards.map((c, idx) => `
+    <button class="hotspot" slot="hotspot-${idx + 1}" data-position="0m 1m 0m" data-normal="0m 1m 0m">
+      <div class="card"><span class="title">${c.title}</span><ul><li>${c.text}</li></ul></div>
     </button>
   `).join('');
 }
@@ -918,7 +922,7 @@ document.getElementById('open-3d').onclick = function() {
     </div>
 
     <model-viewer id="mv-full" src="${modelSrc}" camera-controls interaction-prompt="none" shadow-intensity="0.6" exposure="1.25" style="width:100%;height:100%;background:radial-gradient(circle,#0f233d 0%,#050910 100%);">
-      ${buildHotspots(currentItem)}
+      ${buildInitialHotspots(currentItem)}
     </model-viewer>
   `;
 
@@ -935,6 +939,40 @@ document.getElementById('open-3d').onclick = function() {
 
   mvEl.addEventListener('load', () => {
     if (loaderBox) loaderBox.style.display = 'none';
+    if (currentItem.id === 't80') return;
+
+    const size = mvEl.getDimensions();
+    const center = mvEl.getBoundingBoxCenter();
+    const longIsX = size.x > size.z;
+
+    const offsets = longIsX ? [
+      [0.44, 0.12, 0.0],
+      [0.05, 0.12, 0.38],
+      [0.05, 0.12, -0.38],
+      [0.0, 0.34, 0.0],
+      [-0.44, 0.32, 0.0],
+      [0.12, -0.24, 0.0]
+    ] : [
+      [0.0, 0.12, 0.44],
+      [0.38, 0.12, 0.05],
+      [-0.38, 0.12, 0.05],
+      [0.0, 0.34, 0.0],
+      [0.0, 0.32, -0.44],
+      [0.0, -0.24, 0.12]
+    ];
+
+    const spots = mvEl.querySelectorAll('.hotspot');
+    spots.forEach((spot, i) => {
+      const o = offsets[i % offsets.length];
+      const px = center.x + size.x * o[0];
+      const py = center.y + size.y * o[1];
+      const pz = center.z + size.z * o[2];
+      const posStr = `${px.toFixed(2)}m ${py.toFixed(2)}m ${pz.toFixed(2)}m`;
+      spot.setAttribute('data-position', posStr);
+      if (typeof mvEl.updateHotspot === 'function') {
+        mvEl.updateHotspot({ name: spot.getAttribute('slot'), position: posStr });
+      }
+    });
   });
 };
 
@@ -944,158 +982,3 @@ document.getElementById('close-3d').onclick = function() {
 };
 
 showHome('all');
-(function loadFinalIconsAndPreload() {
-  const iconStyle = document.createElement('style');
-  iconStyle.textContent = `
-    .roe-prod-card svg.clean-icon {
-      width: 112px !important;
-      height: 76px !important;
-      color: #0095ff;
-      filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
-      margin-bottom: 22px !important;
-      transition: 0.3s !important;
-      display: block !important;
-    }
-    .roe-prod-card:hover svg.clean-icon { transform: scale(1.08) !important; }
-    .roe-land:hover svg.clean-icon { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
-    .roe-air:hover svg.clean-icon { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
-    .roe-navy:hover svg.clean-icon { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
-    .roe-ad:hover svg.clean-icon { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
-  `;
-  document.head.appendChild(iconStyle);
-
-  const cleanSvgs = {
-    'roe-land': `<svg class="clean-icon" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Т-80БВМ / Т-90М: 6 катков, бортовые экраны, клиновидная башня с ДЗ Реликт, Сосна-У и пулемётом -->
-      <rect x="10" y="40" width="66" height="11" rx="5.5"/>
-      <circle cx="17" cy="45.5" r="2.8"/>
-      <circle cx="27.5" cy="45.5" r="2.8"/>
-      <circle cx="38" cy="45.5" r="2.8"/>
-      <circle cx="48.5" cy="45.5" r="2.8"/>
-      <circle cx="59" cy="45.5" r="2.8"/>
-      <circle cx="69" cy="45.5" r="2.8"/>
-      <!-- Надгусеничная полка, бортовые экраны и кормовые баки -->
-      <path d="M12 40L19 33H66L74 40"/>
-      <line x1="15" y1="37" x2="70" y2="37"/>
-      <rect x="6" y="31" width="6" height="6" rx="1"/>
-      <!-- Низкопрофильная башня Т-90М / Т-80БВМ с клиньями ДЗ Реликт -->
-      <path d="M22 33L25 25H53L62 30L58 33"/>
-      <path d="M53 25L62 30L56 32"/>
-      <!-- Прицел Сосна-У и зенитный пулемёт на крыше башни -->
-      <rect x="44" y="21" width="5" height="4"/>
-      <path d="M31 25V21H37"/>
-      <line x1="35" y1="21" x2="43" y2="19"/>
-      <!-- 125-мм гладкоствольная пушка с эжектором и термокожухом -->
-      <line x1="60" y1="28.5" x2="94" y2="27.2"/>
-      <rect x="74" y="26.5" width="7" height="3.2" rx="0.8"/>
-    </svg>`,
-    'roe-air': `<svg class="clean-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Боевой истребитель Су-35 / Су-57 -->
-      <path d="M84 32L65 28L55 26L36 8L31 10L41 26L23 27L16 17L11 18L16 29L12 32L16 35L11 46L16 47L23 37L41 38L31 54L36 56L55 38L65 36L84 32Z"/>
-      <path d="M56 30.5L68 32L56 33.5"/>
-      <line x1="23" y1="27" x2="23" y2="37"/>
-      <line x1="16" y1="29" x2="16" y2="35"/>
-    </svg>`,
-    'roe-navy': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Боевой корабль -->
-      <path d="M7 38H73L66 45.5H14.5L7 38Z"/>
-      <path d="M15.5 38V33.5H21.5V38"/>
-      <line x1="15.5" y1="35" x2="9.5" y2="33"/>
-      <path d="M24 38V29.5H31L34.5 21.5H41.5L45 29.5H54V34H67V38"/>
-      <path d="M36 21.5L38 11.5L40 21.5"/>
-      <line x1="34.5" y1="15.5" x2="41.5" y2="15.5"/>
-      <path d="M47 29.5V24.5H51V29.5"/>
-    </svg>`,
-    'roe-ad': `<svg class="clean-icon" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <!-- ПУ С-400 с вертикальными контейнерами -->
-      <rect x="13" y="9" width="4.8" height="34"/>
-      <rect x="17.8" y="9" width="4.8" height="34"/>
-      <path d="M22.6 41.5H28M34 41.5H37M43 41.5H52M58 41.5H61M67 41.5H70.5V34L65 29.5H53L50 35H22.6V41.5Z"/>
-      <circle cx="31" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
-      <circle cx="40" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
-      <circle cx="55" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
-      <circle cx="64" cy="42" r="3.2" fill="#081324" stroke="currentColor"/>
-      <path d="M55 29.5V35H66.5"/>
-    </svg>`
-  };
-
-  function setIcons() {
-    Object.entries(cleanSvgs).forEach(([cls, html]) => {
-      const card = document.querySelector(`.${cls}`);
-      if (card) {
-        const oldIcon = card.querySelector('svg, i.mil-icon');
-        if (oldIcon) oldIcon.outerHTML = html;
-      }
-    });
-  }
-
-  const prevShowHome = window.showHome;
-  window.showHome = function(filter = 'all') {
-    prevShowHome(filter);
-    if (filter === 'all') setIcons();
-  };
-  setIcons();
-
-  // Фоновая предзагрузка 3D-модели при открытии карточки техники
-  const preloadedSet = new Set();
-  const origOpenTank = window.openTank;
-  window.openTank = function(id) {
-    origOpenTank(id);
-    const item = items.find(x => x.id === id);
-    if (item && item.model && !preloadedSet.has(item.model)) {
-      preloadedSet.add(item.model);
-      const link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.href = item.model;
-      document.head.appendChild(link);
-      fetch(item.model).catch(() => {});
-    }
-  };
-})();
-(function autoAlignAll3DHotspots() {
-  const origOpen3D = document.getElementById('open-3d').onclick;
-  document.getElementById('open-3d').onclick = function() {
-    origOpen3D.call(this);
-    const mvEl = document.getElementById('mv-full');
-    if (!mvEl || currentItem.id === 't80') return;
-
-    mvEl.addEventListener('load', () => {
-      const size = mvEl.getDimensions();
-      const center = mvEl.getBoundingBoxCenter();
-      const hx = size.x * 0.42;
-      const hy = size.y * 0.45;
-      const hz = size.z * 0.42;
-
-      const spots = mvEl.querySelectorAll('.hotspot');
-      const layout = currentItem.cat === 'air' ? [
-        [center.x, center.y + hy * 0.25, center.z + hz * 0.85], // 1. Носовая часть / БРЛС / Кабина
-        [center.x + hx * 0.72, center.y + hy * 0.1, center.z + hz * 0.15], // 2. Правое крыло / Двигатели
-        [center.x - hx * 0.72, center.y + hy * 0.1, center.z + hz * 0.15], // 3. Левое крыло / Подвески вооружения
-        [center.x, center.y + hy * 0.35, center.z - hz * 0.05], // 4. Фюзеляж / Десантный или бомбовый отсек
-        [center.x, center.y + hy * 0.92, center.z - hz * 0.78], // 5. Хвостовое оперение / Кормовая установка
-        [center.x, center.y - hy * 0.45, center.z + hz * 0.1] // 6. Шасси / Силовая установка
-      ] : currentItem.cat === 'ad' ? [
-        [center.x, center.y + hy * 0.85, center.z - hz * 0.15], // 1. Пусковой блок / Антенна РЛС
-        [center.x + hx * 0.65, center.y + hy * 0.45, center.z - hz * 0.25], // 2. Боекомплект ракет / ТПК
-        [center.x - hx * 0.65, center.y + hy * 0.45, center.z - hz * 0.25], // 3. Система наведения
-        [center.x, center.y + hy * 0.35, center.z + hz * 0.75], // 4. Кабина расчёта / СУО
-        [center.x + hx * 0.85, center.y - hy * 0.35, center.z + hz * 0.2], // 5. Базовое шасси
-        [center.x - hx * 0.85, center.y - hy * 0.35, center.z - hz * 0.4] // 6. Энергоустановка / Двигатель
-      ] : [
-        [center.x, center.y + hy * 0.75, center.z + hz * 0.1], // 1. Башня / Боевой модуль
-        [center.x, center.y + hy * 0.35, center.z + hz * 0.88], // 2. Основное орудие / Лобовая броня
-        [center.x + hx * 0.85, center.y + hy * 0.15, center.z + hz * 0.1], // 3. Бортовая защита / ДЗ
-        [center.x - hx * 0.45, center.y + hy * 0.95, center.z - hz * 0.1], // 4. Прицелы / Турель
-        [center.x, center.y + hy * 0.35, center.z - hz * 0.82], // 5. Двигатель / Десантный отсек
-        [center.x + hx * 0.85, center.y - hy * 0.45, center.z - hz * 0.2] // 6. Ходовая часть / Шасси
-      ];
-
-      spots.forEach((spot, i) => {
-        if (layout[i]) {
-          const [px, py, pz] = layout[i];
-          spot.setAttribute('data-position', `${px.toFixed(2)}m ${py.toFixed(2)}m ${pz.toFixed(2)}m`);
-        }
-      });
-    });
-  };
-})();
