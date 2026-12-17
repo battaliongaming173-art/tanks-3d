@@ -905,3 +905,22 @@ showHome('all');
   const buk = typeof items !== 'undefined' && items.find(x => x.id === 'bukm3');
   if (buk) buk.hero = './img/5806156_original.jpg';
 })();
+(function enableFastCdnForModels() {
+  const cdnBase = 'https://jsdelivr.net';
+  if (typeof items !== 'undefined') {
+    items.forEach(item => {
+      if (item.model && item.model.startsWith('./')) {
+        item._localModel = item.model;
+        item.model = cdnBase + item.model.slice(2);
+      }
+    });
+  }
+
+  // Если конкретная модель тяжелее лимита CDN (20 МБ), автоматически переключаем её обратно на GitHub
+  document.addEventListener('error', (e) => {
+    const el = e.target;
+    if (el && el.tagName === 'MODEL-VIEWER' && currentItem && currentItem._localModel && el.src !== currentItem._localModel) {
+      el.src = currentItem._localModel;
+    }
+  }, true);
+})();
