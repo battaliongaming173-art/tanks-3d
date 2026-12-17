@@ -945,41 +945,34 @@ document.getElementById('close-3d').onclick = function() {
 
 showHome('all');
 (function loadCleanMilitaryIcons() {
-  if (!document.getElementById('fa-icons-cdn')) {
-    const link = document.createElement('link');
-    link.id = 'fa-icons-cdn';
-    link.rel = 'stylesheet';
-    link.href = 'https://cloudflare.com';
-    document.head.appendChild(link);
-  }
-
-  const faStyle = document.createElement('style');
-  faStyle.textContent = `
-    .roe-prod-card i.mil-icon {
-      font-size: 56px !important;
+  const iconStyle = document.createElement('style');
+  iconStyle.textContent = `
+    .roe-prod-card svg.clean-icon {
+      width: 68px !important;
+      height: 68px !important;
       color: #0095ff;
       filter: drop-shadow(0 0 12px rgba(0, 149, 255, 0.7));
-      margin-bottom: 24px !important;
+      margin-bottom: 22px !important;
       transition: 0.3s !important;
       display: block !important;
     }
-    .roe-prod-card:hover i.mil-icon { transform: scale(1.12) !important; }
-    .roe-land:hover i.mil-icon { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
-    .roe-air:hover i.mil-icon { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
-    .roe-navy:hover i.mil-icon { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
-    .roe-ad:hover i.mil-icon { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
+    .roe-prod-card:hover svg.clean-icon { transform: scale(1.12) !important; }
+    .roe-land:hover svg.clean-icon { color: #2ecc71 !important; filter: drop-shadow(0 0 18px #2ecc71) !important; }
+    .roe-air:hover svg.clean-icon { color: #5cd6ff !important; filter: drop-shadow(0 0 18px #38bdf8) !important; }
+    .roe-navy:hover svg.clean-icon { color: #33a1ff !important; filter: drop-shadow(0 0 18px #0088ff) !important; }
+    .roe-ad:hover svg.clean-icon { color: #ff8c1a !important; filter: drop-shadow(0 0 18px #ff7b00) !important; }
   `;
-  document.head.appendChild(faStyle);
+  document.head.appendChild(iconStyle);
 
-  const iconMap = {
-    'roe-land': '<i class="fa-solid fa-truck-monster mil-icon"></i>',
-    'roe-air': '<i class="fa-solid fa-jet-fighter-up mil-icon"></i>',
-    'roe-navy': '<i class="fa-solid fa-ship mil-icon"></i>',
-    'roe-ad': '<i class="fa-solid fa-rocket mil-icon"></i>'
+  const cleanSvgs = {
+    'roe-land': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/><path d="M8 6l6 -3"/></svg>`,
+    'roe-air': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3z"/></svg>`,
+    'roe-navy': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-3h8l1 -3h4v6"/><path d="M10 7v-3"/></svg>`,
+    'roe-ad': `<svg class="clean-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><circle cx="15" cy="9" r="1"/></svg>`
   };
 
   function setIcons() {
-    Object.entries(iconMap).forEach(([cls, html]) => {
+    Object.entries(cleanSvgs).forEach(([cls, html]) => {
       const card = document.querySelector(`.${cls}`);
       if (card) {
         const oldIcon = card.querySelector('svg, i.mil-icon');
