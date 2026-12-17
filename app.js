@@ -901,3 +901,7 @@ showHome('all');
     }
   };
 })();
+(function fixBukPhoto() {
+  const buk = typeof items !== 'undefined' && items.find(x => x.id === 'bukm3');
+  if (buk) buk.hero = './img/5806156_original.jpg';
+})();
