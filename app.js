@@ -5,9 +5,11 @@ document.head.appendChild(mvScript);
 
 const tanksData = {
   t80: {
+    category: 'land',
+    catName: 'Сухопутные войска • Основные боевые танки',
     name: 'Т-80БВМ (Обр. 2022)',
-    short: 'Модернизированный основной боевой танк с газотурбинным двигателем ГТД-1250 мощностью 1250 л.с., прицелом «Сосна-У» и встроенной ДЗ «Реликт».',
-    heroImg: './img/t80-hero.png',
+    short: 'Модернизированный основной боевой танк с газотурбинным двигателем ГТД-1250 мощностью 1250 л.с., многоканальным прицелом «Сосна-У» и встроенной ДЗ «Реликт».',
+    heroImg: './img/t80-1.png',
     model: './models/t80bvm-compressed-compressed.glb',
     stats: [
       { val: '46 т', lbl: 'Боевая масса' },
@@ -15,7 +17,7 @@ const tanksData = {
       { val: 'до 70 км/ч', lbl: 'Макс. скорость' },
       { val: '500 км', lbl: 'Запас хода' }
     ],
-    photos: ['./img/t80-1.jpg', './img/t80-2.jpg', './img/t80-3.jpg'],
+    photos: ['./img/t80-1.png', './img/t80-2.png', './img/t80-3.png'],
     desc: [
       'Танк Т-80БВМ оснащён модернизированной 125-мм гладкоствольной пушкой 2А46М-4 с повышенным ресурсом и прицелом «Сосна-У» с тепловизором, лазерным дальномером и автоматом сопровождения цели.',
       'Многоуровневая защита включает 5-слойную комбинированную броню, динамическую защиту 3-го поколения «Реликт» и решётчатые экраны. Газотурбинный ГТД-1250 обеспечивает уверенный пуск при морозах до -50 °C.'
@@ -30,42 +32,49 @@ const tanksData = {
       ['Пулемёты', '12,7-мм НСВТ «Утёс» и 7,62-мм ПКТ'],
       ['Двигатель', 'Газотурбинный ГТД-1250 (1250 л.с.)']
     ]
-  },
-  t90: {
-    name: 'Т-90МС',
-    short: 'Современный экспортный основной боевой танк с новым башенным модулем, 125-мм пушкой 2А46М-5, цифровой СУО и модульной динамической защитой.',
-    heroImg: './img/t90-hero.png',
-    model: '',
-    stats: [
-      { val: '48 т', lbl: 'Боевая масса' },
-      { val: '3 чел.', lbl: 'Экипаж' },
-      { val: 'до 70 км/ч', lbl: 'Макс. скорость' },
-      { val: '500 км', lbl: 'Запас хода' }
-    ],
-    photos: ['./img/t90-1.jpg', './img/t90-2.jpg'],
-    desc: [
-      'Танк Т-90МС оборудован башенным боевым модулем со 125-мм пушкой повышенной точности, цифровой системой управления огнём и комплексом управляемого вооружения с дальностью до 5 км.',
-      'Защита строится на модульной динамической защите нового поколения, решётчатых экранах, системе защиты от ОМП и автоматизированной постановке дымовых завес.'
-    ],
-    specs: [
-      ['Боевая масса, т', '48'],
-      ['Экипаж, чел.', '3'],
-      ['Удельная мощность, л.с./т', '23'],
-      ['Давление на грунт, кгс/см²', 'не более 1,0'],
-      ['Скорость по шоссе, км/ч', 'до 70'],
-      ['Запас хода, км', 'не менее 500'],
-      ['Основное орудие', '125-мм 2А46М-5 / 2А46М-6 (от 40 выстрелов)'],
-      ['Пулемёты', '12,7-мм ДУПУ «Корд» и 7,62-мм ПКТМ']
-    ]
   }
 };
 
 let currentTank = 't80';
 let slideIdx = 0;
 
-window.showHome = function() {
+window.showHome = function(filter = 'all') {
   document.getElementById('home-page').style.display = 'block';
   document.getElementById('tank-page').style.display = 'none';
+  
+  const bc = document.getElementById('home-bc');
+  const names = {
+    all: 'Каталог вооружения и военной техники',
+    land: 'Сухопутные войска',
+    air: 'Воздушно-космические силы (ВКС)',
+    navy: 'Военно-морской флот (ВМФ)',
+    ad: 'Противовоздушная оборона (ПВО)'
+  };
+  if (bc) bc.innerText = names[filter] || names.all;
+
+  const box = document.getElementById('catalog-container');
+  if (box) {
+    if (filter === 'all' || filter === 'land') {
+      const d = tanksData.t80;
+      box.innerHTML = `
+        <div class="tank-card" onclick="openTank('t80')">
+          <div class="tank-card-img">
+            <span class="tank-card-tag">Доступен 3D-осмотр</span>
+            <img src="${d.heroImg}" alt="${d.name}" onerror="this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend', '<div style=\\'color:#c8a96e;font-weight:bold;padding:20px;\\'>Загрузите t80-1.png в папку img</div>');">
+          </div>
+          <div class="tank-card-body">
+            <div>
+              <h2>${d.name}</h2>
+              <p>${d.short}</p>
+            </div>
+            <div class="btn-go">Перейти к образцу →</div>
+          </div>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `<div style="padding:40px; background:#141911; border:1px solid #333f29; color:#c8a96e; font-weight:bold; text-transform:uppercase;">Раздел «${names[filter]}» в разработке — образцы будут добавлены позже.</div>`;
+    }
+  }
   window.scrollTo(0, 0);
 };
 
@@ -82,7 +91,7 @@ window.openTank = function(id) {
   const fb = document.getElementById('hero-fb');
   img.style.display = 'inline-block';
   fb.style.display = 'none';
-  fb.innerHTML = 'Главное фото (загрузите <b>' + id + '-hero.png</b> в папку <b>img</b>)';
+  fb.innerHTML = 'Загрузите файл <b>t80-1.png</b> в папку <b>img</b>';
   img.src = d.heroImg;
 
   document.getElementById('t-stats').innerHTML = d.stats.map(s =>
@@ -106,7 +115,7 @@ function renderSlider() {
   track.innerHTML = photos.map((src, i) => `
     <div class="slide ${i === slideIdx ? 'active' : ''}">
       <img src="${src}" alt="Фото ${i + 1}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <div class="slide-placeholder" style="display:none;">Фото ${i + 1} (загрузите файл <b>${src.replace('./img/', '')}</b> в папку <b>img</b>)</div>
+      <div class="slide-placeholder" style="display:none;">Фото ${i + 1} (переименуйте файл в папке <b>img</b> в <b>${src.replace('./img/', '')}</b>)</div>
     </div>
   `).join('');
   document.getElementById('slide-cnt').innerText = `${slideIdx + 1} / ${photos.length}`;
@@ -120,7 +129,6 @@ window.moveSlide = function(dir) {
 
 const modal = document.getElementById('viewer-modal');
 const mvBox = document.getElementById('mv-container');
-const animBtn = document.getElementById('toggle-anim');
 
 document.getElementById('open-3d').onclick = function() {
   const modelSrc = tanksData[currentTank].model;
@@ -142,17 +150,6 @@ document.getElementById('open-3d').onclick = function() {
 document.getElementById('close-3d').onclick = function() {
   modal.style.display = 'none';
   mvBox.innerHTML = '';
-  animBtn.innerText = '▶ Круговой обзор';
 };
 
-animBtn.onclick = function() {
-  const mv = document.getElementById('mv-full');
-  if (!mv) return;
-  if (mv.hasAttribute('auto-rotate')) {
-    mv.removeAttribute('auto-rotate');
-    animBtn.innerText = '▶ Круговой обзор';
-  } else {
-    mv.setAttribute('auto-rotate', '');
-    animBtn.innerText = '⏸ Остановить обзор';
-  }
-};
+showHome('all');
