@@ -1676,3 +1676,90 @@ renderHomeView('all');
     }
   };
 })();
+(function enableTurretAndGunControls() {
+  const origLaunch = window.launch3DViewer;
+  window.launch3DViewer = function(customSrc) {
+    origLaunch(customSrc);
+
+    const mvEl = document.getElementById('mv-full');
+    if (!mvEl) return;
+
+    mvEl.addEventListener('load', () => {
+      const sceneSym = Object.getOwnPropertySymbols(mvEl).find(s => s.description === 'scene');
+      const scene = sceneSym ? mvEl[sceneSym] : null;
+      if (!scene) return;
+
+      let turretNode = null;
+      let gunNode = null;
+
+      scene.traverse((obj) => {
+        if (!obj.name) return;
+        const n = obj.name.toLowerCase();
+        if (!turretNode && (n.includes('turret') || n.includes('tower') || n.includes('bashn') || n.includes('head'))) {
+          turretNode = obj;
+        }
+        if (!gunNode && (n.includes('barrel') || n.includes('cannon') || n.includes('gun') || n.includes('stvol') || n.includes('mantlet'))) {
+          if (obj !== turretNode) gunNode = obj;
+        }
+      });
+
+      if (!turretNode && !gunNode) return;
+
+      const baseTurretY = turretNode ? turretNode.rotation.y : 0;
+      const baseGunX = gunNode ? gunNode.rotation.x : 0;
+
+      const panel = document.createElement('div');
+      panel.style.cssText = `
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+        background: rgba(6, 12, 22, 0.94); border: 1px solid #00b4ff;
+        border-left: 4px solid #00b4ff; box-shadow: 0 0 25px rgba(0, 180, 255, 0.35);
+        padding: 12px 20px; display: flex; gap: 22px; flex-wrap: wrap;
+        justify-content: center; align-items: center; z-index: 250;
+        clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+        max-width: 92vw;
+      `;
+
+      if (turretNode) {
+        panel.innerHTML += `
+          <label style="color:#eef4fa; font-size:12px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:10px;">
+            <span>БАШНЯ:</span>
+            <input id="turret-slider" type="range" min="-180" max="180" value="0" style="accent-color:#00b4ff; width:130px; cursor:pointer;">
+            <span id="turret-val" style="color:#00b4ff; min-width:38px;">0°</span>
+          </label>
+        `;
+      }
+
+      if (gunNode) {
+        panel.innerHTML += `
+          <label style="color:#eef4fa; font-size:12px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:10px;">
+            <span>СТВОЛ:</span>
+            <input id="gun-slider" type="range" min="-6" max="22" value="0" style="accent-color:#00b4ff; width:110px; cursor:pointer;">
+            <span id="gun-val" style="color:#00b4ff; min-width:34px;">0°</span>
+          </label>
+        `;
+      }
+
+      document.getElementById('mv-container').appendChild(panel);
+
+      const tSlider = document.getElementById('turret-slider');
+      if (tSlider && turretNode) {
+        tSlider.addEventListener('input', (e) => {
+          const deg = Number(e.target.value);
+          document.getElementById('turret-val').innerText = deg + '°';
+          turretNode.rotation.y = baseTurretY + (deg * Math.PI) / 180;
+          if (mvEl.requestUpdate) mvEl.requestUpdate();
+        });
+      }
+
+      const gSlider = document.getElementById('gun-slider');
+      if (gSlider && gunNode) {
+        gSlider.addEventListener('input', (e) => {
+          const deg = Number(e.target.value);
+          document.getElementById('gun-val').innerText = deg + '°';
+          gunNode.rotation.x = baseGunX - (deg * Math.PI) / 180;
+          if (mvEl.requestUpdate) mvEl.requestUpdate();
+        });
+      }
+    });
+  };
+})();
