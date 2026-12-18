@@ -1649,3 +1649,30 @@ renderHomeView('all');
     }
   };
 })();
+(function fixAllImageExtensions() {
+  window.handleImgFallback = function(imgEl) {
+    const exts = ['.jpg', '.webp', '.jpeg', '.png', '.JPG', '.WEBP'];
+    const step = Number(imgEl.dataset.fallbackStep || '0');
+    const urlPart = (imgEl.src.split('/img/')[1] || '').split('?')[0];
+    if (!urlPart) return;
+
+    const rawName = decodeURIComponent(urlPart);
+    const baseName = rawName.replace(/\.[^.]+$/, '');
+
+    if (step === 0) {
+      imgEl.dataset.fallbackStep = '1';
+      imgEl.src = './img/' + encodeURIComponent(rawName);
+      return;
+    }
+
+    const extIdx = step - 1;
+    if (extIdx < exts.length) {
+      imgEl.dataset.fallbackStep = String(step + 1);
+      imgEl.src = CDN_ROOT + 'img/' + encodeURIComponent(baseName + exts[extIdx]);
+    } else if (extIdx < exts.length * 2) {
+      const localIdx = extIdx - exts.length;
+      imgEl.dataset.fallbackStep = String(step + 1);
+      imgEl.src = './img/' + encodeURIComponent(baseName + exts[localIdx]);
+    }
+  };
+})();
