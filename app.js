@@ -1676,19 +1676,21 @@ renderHomeView('all');
     }
   };
 })();
-(function rebuildStructurePageClean() {
-  const fixCss = document.createElement('style');
-  fixCss.textContent = `
+(function rebuildStructurePageAccordion() {
+  const accCss = document.createElement('style');
+  accCss.textContent = `
     .struct-side-wrapper { overflow-x: hidden; padding: 6px 4px; }
     .struct-card {
       background: linear-gradient(160deg, #0b1829 0%, #060d17 100%) !important;
       border: 1px solid #183d66 !important;
       border-left: 5px solid #00b4ff !important;
       padding: 26px 30px !important;
-      margin-bottom: 24px !important;
+      margin-bottom: 22px !important;
       clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%) !important;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65) !important;
       opacity: 0 !important;
+      cursor: pointer !important;
+      user-select: none;
       transition: opacity 0.65s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s !important;
     }
     .struct-card.from-left { transform: translateX(-80px) !important; }
@@ -1697,11 +1699,50 @@ renderHomeView('all');
       opacity: 1 !important;
       transform: translateX(0) !important;
     }
+    .struct-card:hover, .struct-card.is-open {
+      border-color: #00b4ff !important;
+      box-shadow: 0 0 32px rgba(0, 180, 255, 0.32) !important;
+    }
+    .struct-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .struct-toggle-pill {
+      background: rgba(0, 180, 255, 0.12);
+      border: 1px solid #00b4ff;
+      color: #00b4ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 8px 14px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: 0.25s;
+    }
+    .struct-card:hover .struct-toggle-pill, .struct-card.is-open .struct-toggle-pill {
+      background: #00b4ff;
+      color: #050910;
+    }
+    .struct-collapse {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin-top 0.4s ease;
+      margin-top: 0;
+      cursor: default;
+    }
+    .struct-card.is-open .struct-collapse {
+      max-height: 1600px;
+      opacity: 1;
+      margin-top: 18px;
+    }
     .struct-subgrid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
-      margin: 14px 0 18px;
+      margin: 0 0 18px;
     }
     .struct-subbox {
       background: rgba(0, 180, 255, 0.06);
@@ -1711,6 +1752,13 @@ renderHomeView('all');
       font-size: 13.5px;
       line-height: 1.55;
       color: #c8def5;
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .struct-card.is-open .struct-subbox {
+      transform: translateY(0);
+      opacity: 1;
     }
     .struct-subbox b {
       display: block;
@@ -1719,7 +1767,14 @@ renderHomeView('all');
       margin-bottom: 4px;
     }
   `;
-  document.head.appendChild(fixCss);
+  document.head.appendChild(accCss);
+
+  window.toggleStructCard = function(cardEl, evt) {
+    if (evt && evt.target && evt.target.closest('button')) return;
+    const isOpen = cardEl.classList.toggle('is-open');
+    const pill = cardEl.querySelector('.struct-toggle-pill');
+    if (pill) pill.innerText = isOpen ? 'Свернуть состав ▲' : 'Показать состав ▼';
+  };
 
   window.showStructurePage = function(skipHistory = false) {
     const homeEl = document.getElementById('home-page');
@@ -1737,7 +1792,7 @@ renderHomeView('all');
       {
         badge: 'ВИД ВООРУЖЁННЫХ СИЛ • 01',
         title: 'Сухопутные войска (СВ)',
-        desc: 'Самый многочисленный и разнообразный по вооружению вид Вооружённых Сил РФ, предназначенный для ведения боевых действий преимущественно на суше, отражения агрессии противника на континентальных театрах военных действий и удержания занимаемых районов.',
+        desc: 'Самый многочисленный и разнообразный по вооружению вид Вооружённых Сил РФ, предназначенный для ведения боевых действий преимущественно на суше и отражения агрессии на континентальных театрах военных действий.',
         subs: [
           ['Мотострелковые войска', 'Самый многочисленный род войск, составляющий основу общевойсковых соединений. Оснащён БМП-3, БТР-82АТ, бронеавтомобилями «Тайфун-К» и стрелковым оружием (АК-103, ПТРК «Корнет»).'],
           ['Танковые войска', 'Главная ударная сила Сухопутных войск, обладающая высокой подвижностью, бронезащитой и огневой мощью (ОБТ Т-14 «Армата», Т-90М «Прорыв», Т-80БВМ, Т-72Б3М, БМПТ «Терминатор»).'],
@@ -1766,7 +1821,7 @@ renderHomeView('all');
       {
         badge: 'ВИД ВООРУЖЁННЫХ СИЛ • 03',
         title: 'Военно-Морской Флот (ВМФ)',
-        desc: 'Вид Вооружённых Сил РФ, предназначенный для вооружённой защиты интересов России в Мировом океане, поддержания стратегической стабильности, нанесения ударов по морским и береговым объектам и защиты морских коммуникаций.',
+        desc: 'Вид Вооружённых Сил РФ, предназначенный для вооружённой защиты интересов России в Мировом океане, поддержания стратегической стабильности и нанесения ударов по морским и береговым объектам.',
         subs: [
           ['Надводные силы', 'Океанские ракетные крейсеры (ТАРКР «Пётр Великий»), перспективные авианосцы («Шторм»), фрегаты, корветы, большие десантные корабли и тральщики.'],
           ['Подводные силы', 'Атомные подводные крейсеры стратегического назначения (РПКСН) — морской компонент ядерной триады, а также многоцелевые атомные и дизель-электрические подлодки.'],
@@ -1779,7 +1834,7 @@ renderHomeView('all');
       {
         badge: 'САМОСТОЯТЕЛЬНЫЙ РОД ВОЙСК • 04',
         title: 'Ракетные войска стратегического назначения (РВСН)',
-        desc: 'Отдельный род войск Вооружённых Сил РФ и главный наземный компонент стратегических ядерных сил России, находящийся в постоянной боевой готовности для ядерного сдерживания и гарантированного ответного удара.',
+        desc: 'Отдельный род войск Вооружённых Сил РФ и главный наземный компонент стратегических ядерных сил России, находящийся в постоянной боевой готовности для ядерного сдерживания.',
         subs: [
           ['Стационарная ракетная группировка', 'Ракетные дивизии, вооружённые тяжёлыми межконтинентальными баллистическими ракетами шахтного базирования с разделяющимися головными частями и гиперзвуковыми блоками «Авангард».'],
           ['Подвижная грунтовая группировка', 'Автономные пусковые установки подвижных грунтовых ракетных комплексов («Ярс»), способные скрытно менять позиции на маршрутах боевого патрулирования.']
@@ -1790,7 +1845,7 @@ renderHomeView('all');
       {
         badge: 'САМОСТОЯТЕЛЬНЫЙ РОД ВОЙСК • 05',
         title: 'Воздушно-десантные войска (ВДВ)',
-        desc: 'Высокомобильный отдельный род войск — резерв Верховного Главнокомандования, предназначенный для охвата противника по воздуху, десантирования в его тыл, захвата и удержания важных рубежей и объектов.',
+        desc: 'Высокомобильный отдельный род войск — резерв Верховного Главнокомандования, предназначенный для охвата противника по воздуху, десантирования в его тыл и удержания важных рубежей.',
         subs: [
           ['Парашютно-десантные и десантно-штурмовые соединения', 'Элитные мобильные подразделения, оснащённые авиадесантируемой бронетехникой (2С25М «Спрут-СДМ1», БТР-МДМ «Ракушка», бронеавтомобили «Тайфун-ВДВ»).'],
           ['Артиллерия и ПВО ВДВ', 'Авиадесантируемые самоходные артиллерийские орудия, миномёты, противотанковые комплексы «Корнет» и переносные/самоходные средства ПВО.']
@@ -1801,7 +1856,7 @@ renderHomeView('all');
       {
         badge: 'БЕСПИЛОТНЫЕ СИСТЕМЫ, СПЕЦИАЛЬНЫЕ ВОЙСКА И МТО • 06',
         title: 'Войска БПЛА, специальные войска и МТО',
-        desc: 'Рода войск и службы, обеспечивающие современную воздушную разведку и удары беспилотниками, радиоэлектронное превосходство, а также бесперебойную транспортную логистику и снабжение действующей армии.',
+        desc: 'Рода войск и службы, обеспечивающие современную воздушную разведку и удары беспилотниками, радиоэлектронное превосходство, а также бесперебойную транспортную логистику и снабжение.',
         subs: [
           ['Подразделения беспилотных летательных аппаратов', 'Разведывательные комплексы среднего и дальнего радиуса действия (ZALA 421-16Е2) и ударные барражирующие боеприпасы («Герань-2»).'],
           ['Материально-техническое обеспечение (МТО)', 'Автомобильные войска (КамАЗ-5350 «Мустанг», Урал-4320, автопоезда-тяжеловозы ЧМЗАП-9990), железнодорожные, дорожные и трубопроводные войска.'],
@@ -1817,16 +1872,24 @@ renderHomeView('all');
         <div style="margin-bottom: 20px;">
           <button class="ui-btn" onclick="showHome('all')">← Вернуться на главную витрину</button>
         </div>
-        <h2 class="section-title" style="margin-bottom: 25px;">Структура Вооружённых Сил Российской Федерации</h2>
+        <h2 class="section-title" style="margin-bottom: 10px;">Структура Вооружённых Сил Российской Федерации</h2>
+        <p style="color:#8fb3d9; font-size:14px; margin-bottom:24px;">Листайте вниз и нажимайте мышкой на любую карточку вида или рода войск, чтобы раскрыть её внутренний состав.</p>
         ${blocks.map((b, idx) => `
-          <div class="struct-card ${idx % 2 === 0 ? 'from-left' : 'from-right'}">
-            <div class="struct-badge">${b.badge}</div>
-            <h3>${b.title}</h3>
-            <p>${b.desc}</p>
-            <div class="struct-subgrid">
-              ${b.subs.map(s => `<div class="struct-subbox"><b>${s[0]}</b>${s[1]}</div>`).join('')}
+          <div class="struct-card ${idx % 2 === 0 ? 'from-left' : 'from-right'}" onclick="toggleStructCard(this, event)">
+            <div class="struct-header-row">
+              <div>
+                <div class="struct-badge">${b.badge}</div>
+                <h3 style="margin-bottom:6px;">${b.title}</h3>
+              </div>
+              <div class="struct-toggle-pill">Показать состав ▼</div>
             </div>
-            <button class="btn-go" style="width:auto; padding: 10px 20px;" onclick="showHome('${b.cat}')">${b.btnText}</button>
+            <p style="margin-bottom:0;">${b.desc}</p>
+            <div class="struct-collapse">
+              <div class="struct-subgrid">
+                ${b.subs.map((s, si) => `<div class="struct-subbox" style="transition-delay:${si * 50}ms"><b>${s[0]}</b>${s[1]}</div>`).join('')}
+              </div>
+              <button class="btn-go" style="width:auto; padding: 10px 20px;" onclick="showHome('${b.cat}')">${b.btnText}</button>
+            </div>
           </div>
         `).join('')}
       </div>
