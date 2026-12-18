@@ -1676,3 +1676,23 @@ renderHomeView('all');
     }
   };
 })();
+(function fixTos1aStructureBranch() {
+  const origStruct = window.showStructurePage;
+  if (typeof origStruct !== 'function') return;
+
+  window.showStructurePage = function(skipHistory = false) {
+    origStruct(skipHistory);
+    const box = document.getElementById('catalog-container');
+    if (!box) return;
+
+    box.innerHTML = box.innerHTML
+      .replace(
+        '(ОТРК «Искандер-М», САУ «Коалиция-СВ», «Хоста», ТОС-1А «Солнцепёк», РСЗО «Ураган»)',
+        '(ОТРК «Искандер-М», САУ «Коалиция-СВ», «Хоста», РСЗО «Ураган»)'
+      )
+      .replace(
+        'радиационная, химическая и биологическая защита, а также развёртывание защищённых систем управления и связи.',
+        'радиационная, химическая и биологическая защита (включая огнемётные подразделения с ТОС-1А «Солнцепёк»), а также развёртывание защищённых систем управления и связи.'
+      );
+  };
+})();
