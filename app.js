@@ -1689,23 +1689,44 @@ renderHomeView('all');
       const scene = sceneSym ? mvEl[sceneSym] : null;
       if (!scene) return;
 
-      let turretNode = null;
-      let gunNode = null;
+      const ignoreWords = ['hatch', 'cupola', 'mg', 'machinegun', 'sight', 'antenna', 'lid', 'cap', 'door', 'wheel', 'track'];
+      const turretCandidates = [];
+      const gunCandidates = [];
 
       scene.traverse((obj) => {
         if (!obj.name) return;
         const n = obj.name.toLowerCase();
-        if (!turretNode && (n.includes('turret') || n.includes('tower') || n.includes('bashn') || n.includes('head'))) {
-          turretNode = obj;
+        if (ignoreWords.some(w => n.includes(w))) return;
+
+        if (n.includes('turret') || n.includes('tower') || n.includes('bashn')) {
+          turretCandidates.push(obj);
         }
-        if (!gunNode && (n.includes('barrel') || n.includes('cannon') || n.includes('gun') || n.includes('stvol') || n.includes('mantlet'))) {
-          if (obj !== turretNode) gunNode = obj;
+        if (n.includes('barrel') || n.includes('cannon') || n.includes('gun') || n.includes('stvol')) {
+          gunCandidates.push(obj);
         }
       });
 
-      if (!turretNode && !gunNode) return;
+      // Выбираем самый крупный узел башни (а не мелкий люк), проверяя количество вершин
+      const countVerts = (root) => {
+        let total = 0;
+        root.traverse(c => {
+          if (c.isMesh && c.geometry && c.geometry.attributes && c.geometry.attributes.position) {
+            total += c.geometry.attributes.position.count;
+          }
+        });
+        return total;
+      };
 
-      const baseTurretY = turretNode ? turretNode.rotation.y : 0;
+      turretCandidates.sort((a, b) => countVerts(b) - countVerts(a));
+      const turretNode = turretCandidates[0] || null;
+
+      gunCandidates.sort((a, b) => countVerts(b) - countVerts(a));
+      const gunNode = gunCandidates.find(g => g !== turretNode) || null;
+
+      // Если башня слишком маленькая (< 500 вершин) — значит модель монолитная, не трогаем
+      if (!turretNode || countVerts(turretNode) < 500) return;
+
+      const baseTurretY = turretNode.rotation.y;
       const baseGunX = gunNode ? gunNode.rotation.x : 0;
 
       const panel = document.createElement('div');
@@ -1719,37 +1740,29 @@ renderHomeView('all');
         max-width: 92vw;
       `;
 
-      if (turretNode) {
-        panel.innerHTML += `
-          <label style="color:#eef4fa; font-size:12px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:10px;">
-            <span>БАШНЯ:</span>
-            <input id="turret-slider" type="range" min="-180" max="180" value="0" style="accent-color:#00b4ff; width:130px; cursor:pointer;">
-            <span id="turret-val" style="color:#00b4ff; min-width:38px;">0°</span>
-          </label>
-        `;
-      }
-
-      if (gunNode) {
-        panel.innerHTML += `
+      panel.innerHTML = `
+        <label style="color:#eef4fa; font-size:12px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:10px;">
+          <span>БАШНЯ:</span>
+          <input id="turret-slider" type="range" min="-180" max="180" value="0" style="accent-color:#00b4ff; width:130px; cursor:pointer;">
+          <span id="turret-val" style="color:#00b4ff; min-width:38px;">0°</span>
+        </label>
+        ${gunNode ? `
           <label style="color:#eef4fa; font-size:12px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:10px;">
             <span>СТВОЛ:</span>
-            <input id="gun-slider" type="range" min="-6" max="22" value="0" style="accent-color:#00b4ff; width:110px; cursor:pointer;">
+            <input id="gun-slider" type="range" min="-5" max="20" value="0" style="accent-color:#00b4ff; width:110px; cursor:pointer;">
             <span id="gun-val" style="color:#00b4ff; min-width:34px;">0°</span>
           </label>
-        `;
-      }
+        ` : ''}
+      `;
 
       document.getElementById('mv-container').appendChild(panel);
 
-      const tSlider = document.getElementById('turret-slider');
-      if (tSlider && turretNode) {
-        tSlider.addEventListener('input', (e) => {
-          const deg = Number(e.target.value);
-          document.getElementById('turret-val').innerText = deg + '°';
-          turretNode.rotation.y = baseTurretY + (deg * Math.PI) / 180;
-          if (mvEl.requestUpdate) mvEl.requestUpdate();
-        });
-      }
+      document.getElementById('turret-slider').addEventListener('input', (e) => {
+        const deg = Number(e.target.value);
+        document.getElementById('turret-val').innerText = deg + '°';
+        turretNode.rotation.y = baseTurretY + (deg * Math.PI) / 180;
+        if (mvEl.requestUpdate) mvEl.requestUpdate();
+      });
 
       const gSlider = document.getElementById('gun-slider');
       if (gSlider && gunNode) {
