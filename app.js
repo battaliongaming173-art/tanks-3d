@@ -1689,7 +1689,7 @@ renderHomeView('all');
       const scene = sceneSym ? mvEl[sceneSym] : null;
       if (!scene) return;
 
-      const ignoreWords = ['hatch', 'cupola', 'mg', 'machinegun', 'sight', 'antenna', 'lid', 'cap', 'door', 'wheel', 'track'];
+      const ignoreWords = ['hatch', 'cupola', 'mg', 'machinegun', 'sight', 'antenna', 'lid', 'cap', 'door', 'wheel', 'track', 'era', 'box'];
       const turretCandidates = [];
       const gunCandidates = [];
 
@@ -1706,7 +1706,6 @@ renderHomeView('all');
         }
       });
 
-      // Выбираем самый крупный узел башни (а не мелкий люк), проверяя количество вершин
       const countVerts = (root) => {
         let total = 0;
         root.traverse(c => {
@@ -1723,10 +1722,28 @@ renderHomeView('all');
       gunCandidates.sort((a, b) => countVerts(b) - countVerts(a));
       const gunNode = gunCandidates.find(g => g !== turretNode) || null;
 
-      // Если башня слишком маленькая (< 500 вершин) — значит модель монолитная, не трогаем
-      if (!turretNode || countVerts(turretNode) < 500) return;
+      if (!turretNode || countVerts(turretNode) < 800) return;
 
-      const baseTurretY = turretNode.rotation.y;
+      // Вычисляем реальный центр башни, чтобы она не улетала при повороте
+      turretNode.updateMatrixWorld(true);
+      const startPos = turretNode.position.clone();
+      const startRotY = turretNode.rotation.y;
+
+      // Находим центр башни в локальных координатах
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      turretNode.traverse(c => {
+        if (c.isMesh && c.geometry) {
+          c.geometry.computeBoundingBox();
+          const bb = c.geometry.boundingBox;
+          minX = Math.min(minX, bb.min.x);
+          maxX = Math.max(maxX, bb.max.x);
+          minZ = Math.min(minZ, bb.min.z);
+          maxZ = Math.max(maxZ, bb.max.z);
+        }
+      });
+      const cx = (minX + maxX) / 2;
+      const cz = (minZ + maxZ) / 2;
+
       const baseGunX = gunNode ? gunNode.rotation.x : 0;
 
       const panel = document.createElement('div');
@@ -1759,8 +1776,16 @@ renderHomeView('all');
 
       document.getElementById('turret-slider').addEventListener('input', (e) => {
         const deg = Number(e.target.value);
+        const rad = (deg * Math.PI) / 180;
         document.getElementById('turret-val').innerText = deg + '°';
-        turretNode.rotation.y = baseTurretY + (deg * Math.PI) / 180;
+
+        // Вращаем вокруг центра башни, компенсируя смещённый pivot
+        turretNode.rotation.y = startRotY + rad;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        turretNode.position.x = startPos.x + (cx - (cx * cos + cz * sin));
+        turretNode.position.z = startPos.z + (cz - (-cx * sin + cz * cos));
+
         if (mvEl.requestUpdate) mvEl.requestUpdate();
       });
 
@@ -1776,3 +1801,4 @@ renderHomeView('all');
     });
   };
 })();
+
